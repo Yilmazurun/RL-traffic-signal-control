@@ -15,6 +15,10 @@ Bu dosya `koridor_seyahat_suresi_olcumu.py --summarize-only` ile yeniden uretili
 | DQL + guvenlik katmani | **677 s (11.3 dk)** | 54.8 km/sa | -46.0% | 2198 s (36.6 dk) | 2875 s (47.9 dk) | -16.7% |
 | Max-Pressure (ogrenmesiz) | **5842 s (97.4 dk)** | 6.4 km/sa | +365.9% | 2209 s (36.8 dk) | 8051 s (134.2 dk) | +133.2% |
 | Max-Pressure + guvenlik katmani | **1967 s (32.8 dk)** | 18.9 km/sa | +56.8% | 2199 s (36.6 dk) | 4165 s (69.4 dk) | +20.6% |
+| dqlk_abl_durum_sade | **666 s (11.1 dk)** | 55.8 km/sa | -46.9% | 2198 s (36.6 dk) | 2863 s (47.7 dk) | -17.1% |
+| dqlk_abl_kalkansiz | **718 s (12.0 dk)** | 51.7 km/sa | -42.7% | 2198 s (36.6 dk) | 2916 s (48.6 dk) | -15.6% |
+| dqlk_abl_komsusuz | **879 s (14.6 dk)** | 42.2 km/sa | -29.9% | 2197 s (36.6 dk) | 3076 s (51.3 dk) | -10.9% |
+| dqlk_abl_odul_bekleme | **722 s (12.0 dk)** | 51.4 km/sa | -42.4% | 2202 s (36.7 dk) | 2925 s (48.7 dk) | -15.3% |
 | dqlk_ana | **665 s (11.1 dk)** | 55.8 km/sa | -46.9% | 2200 s (36.7 dk) | 2866 s (47.8 dk) | -17.0% |
 
 - **Koridorda gecen sure**: aracin aga girdigi andan koridor sonuna vardigi ana kadar (rapordaki Tablo 4 olcusu).
@@ -32,6 +36,10 @@ Bu dosya `koridor_seyahat_suresi_olcumu.py --summarize-only` ile yeniden uretili
 | DQL + guvenlik katmani | 500/500 | 677 s (11.3 dk) | 671 s (11.2 dk) | 491 s (8.2 dk) | 933 s (15.6 dk) |
 | Max-Pressure (ogrenmesiz) | 500/500 | 5842 s (97.4 dk) | 5508 s (91.8 dk) | 529 s (8.8 dk) | 12018 s (200.3 dk) |
 | Max-Pressure + guvenlik katmani | 500/500 | 1967 s (32.8 dk) | 1738 s (29.0 dk) | 519 s (8.7 dk) | 9173 s (152.9 dk) |
+| dqlk_abl_durum_sade | 500/500 | 666 s (11.1 dk) | 656 s (10.9 dk) | 491 s (8.2 dk) | 961 s (16.0 dk) |
+| dqlk_abl_kalkansiz | 500/500 | 718 s (12.0 dk) | 683 s (11.4 dk) | 475 s (7.9 dk) | 1393 s (23.2 dk) |
+| dqlk_abl_komsusuz | 500/500 | 879 s (14.6 dk) | 778 s (13.0 dk) | 456 s (7.6 dk) | 3056 s (50.9 dk) |
+| dqlk_abl_odul_bekleme | 500/500 | 722 s (12.0 dk) | 665 s (11.1 dk) | 482 s (8.0 dk) | 1788 s (29.8 dk) |
 | dqlk_ana | 500/500 | 665 s (11.1 dk) | 658 s (11.0 dk) | 490 s (8.2 dk) | 1058 s (17.6 dk) |
 
 ## 3. Tohum bazinda ortalama koridor suresi (s)
@@ -47,6 +55,10 @@ Tohum, SUMO'daki rastgele arka plan trafigini degistirir; test araclari ayni kal
 | DQL + guvenlik katmani | 684 | 679 | 656 | 672 | 696 | 677 | 15 |
 | Max-Pressure (ogrenmesiz) | 5852 | 5799 | 5500 | 5880 | 6178 | 5842 | 242 |
 | Max-Pressure + guvenlik katmani | 1422 | 2141 | 3302 | 1306 | 1662 | 1967 | 812 |
+| dqlk_abl_durum_sade | 669 | 667 | 653 | 672 | 667 | 666 | 7 |
+| dqlk_abl_kalkansiz | 705 | 704 | 746 | 718 | 716 | 718 | 17 |
+| dqlk_abl_komsusuz | 1398 | 739 | 743 | 764 | 750 | 879 | 291 |
+| dqlk_abl_odul_bekleme | 661 | 688 | 734 | 720 | 808 | 722 | 56 |
 | dqlk_ana | 661 | 654 | 661 | 675 | 675 | 665 | 10 |
 
 ## 4. Guvenlik (kosu basina ortalama, tum araclar)
@@ -60,6 +72,10 @@ Tohum, SUMO'daki rastgele arka plan trafigini degistirir; test araclari ayni kal
 | DQL + guvenlik katmani | 0 | 0 | 0 | 885 |
 | Max-Pressure (ogrenmesiz) | 1483 | 0 | 0 | - |
 | Max-Pressure + guvenlik katmani | 411 | 0 | 0 | 1683 |
+| dqlk_abl_durum_sade | 0 | 0 | 0 | 260 |
+| dqlk_abl_kalkansiz | 1 | 0 | 0 | 0 |
+| dqlk_abl_komsusuz | 85 | 0 | 0 | 50 |
+| dqlk_abl_odul_bekleme | 5 | 0 | 0 | 1065 |
 | dqlk_ana | 0 | 0 | 0 | 23 |
 
 - **Isinlanma**: SUMO'nun cok uzun sure kilitli kalan araci ileri tasimasi (sikisma belirtisi).

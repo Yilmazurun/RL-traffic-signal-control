@@ -108,3 +108,31 @@ Sonuclarda mod adi `dqlk_<kosu>` olur (`sonuclar/OZET.md`, `karsilastirma_coklu_
 | `egitimler/<kosu>/modeller_bolum_XXX.pt` | Her 5 bolumde bir agirlik kopyasi |
 | `egitimler/<kosu>/checkpoint.pt` | Devam icin tam durum (buyuk, git'e eklenmez) |
 | `egitimler/<kosu>/egitim_log.csv` | Bolum bazinda egitim gostergeleri |
+
+## Sonuclar (30 bolum, 5 tohum x 100 test araci, 18 Ekim 2026)
+
+Koridor suresi = test aracinin aga girdigi andan koridor sonuna vardigi ana kadar.
+p: ana kosuyla eslestirilmis t-testi (ayni tohumlar).
+
+| Kosu | Koridor suresi | Medyan | En yavas | Isinlanma | Kalkan mudahalesi / kosu | p (ana ile) |
+|---|---|---|---|---|---|---|
+| **ana** (tam yontem) | **665 +- 10 s** | 656 s | 1058 s | 0 | 23 | – |
+| abl_durum_sade (duran/hareketli ve kirmizi yasi yok) | 666 +- 7 s | 658 s | 961 s | 0 | 260 | 0.95 |
+| abl_kalkansiz (egitimde ve olcumde kalkan yok) | 718 +- 17 s | 686 s | 1393 s | 1 | 0 | 0.003 |
+| abl_odul_bekleme (yalniz bekleme odulu) | 723 +- 56 s | 666 s | 1788 s | 5 | 1065 | 0.06 |
+| abl_komsusuz (komsu kavsak bilgisi yok) | 879 +- 291 s | 837 s | 3056 s | 85 | 50 | 0.18 |
+| Karsilastirma: dql_safe (eski model + sonradan kalkan) | 677 +- 15 s | 673 s | 933 s | 0 | 885 | 0.15 |
+| Karsilastirma: varsayilan | 1254 +- 99 s | 1199 s | 3206 s | 0 | – | – |
+
+Yorum:
+
+- Tam yontem `dql_safe` ile ayni seviyede (fark 12 s, anlamli degil), ama kalkan
+  mudahalesi 885'ten 23'e iniyor: sonuc kuraldan degil, ogrenilen politikadan geliyor.
+- Kalkanli egitim: kalkansiz kosu anlamli bicimde daha yavas (+53 s, p = 0.003).
+- Birlesik odul: yalniz bekleme odulunde ajan aclik yaratmayi birakmiyor
+  (mudahale ~1065, ana kosuda 23) ve sure daha yavas/oynak (+57 s, p = 0.06).
+- Komsu bilgisi: kapatildiginda bir tohumda kilitlenme (1398 s, 423 isinlanma), digerlerinde
+  de ~80 s daha yavas. Tohumlar arasi sapma cok buyuk (+-291 s), p = 0.18.
+- Duran/hareketli ayrimi ve kirmizi yasi: sureye katkisi gorulmedi (666 s). Ancak kalkan
+  mudahalesi 23 yerine 260; yani bu bilgiler ajanin aclik yaratmadan ayni sonucu
+  kendi basina bulmasina yardim ediyor.
