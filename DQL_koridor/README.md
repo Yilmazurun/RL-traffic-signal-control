@@ -67,6 +67,46 @@ New-Item DQL_koridor\egitimler\ana\DUR
 Ilerleme: `egitimler\<kosu>\egitim_log.csv` (bolum basina varan arac, ortalama seyahat,
 isinlanma, acil durus, odul bilesenleri, kalkan mudahalesi, kayip).
 
+## Bagimsiz egitim tohumlari
+
+Ana yontemin sonucunun tek bir egitime bagli olmadigini gostermek icin ayni ayarlarla
+iki bagimsiz egitim daha yapildi (`--train-seed`). Egitim tohumu hem agirlik baslatmayi
+(torch/numpy/random) hem de SUMO bolum tohumlarini belirler: bolum tohumu = tohum x 1000 + bolum.
+
+| Kosu | Egitim tohumu | SUMO bolum tohumlari | Not |
+|---|---|---|---|
+| `ana` | 1 | 1001-1030 | Ilk egitim; agirlik baslatma tohumlanmamisti |
+| `ana_t2` | 2 | 2001-2030 | |
+| `ana_t3` | 3 | 3001-3030 | |
+
+```powershell
+python DQL_koridor\train_koridor.py --run ana_t2 --train-seed 2 --episodes 30
+python DQL_koridor\train_koridor.py --run ana_t3 --train-seed 3 --episodes 30
+```
+
+Egitim tohumlari, olcum (1-5) ve final test (101-110) tohumlariyla cakismaz.
+
+## Duzeltilmis talepte yeniden egitim (`duz_t1..3`)
+
+Final testte giris kuyrugu duzeltilmis talepte (bkz. `arac_talepleri/talep_profilleri.py`)
+mevcut modeller kilitlendi: egitim talebindeki yapay giris kuyrugu aga giren trafigi
+kisiyordu ve modeller bu kisilmis ortamda egitilmisti. Ayni yontem, hicbir ayar
+degistirilmeden, duzeltilmis talepte ayrica egitilir. Eski kosular (`ana`, ablasyonlar)
+ve sonuclari degismez.
+
+| Kosu | Egitim talebi | Egitim tohumu | SUMO bolum tohumlari |
+|---|---|---|---|
+| `duz_t1` | `arac_talepleri/profil_orta.rou.xml` | 11 | 11001-11030 |
+| `duz_t2` | ayni | 12 | 12001-12030 |
+| `duz_t3` | ayni | 13 | 13001-13030 |
+
+```powershell
+python DQL_koridor	rain_koridor.py --run duz_t1 --train-seed 11 --route arac_talepleri/profil_orta.rou.xml --episodes 30
+```
+
+Talep dosyasi `ayarlar.json`'a (`route_file`) yazilir. Test, egitimden ayri tohumlarla
+(101-110) ve uc profilde yapilir.
+
 ## Ablasyon kosulari
 
 Her bilesenin katkisini olcmek icin ayri kosular (ayni bolum sayisiyla):

@@ -1,0 +1,60 @@
+{
+  "aciklama": "Final test protokolunun sabit yapilandirmasi. final_test.py bu dosyayi okur; sonuclar bu degerlerle uretildi.",
+  "sumo_surumu": "1.26.0",
+  "adim_s": 1,
+  "azami_sure_s": 24000,
+  "test_tohumlari": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110],
+  "profiller": ["dusuk", "orta", "yuksek"],
+  "profil_carpanlari": {
+    "dusuk": {"ana_yol": 0.5, "yan_yol": 0.8},
+    "orta": {"ana_yol": 0.7, "yan_yol": 1.0},
+    "yuksek": {"ana_yol": 1.0, "yan_yol": 1.3}
+  },
+  "test_araclari": {
+    "dosya": "test_araclari_final.rou.xml",
+    "sayi": 100,
+    "rng_tohumu": 2026,
+    "kalkis_baslangic_s": 0.0,
+    "kalkis_bitis_s": 12000.0
+  },
+  "faz_kurallari": {
+    "karar_araligi_s": 10,
+    "asgari_yesil_s": 20
+  },
+  "kalkan": {
+    "azami_kirmizi_s": 90,
+    "sari_s": 5
+  },
+  "planlar": {
+    "ana": {
+      "aciklama": "Tum referanslar ve ana model, uc profil, 10 test tohumu",
+      "profiller": ["orta", "dusuk", "yuksek"],
+      "yontemler": ["sabit", "yesil_dalga", "kural", "dql_kalkan", "dqlk_ana", "max_pressure_kalkan", "dql", "max_pressure"]
+    },
+    "egitim_tohumlari": {
+      "aciklama": "Ana modelin bagimsiz egitim tekrarlari (egitim tohumu 2 ve 3)",
+      "profiller": ["orta", "dusuk", "yuksek"],
+      "yontemler": ["dqlk_ana_t2", "dqlk_ana_t3"],
+      "tohumlar": [101, 102, 103, 104, 105, 106, 107]
+    },
+    "duzeltilmis_egitim": {
+      "aciklama": "Ayni yontem, duzeltilmis talepte (profil_orta) yeniden egitilmis 3 kosu; test tohumlari egitimden ayri",
+      "profiller": ["orta", "dusuk", "yuksek"],
+      "yontemler": ["dqlk_duz_t1", "dqlk_duz_t2", "dqlk_duz_t3"],
+      "tohumlar": [101, 102, 103, 104, 105, 106, 107]
+    },
+    "ablasyon": {
+      "aciklama": "Ablasyonlar ve ortak test kalkaniyla kalkanli/kalkansiz egitim karsilastirmasi (orta profil)",
+      "profiller": ["orta"],
+      "yontemler": [
+        "dqlk_abl_durum_sade",
+        "dqlk_abl_odul_bekleme",
+        "dqlk_abl_komsusuz",
+        "dqlk_abl_kalkansiz",
+        "dqlk_abl_kalkansiz-tk",
+        "dqlk_ana-tz"
+      ],
+      "tohumlar": [101, 102, 103, 104, 105, 106, 107]
+    }
+  }
+}

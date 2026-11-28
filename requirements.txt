@@ -2,6 +2,8 @@
 numpy==2.3.5
 torch==2.11.0
 matplotlib==3.10.6
+scipy==1.16.3      # analiz/istatistik.py (guven araligi, t-testi, Wilcoxon)
+pytest==8.4.2      # testler/
 
 # traci ve sumolib SUMO kurulumuyla gelir ($SUMO_HOME/tools); betikler oradan yukler.
 # SUMO_HOME tanimli degilse pip ile ayni surum kurulabilir:

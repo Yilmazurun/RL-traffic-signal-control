@@ -8,8 +8,13 @@ ustune eklenir; 0-12000 s arasina sabit tohumla (42) dagitilmistir.
 Bu klasordeki betik yalnizca **degerlendirme** yapar: modelleri, ana agi, talep
 dosyasini ve detector tanimlarini degistirmez.
 
+> **Final test protokolu** (duzeltilmis talep, uc profil, 10 bagimsiz test tohumu, ag geneli
+> metrikler) ayri bir betiktir: `final_test.py`. Asagidaki "Final test protokolu" bolumune bakin.
+> Bu dosyanin geri kalani rapordaki 5 tohumlu olcumu (egitim talebi) anlatir.
+
 ## Dosyalar
 
+- `final_test.py`, `deney_ayarlari.json`, `test_araclari_final.rou.xml`, `final_sonuclar/`: final test protokolu.
 - `koridor_seyahat_suresi_olcumu.py`: tum modlari calistiran olcum betigi.
 - `test_araclari.rou.xml`: sabit tohumla uretilen 100 test araci.
 - `default_koridor.sumocfg`: orijinal ag + mevcut trafik + test araclari.
@@ -185,3 +190,76 @@ Notlar:
   `sonuclar/dql_safe_serit_bazli_v1/` altinda.
 - **green_wave_fixed.** Ofset isaretinin duzeltilmesi seyahat suresini ~140 s (%11) azaltti;
   eski `green_wave` varsayilandan anlamli farkli degil.
+
+## Final test protokolu (`final_test.py`)
+
+Rapordaki 5 tohumlu olcumun eksiklerini gidermek icin ayri bir protokol. Eski betik ve
+sonuclari degistirilmedi; final sonuclari `final_sonuclar/` altina yazilir.
+
+| Konu | Rapordaki olcum | Final test |
+|---|---|---|
+| Talep | `deneme_1.rou.xml` (egitim talebi) | `arac_talepleri/profil_{dusuk,orta,yuksek}.rou.xml` |
+| Giris kuyrugu | ~2200 s yapay giris gecikmesi | `departLane="best"`, `departSpeed="max"`, akis bitisi duzeltildi, talep kalibre edildi |
+| Tohumlar | 1-5 (yontem secimi de bunlarla yapildi) | 101-110 (yalniz test) |
+| Test araclari | `test_araclari.rou.xml` (RNG 42) | `test_araclari_final.rou.xml` (RNG 2026), ayni rota |
+| Sureler | koridor suresi (+ toplam) | giris gecikmesi, agda gecen sure, toplam sure ayri |
+| Ag geneli | yok | tamamlanma orani, tum araclarin gecikmesi ve p95, ana/yan yol, yan yol beklemesi, kuyruk |
+| Kalkan | mudahale sayisi | mudahale sayisi / karar sayisi (oran) |
+
+Tum yapilandirma `deney_ayarlari.json` dosyasinda sabittir (tohumlar, profil carpanlari,
+azami sure, kalkan esikleri ve kosu planlari).
+
+### Yontemler
+
+| Yontem | Aciklama |
+|---|---|
+| `sabit` | Mevcut sabit sureli program |
+| `yesil_dalga` | Ofseti duzeltilmis yesil dalga (`green_wave_fixed`) |
+| `kural` | Model yok: mevcut fazda kalir, yalnizca kalkan (90 s azami kirmizi) gecis yaptirir |
+| `max_pressure` / `max_pressure_kalkan` | Ogrenmesiz Max-Pressure, kalkansiz / kalkanli |
+| `dql` | Eski DQL, egitildigi haliyle (net dosyasindaki sari fazlar, 3 s) |
+| `dql_kalkan` | Eski DQL + guvenlik katmani (`dql_safe` ile ayni) |
+| `dqlk_<kosu>` | Kalkanli Koridor DQN (`DQL_koridor/egitimler/<kosu>`), egitimdeki kalkan ayariyla |
+| `dqlk_<kosu>-tk` / `-tz` | Ayni model, ortak test kalkani acik / kapali |
+
+`dql` disindaki tum uyarlamali yontemler ayni faz kurallarini kullanir: karar araligi 10 s,
+asgari yesil 20 s, iki yesil fazdan turetilen 5 s sari ve (kalkanlilarda) 90 s azami kirmizi.
+Bu esitlik `testler/test_kalkan_ve_faz.py` ile dogrulanir.
+
+### Calistirma (PowerShell, proje kokunden)
+
+```powershell
+python arac_talepleri\talep_profilleri.py                          # talep profillerini uret
+python koridor_olcumleri\final_test.py --plan ana --jobs 5          # 3 profil x 10 tohum x 8 yontem
+python koridor_olcumleri\final_test.py --plan ablasyon --jobs 5     # orta profil, ablasyonlar
+python koridor_olcumleri\final_test.py --plan egitim_tohumlari --jobs 5
+python koridor_olcumleri\final_test.py --profil orta --yontem kural dqlk_ana --tohumlar 101 102
+python koridor_olcumleri\final_test.py --ozet                       # tum_kosular.csv
+python analiz\istatistik.py                                         # tablolar + istatistik
+```
+
+Kosular kaldigi yerden devam eder: ozeti yazilmis kosu atlanir. Bir kosuyu yeniden
+olcmek icin `final_sonuclar\<profil>\ozetler\<yontem>_s<tohum>.csv` dosyasini silin.
+
+### Ciktilar (`final_sonuclar/`)
+
+| Dosya | Icerik |
+|---|---|
+| `<profil>/ozetler/<yontem>_s<tohum>.csv` | Kosu ozeti (asagidaki metrikler) |
+| `<profil>/araclar/<yontem>_s<tohum>.csv` | 100 test aracinin planlanan kalkis, giris, varis, giris gecikmesi, agda sure, toplam sure |
+| `<profil>/ham/` | `tripinfo` (tum araclar, gz), `summary` (gz), `statistic`, SUMO log (git'e girmez) |
+| `tum_kosular.csv` | Tum kosu ozetleri |
+
+### Final metrik tanimlari
+
+- `test_mean_depart_delay`: test aracinin fiili kalkisi - planlanan kalkis (giris kuyrugu).
+- `test_mean_network_time`: varis - fiili kalkis (agda gecen sure; eski "koridor suresi").
+- `test_mean_total_time`: varis - planlanan kalkis.
+- `completion_ratio`: azami sure (24000 s) icinde varan arac / yuklenen tum araclar.
+- `mean_time_loss_*`, `p95_time_loss_*`: SUMO `timeLoss` (serbest akisa gore gecikme), aga giren
+  tum araclar (varamayanlar o ana kadarki degerle). `main`: koridor akislari (`b_e_*`, `e_b_*`),
+  `side`: diger tum arka plan akislari.
+- `mean_waiting_side`, `p95_waiting_side`: yan yol araclarinin durarak gecirdigi sure.
+- `mean_halting`, `max_halting`: agda duran arac sayisi (her adim, kuyruk gostergesi).
+- `max_insertion_backlog`: aga girmeyi bekleyen en fazla arac.
+- `decisions`, `overrides`, `override_rate`: karar sayisi, kalkan mudahalesi ve orani.

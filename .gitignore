@@ -18,3 +18,14 @@ DQL_koridor/egitimler/*/checkpoint.pt
 DQL_koridor/egitimler/*/*.tmp
 DQL_koridor/egitim_*.txt
 DQL_koridor/egitimler/*/detector_egitim.add.xml
+
+# Final test protokolu: buyuk ham SUMO ciktilari ve konsol kayitlari (her kosuda yeniden uretilir).
+# Kosu ozetleri (ozetler/), arac bazli sureler (araclar/) ve tum_kosular.csv git'e girer.
+koridor_olcumleri/final_sonuclar/*/ham/
+koridor_olcumleri/final_sonuclar/*/konsol/
+koridor_olcumleri/final_sonuclar/ayarlar/
+koridor_olcumleri/final_sonuclar/kosu_*.txt
+yonetici.pid
+yonetici_kayit.txt
+yonetici_hata.txt
+DQL_koridor/egitim_*_yonetici.txt

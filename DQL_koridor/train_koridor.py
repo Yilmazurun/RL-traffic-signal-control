@@ -39,7 +39,9 @@ BASE_DETECTOR_FILE = ka.PROJECT_ROOT / "Detectors" / "detector_deneme.add.xml"
 # Talep 12000 s'de bitiyor ama giris kuyrugu ~17000-19000 s'ye kadar bosaliyor.
 # Bolum bu donemi de kapsar (eski egitimde 12000 s idi).
 EPISODE_STEPS = 19000
-# Olcumdeki tohumlar (1-5) ile cakismasin.
+# Olcumdeki tohumlar (1-5, 101-110) ile cakismasin. Bolum tohumu =
+# egitim_tohumu * 1000 + bolum. ana kosusu egitim tohumu 1'dir (1001-1030);
+# ana_t2 ve ana_t3 tohum 2 ve 3 ile bagimsiz tekrarlardir (2001-2030, 3001-3030).
 TRAIN_SEED_OFFSET = 1000
 
 GAMMA = 0.95
@@ -200,12 +202,12 @@ def write_detector_file(run_dir):
     return add_file
 
 
-def start_sumo(seed, add_file):
+def start_sumo(seed, add_file, route_file=ROUTE_FILE):
     traci.start(
         [
             "sumo",
             "-n", str(NET_FILE),
-            "-r", str(ROUTE_FILE),
+            "-r", str(route_file),
             "-a", str(add_file),
             "--step-length", "1",
             "--lateral-resolution", "0",
@@ -251,9 +253,9 @@ def append_log(run_dir, row):
         writer.writerow(row)
 
 
-def run_episode(episode, agents, learners, epsilon, add_file, max_steps):
-    seed = TRAIN_SEED_OFFSET + episode
-    start_sumo(seed, add_file)
+def run_episode(episode, agents, learners, epsilon, add_file, max_steps, train_seed=1, route_file=ROUTE_FILE):
+    seed = TRAIN_SEED_OFFSET * train_seed + episode
+    start_sumo(seed, add_file, route_file)
     wall_start = time.time()
 
     for agent in agents:
@@ -356,6 +358,17 @@ def parse_args():
     parser.add_argument("--no-red-age", action="store_true", help="Kirmizi yasi bilgisini kapat.")
     parser.add_argument("--no-moving", action="store_true", help="Duran/hareketli ayrimini kapat.")
     parser.add_argument("--cpu", action="store_true", help="GPU varsa bile CPU kullan.")
+    parser.add_argument(
+        "--train-seed",
+        type=int,
+        help="Egitim tohumu (yeni kosu icin). Ag agirliklari ve SUMO bolum tohumlari buna baglidir. "
+        "Verilmezse 1 (ana kosusuyla ayni SUMO tohumlari, agirlik baslatma tohumsuz).",
+    )
+    parser.add_argument(
+        "--route",
+        help="Egitim talebi (yeni kosu icin). Verilmezse arac_talepleri/deneme_1.rou.xml. "
+        "Ornek: arac_talepleri/profil_orta.rou.xml (duzeltilmis talep).",
+    )
     return parser.parse_args()
 
 
@@ -371,6 +384,16 @@ def build_settings(args):
         settings["red_age"] = False
     if args.no_moving:
         settings["moving"] = False
+    if args.train_seed is not None:
+        settings["train_seed"] = args.train_seed
+    if args.route:
+        # Proje kokune gore goreli yol; eski kosularda bu anahtar yoktur (deneme_1.rou.xml).
+        route = Path(args.route)
+        if not route.is_absolute():
+            route = ka.PROJECT_ROOT / route
+        if not route.exists():
+            sys.exit(f"Egitim talebi bulunamadi: {route}")
+        settings["route_file"] = route.resolve().relative_to(ka.PROJECT_ROOT).as_posix()
     return settings
 
 
@@ -388,7 +411,8 @@ def main():
         start_episode = checkpoint["episode"] + 1
         requested = build_settings(args)
         if requested != settings and any(
-            [args.reward, args.no_shield, args.no_neighbors, args.no_red_age, args.no_moving]
+            [args.reward, args.no_shield, args.no_neighbors, args.no_red_age, args.no_moving,
+             args.train_seed is not None, args.route]
         ):
             sys.exit(
                 f"Bu kosu farkli ayarlarla baslatilmis: {settings}\n"
@@ -404,6 +428,15 @@ def main():
 
     print(f"Ayarlar: {settings}")
     print(f"Cihaz: {device}")
+    train_seed = settings.get("train_seed", 1)
+    route_file = ka.PROJECT_ROOT / settings["route_file"] if "route_file" in settings else ROUTE_FILE
+    print(f"Egitim talebi: {route_file}")
+
+    # Yeni kosuda agirlik baslatma tekrarlanabilir olsun (devamda RNG durumu checkpoint'ten gelir).
+    if checkpoint is None and "train_seed" in settings:
+        random.seed(train_seed)
+        np.random.seed(train_seed)
+        torch.manual_seed(train_seed)
 
     agents = [ka.KoridorAgent(config, settings) for config in ka.load_configs()]
     ka.link_neighbors(agents)
@@ -431,7 +464,7 @@ def main():
         print(f"\n=== {args.run}: bolum {episode} (epsilon {epsilon:.3f}) ===", flush=True)
 
         try:
-            row = run_episode(episode, agents, learners, epsilon, add_file, args.max_steps)
+            row = run_episode(episode, agents, learners, epsilon, add_file, args.max_steps, train_seed, route_file)
         except KeyboardInterrupt:
             try:
                 traci.close()

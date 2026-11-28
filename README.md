@@ -20,7 +20,12 @@ karsilastirilir.
 | `DQL_koridor/` | Yeni yontem: kalkanli, cok metrikli, koridor farkindalikli DQN (10 ajan birlikte, devam ettirilebilir egitim). Ayrinti: [DQL_koridor/README.md](DQL_koridor/README.md) |
 | `DQL_kuyruk_uzunlugu/`, `QL/`, `main.py`, `agent.py` | Onceki denemeler (kuyruk odullu DQL, tablo Q-ogrenme) |
 | `normal_sonuclar/`, `yesil_dalga_sonuclar/` | Eski olcum ciktilari |
-| `rapor_kaynaklari/` | Rapor belgeleri |
+| `arac_talepleri/talep_profilleri.py`, `profil_*.rou.xml` | Final test talep profilleri (dusuk / orta / yuksek; sentetik) |
+| `koridor_olcumleri/final_test.py`, `deney_ayarlari.json` | Final test protokolu (3 profil x 10 test tohumu, ag geneli metrikler) |
+| `analiz/istatistik.py` | Sonuc tablolari, eslestirilmis farklar, %95 guven araligi, Holm duzeltmesi |
+| `testler/` | Kalkan, sari gecis, Max-Pressure birim testleri; SUMO senaryo guvenlik testleri; hata durumlari |
+| `panel/izleme_paneli.py` | Canli trafik izleme paneli (istege bagli) |
+| `rapor_kaynaklari/` | Rapor belgeleri, `kaynakca.md` |
 
 ## Gereksinimler
 
@@ -66,3 +71,61 @@ Tek bir kavsagin modelini egitmek (modelleri degistirir, dikkat):
 ```powershell
 python DQL_bekleme_suresi\train_turkis_kavsak.py
 ```
+
+## Final test protokolu ve tekrar uretim
+
+Tum final sonuclari su komutlarla uretilir (Windows, SUMO 1.26.0, `SUMO_HOME` tanimli):
+
+```powershell
+pip install -r requirements.txt
+python arac_talepleri\talep_profilleri.py                       # 1) talep profilleri
+python -m pytest testler -q                                       # 2) testler (~2 dk)
+# 3) ek egitim tohumlari (her biri ~10-15 saat; modeller depoda hazir)
+python DQL_koridor\train_koridor.py --run ana_t2 --train-seed 2 --episodes 30
+python DQL_koridor\train_koridor.py --run ana_t3 --train-seed 3 --episodes 30
+# 4) olcumler (kaldigi yerden devam eder)
+python koridor_olcumleri\final_test.py --plan ana ablasyon egitim_tohumlari --jobs 5
+# 5) tablolar ve istatistik -> analiz\sonuclar\ISTATISTIK.md
+python analiz\istatistik.py
+```
+
+Deney yapilandirmasi `koridor_olcumleri/deney_ayarlari.json` dosyasinda sabittir.
+Egitilmis agirliklar: `DQL_koridor/egitimler/<kosu>/modeller.pt` (Koridor DQN) ve
+`DQL_bekleme_suresi/kavsaklar/<kavsak>/dql_bekleme_suresi_model.pth` (DQL).
+Ham sonuc CSV'leri: `koridor_olcumleri/final_sonuclar/<profil>/{ozetler,araclar}/`.
+
+Izleme paneli:
+
+```powershell
+python panel\izleme_paneli.py
+```
+
+Talep sentetiktir; gercek trafik sayimina dayanmaz. Sonuclar yalnizca SUMO simulasyonudur.
+
+## Uzun isleri baslatma / durdurma (`yonetici.py`)
+
+Egitimler ve final olcumleri tek bir yonetici ile calisir. VS Code veya terminal
+kapansa da arka planda devam eder; istenildigi an durdurulabilir.
+
+```powershell
+python yonetici.py baslat   # baslat veya kaldigi yerden devam et
+python yonetici.py durdur   # hemen durdur
+python yonetici.py durum    # egitim bolumleri ve olcum kosulari
+```
+
+- Durdurunca yarim kalan egitim bolumu ve yarim kalan olcum kosusu kaybolur (en fazla ~25 dk).
+  Tekrar `baslat` denince egitimler son tamamlanan bolumden, olcumler son tamamlanan kosudan devam eder.
+- Bilgisayar yeniden baslatilirsa isler durur; `python yonetici.py baslat` ile devam edilir.
+- Isler ve paralellik: `yonetici_isleri.json`. Kayit: `yonetici_kayit.txt`, egitim konsollari:
+  `DQL_koridor/egitim_<kosu>_yonetici.txt`, olcum konsollari: `koridor_olcumleri/final_sonuclar/kosu_<plan>.txt`.
+
+Yonetici su isleri yapar:
+
+| Is | Aciklama |
+|---|---|
+| `ana_t2`, `ana_t3` egitimi | Mevcut yontemin (eski egitim talebi) ek egitim tohumlari 2 ve 3 |
+| `duz_t1..3` egitimi | Ayni yontem, **duzeltilmis talepte** (`profil_orta.rou.xml`) yeniden egitim, tohum 11-13. Eski modeller ve sonuclar degismez |
+| `ana` olcum plani | Tum referanslar + mevcut model, 3 profil x 10 test tohumu |
+| `ablasyon` olcum plani | Ablasyonlar ve ortak test kalkani karsilastirmasi (orta profil) |
+| `egitim_tohumlari` | `ana_t2`, `ana_t3` bitince olculur |
+| `duzeltilmis_egitim` | `duz_t1..3` bitince olculur |

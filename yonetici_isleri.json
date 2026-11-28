@@ -1,0 +1,23 @@
+{
+  "aciklama": "yonetici.py'nin calistirdigi isler. Egitimler bolum bolum kaydedilir, olcumler kosu kosu; durdurulup yeniden baslatilinca kaldigi yerden devam eder.",
+  "en_fazla_egitim": 4,
+  "olcum_paralel": 5,
+  "egitimler": [
+    {"kosu": "ana_t2", "bolum": 30, "arguman": ["--train-seed", "2"],
+     "not": "Mevcut yontem, eski egitim talebi, egitim tohumu 2"},
+    {"kosu": "ana_t3", "bolum": 30, "arguman": ["--train-seed", "3"],
+     "not": "Mevcut yontem, eski egitim talebi, egitim tohumu 3"},
+    {"kosu": "duz_t1", "bolum": 30, "arguman": ["--train-seed", "11", "--route", "arac_talepleri/profil_orta.rou.xml"],
+     "not": "Ayni yontem, duzeltilmis talepte yeniden egitim, tohum 11"},
+    {"kosu": "duz_t2", "bolum": 30, "arguman": ["--train-seed", "12", "--route", "arac_talepleri/profil_orta.rou.xml"],
+     "not": "Ayni yontem, duzeltilmis talepte yeniden egitim, tohum 12"},
+    {"kosu": "duz_t3", "bolum": 30, "arguman": ["--train-seed", "13", "--route", "arac_talepleri/profil_orta.rou.xml"],
+     "not": "Ayni yontem, duzeltilmis talepte yeniden egitim, tohum 13"}
+  ],
+  "olcumler": [
+    {"plan": "ana", "gerekli_egitimler": []},
+    {"plan": "ablasyon", "gerekli_egitimler": []},
+    {"plan": "egitim_tohumlari", "gerekli_egitimler": ["ana_t2", "ana_t3"]},
+    {"plan": "duzeltilmis_egitim", "gerekli_egitimler": ["duz_t1", "duz_t2", "duz_t3"]}
+  ]
+}
