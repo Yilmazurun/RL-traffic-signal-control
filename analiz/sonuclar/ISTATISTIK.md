@@ -36,80 +36,312 @@ n = 5 ile Wilcoxon testinin ulasabilecegi en kucuk iki yonlu p degeri 0,0625'tir
 
 ## B. Final test protokolu (duzeltilmis talep, test tohumlari 101-110)
 
+### Profil: dusuk
+
+**Koridor test araclari** (ort. ± tohumlar arasi sd; sureler yalniz varan araclar)
+
+| Yontem | Tohum | Varan | Giris gecikmesi (s) | Agda gecen sure (s) | Toplam sure (s) | Agda sure p95 (s) |
+|---|---|---|---|---|---|---|
+| Sabit sureli | 10 | 1000/1000 | 0.5 ± 0.0 | 1229.6 ± 93.1 | 1230.1 ± 93.1 | 1769.4 ± 95.2 |
+| Yesil dalga (ofset duzeltilmis) | 10 | 1000/1000 | 0.5 ± 0.0 | 1422.2 ± 68.5 | 1422.7 ± 68.5 | 2029.3 ± 86.6 |
+| Max-Pressure | 10 | 1000/1000 | 0.5 ± 0.0 | 1754.3 ± 49.0 | 1754.8 ± 49.0 | 2517.8 ± 192.3 |
+| Max-Pressure + kalkan | 10 | 940/1000 | 0.5 ± 0.0 | 3106.8 ± 637.3 | 3107.3 ± 637.3 | 6172.7 ± 2326.6 |
+| Yalniz kural | 10 | 994/1000 | 0.5 ± 0.0 | 3067.2 ± 726.8 | 3067.7 ± 726.8 | 4802.5 ± 1863.0 |
+| DQL (egitildigi haliyle) | 10 | 1000/1000 | 0.5 ± 0.0 | 879.7 ± 27.7 | 880.2 ± 27.7 | 1124.3 ± 31.6 |
+| DQL + guvenlik katmani | 10 | 1000/1000 | 0.5 ± 0.0 | 1644.9 ± 81.2 | 1645.4 ± 81.2 | 2602.8 ± 147.3 |
+| Kalkanli Koridor DQN (egitim tohumu 1) | 10 | 1000/1000 | 0.5 ± 0.0 | 956.7 ± 121.1 | 957.2 ± 121.1 | 1423.5 ± 261.8 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | 700/700 | 0.5 ± 0.0 | 1043.0 ± 128.4 | 1043.5 ± 128.4 | 1481.8 ± 164.6 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | 700/700 | 0.5 ± 0.0 | 961.1 ± 98.5 | 961.6 ± 98.5 | 1445.2 ± 145.8 |
+
+**Ag geneli** (tohum ortalamasi)
+
+| Yontem | Tamamlanan arac orani | Ort. gecikme, tum araclar (s) | p95 gecikme, tum araclar (s) | Ort. gecikme, ana yol (s) | Ort. gecikme, yan yol (s) | Ort. bekleme, yan yol (s) | p95 bekleme, yan yol (s) | Ort. duran arac (kuyruk) | En cok duran arac |
+|---|---|---|---|---|---|---|---|---|---|
+| Sabit sureli | 1.000 | 132.9 | 639.9 | 92.3 | 213.0 | 150.7 | 739.1 | 315.0 | 701.9 |
+| Yesil dalga (ofset duzeltilmis) | 1.000 | 140.8 | 712.9 | 104.3 | 211.8 | 151.2 | 705.5 | 367.3 | 735.4 |
+| Max-Pressure | 1.000 | 220.5 | 849.0 | 81.5 | 500.6 | 416.1 | 2230.4 | 456.5 | 875.2 |
+| Max-Pressure + kalkan | 0.980 | 440.2 | 1972.7 | 246.0 | 827.1 | 735.6 | 5022.8 | 948.2 | 1438.5 |
+| Yalniz kural | 0.996 | 259.4 | 1197.4 | 210.1 | 349.7 | 281.4 | 1477.0 | 540.9 | 1289.9 |
+| DQL (egitildigi haliyle) | 1.000 | 42.8 | 112.4 | 29.6 | 68.9 | 54.4 | 95.5 | 74.3 | 221.1 |
+| DQL + guvenlik katmani | 1.000 | 85.1 | 308.1 | 72.4 | 106.2 | 76.1 | 128.2 | 211.3 | 515.5 |
+| Kalkanli Koridor DQN (egitim tohumu 1) | 1.000 | 47.8 | 135.4 | 38.7 | 64.2 | 42.2 | 151.7 | 146.5 | 361.1 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 1.000 | 51.8 | 199.7 | 42.6 | 68.3 | 44.5 | 197.1 | 155.2 | 375.9 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 1.000 | 41.7 | 140.8 | 38.6 | 46.0 | 29.7 | 91.1 | 121.9 | 328.6 |
+
+**Guvenlik ve kalkan** (kosu basina ortalama; mudahale orani = mudahale / karar)
+
+| Yontem | Isinlanma | Acil durus | Carpisma | Sarisiz gecis | Karar | Kalkan mudahalesi | Mudahale orani |
+|---|---|---|---|---|---|---|---|
+| Sabit sureli | 0.0 | 0.1 | 0.0 | 0.0 | – | – |  |
+| Yesil dalga (ofset duzeltilmis) | 0.1 | 0.1 | 0.1 | 0.0 | – | – |  |
+| Max-Pressure | 754.0 | 0.0 | 0.0 | 0.4 | 18774.0 | 0.0 | %0.0 |
+| Max-Pressure + kalkan | 1420.1 | 0.0 | 0.0 | 0.0 | 15248.3 | 1499.3 | %9.8 |
+| Yalniz kural | 372.9 | 0.0 | 0.0 | 0.0 | 17502.4 | 2457.4 | %14.1 |
+| DQL (egitildigi haliyle) | 219.7 | 35.3 | 0.1 | 2086.9 | 18280.6 | 0.0 | %0.0 |
+| DQL + guvenlik katmani | 78.2 | 0.0 | 0.0 | 2.3 | 9845.6 | 630.9 | %6.6 |
+| Kalkanli Koridor DQN (egitim tohumu 1) | 1.4 | 0.0 | 0.0 | 0.0 | 5978.5 | 73.8 | %1.2 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 6.0 | 0.0 | 0.0 | 0.0 | 6129.0 | 79.0 | %1.3 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 0.0 | 0.0 | 0.0 | 0.0 | 5858.0 | 74.4 | %1.3 |
+
+**Eslestirilmis fark: yontem − Kalkanli Koridor DQN (agda gecen sure)**, Holm ailesi = bu tablo
+
+| Yontem | n | Ort. fark | %95 GA | p (t) | p (Holm) | p (Wilcoxon) |
+|---|---|---|---|---|---|---|
+| Sabit sureli | 10 | +272.8 | [+173.0, +372.7] | <0.001 | <0.001 | 0.004 |
+| Yesil dalga (ofset duzeltilmis) | 10 | +465.5 | [+367.0, +564.0] | <0.001 | <0.001 | 0.002 |
+| Max-Pressure | 10 | +797.5 | [+706.8, +888.2] | <0.001 | <0.001 | 0.002 |
+| Max-Pressure + kalkan | 10 | +2150.1 | [+1733.2, +2566.9] | <0.001 | <0.001 | 0.002 |
+| Yalniz kural | 10 | +2110.5 | [+1568.7, +2652.3] | <0.001 | <0.001 | 0.002 |
+| DQL (egitildigi haliyle) | 10 | -77.0 | [-151.4, -2.7] | 0.044 | 0.087 | 0.027 |
+| DQL + guvenlik katmani | 10 | +688.2 | [+599.5, +776.8] | <0.001 | <0.001 | 0.002 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | +101.6 | [+50.0, +153.2] | 0.003 | 0.009 | 0.016 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | +19.7 | [-77.4, +116.9] | 0.637 | 0.637 | 0.812 |
+
+**Eslestirilmis fark: yontem − Kalkanli Koridor DQN (toplam sure)**, Holm ailesi = bu tablo
+
+| Yontem | n | Ort. fark | %95 GA | p (t) | p (Holm) | p (Wilcoxon) |
+|---|---|---|---|---|---|---|
+| Sabit sureli | 10 | +272.8 | [+173.0, +372.7] | <0.001 | <0.001 | 0.004 |
+| Yesil dalga (ofset duzeltilmis) | 10 | +465.5 | [+367.0, +564.0] | <0.001 | <0.001 | 0.002 |
+| Max-Pressure | 10 | +797.5 | [+706.8, +888.2] | <0.001 | <0.001 | 0.002 |
+| Max-Pressure + kalkan | 10 | +2150.0 | [+1733.2, +2566.9] | <0.001 | <0.001 | 0.002 |
+| Yalniz kural | 10 | +2110.5 | [+1568.7, +2652.3] | <0.001 | <0.001 | 0.002 |
+| DQL (egitildigi haliyle) | 10 | -77.0 | [-151.4, -2.7] | 0.044 | 0.087 | 0.027 |
+| DQL + guvenlik katmani | 10 | +688.2 | [+599.5, +776.8] | <0.001 | <0.001 | 0.002 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | +101.6 | [+50.0, +153.2] | 0.003 | 0.009 | 0.016 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | +19.7 | [-77.4, +116.9] | 0.637 | 0.637 | 0.812 |
+
+**Eslestirilmis fark: yontem − Kalkanli Koridor DQN (tum araclarin ort. gecikmesi)**, Holm ailesi = bu tablo
+
+| Yontem | n | Ort. fark | %95 GA | p (t) | p (Holm) | p (Wilcoxon) |
+|---|---|---|---|---|---|---|
+| Sabit sureli | 10 | +85.2 | [+79.7, +90.7] | <0.001 | <0.001 | 0.002 |
+| Yesil dalga (ofset duzeltilmis) | 10 | +93.1 | [+87.6, +98.6] | <0.001 | <0.001 | 0.002 |
+| Max-Pressure | 10 | +172.7 | [+152.3, +193.1] | <0.001 | <0.001 | 0.002 |
+| Max-Pressure + kalkan | 10 | +392.4 | [+348.9, +435.9] | <0.001 | <0.001 | 0.002 |
+| Yalniz kural | 10 | +211.7 | [+136.6, +286.7] | <0.001 | <0.001 | 0.002 |
+| DQL (egitildigi haliyle) | 10 | -5.0 | [-9.2, -0.8] | 0.024 | 0.042 | 0.014 |
+| DQL + guvenlik katmani | 10 | +37.4 | [+24.8, +49.9] | <0.001 | <0.001 | 0.002 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | +5.3 | [+1.8, +8.9] | 0.010 | 0.030 | 0.016 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | -4.8 | [-8.6, -1.0] | 0.021 | 0.042 | 0.031 |
+
+**Egitim tohumlari** (3 bagimsiz egitim): agda gecen sure dqlk_ana: 956.7 s, dqlk_ana_t2: 1043.0 s, dqlk_ana_t3: 961.1 s; egitimler arasi ort. 986.9 ± 48.6 s.
+
 ### Profil: orta
 
 **Koridor test araclari** (ort. ± tohumlar arasi sd; sureler yalniz varan araclar)
 
 | Yontem | Tohum | Varan | Giris gecikmesi (s) | Agda gecen sure (s) | Toplam sure (s) | Agda sure p95 (s) |
 |---|---|---|---|---|---|---|
-| Sabit sureli | 6 | 600/600 | 95.4 ± 42.9 | 2570.5 ± 117.0 | 2665.9 ± 139.2 | 3656.3 ± 304.7 |
-| Yesil dalga (ofset duzeltilmis) | 6 | 600/600 | 48.9 ± 30.3 | 2492.6 ± 122.6 | 2541.4 ± 146.1 | 3478.6 ± 259.5 |
-| Max-Pressure | 5 | 496/500 | 422.9 ± 374.8 | 2450.3 ± 130.0 | 2873.2 ± 384.9 | 4339.8 ± 1410.5 |
-| Max-Pressure + kalkan | 4 | 370/400 | 0.5 ± 0.0 | 3235.6 ± 236.1 | 3236.1 ± 236.0 | 6368.1 ± 1248.8 |
-| Yalniz kural | 5 | 498/500 | 0.5 ± 0.0 | 4135.2 ± 776.1 | 4135.7 ± 776.1 | 6390.2 ± 1896.7 |
-| DQL (egitildigi haliyle) | 5 | 500/500 | 0.5 ± 0.0 | 1756.7 ± 111.6 | 1757.2 ± 111.6 | 2884.6 ± 218.1 |
-| DQL + guvenlik katmani | 5 | 499/500 | 0.5 ± 0.0 | 2625.7 ± 498.1 | 2626.2 ± 498.1 | 5073.7 ± 1868.5 |
-| Kalkanli Koridor DQN (egitim tohumu 1) | 5 | 492/500 | 0.5 ± 0.0 | 2137.9 ± 613.0 | 2138.4 ± 613.0 | 3995.6 ± 2122.1 |
+| Sabit sureli | 10 | 1000/1000 | 96.3 ± 34.6 | 2570.0 ± 96.4 | 2666.2 ± 110.4 | 3640.1 ± 243.1 |
+| Yesil dalga (ofset duzeltilmis) | 10 | 999/1000 | 44.6 ± 26.7 | 2643.5 ± 384.5 | 2688.1 ± 387.2 | 3833.8 ± 820.3 |
+| Max-Pressure | 10 | 989/1000 | 640.8 ± 502.6 | 2606.7 ± 346.3 | 3247.6 ± 771.8 | 4776.3 ± 1948.2 |
+| Max-Pressure + kalkan | 10 | 939/1000 | 0.5 ± 0.0 | 3189.7 ± 345.4 | 3190.2 ± 345.4 | 5776.8 ± 1549.5 |
+| Yalniz kural | 10 | 998/1000 | 0.5 ± 0.0 | 4048.5 ± 695.5 | 4049.0 ± 695.5 | 6049.5 ± 1736.8 |
+| DQL (egitildigi haliyle) | 10 | 1000/1000 | 0.5 ± 0.0 | 1766.8 ± 95.2 | 1767.3 ± 95.2 | 2826.4 ± 175.9 |
+| DQL + guvenlik katmani | 10 | 994/1000 | 0.5 ± 0.0 | 3321.7 ± 1576.0 | 3322.2 ± 1576.0 | 6190.2 ± 3166.2 |
+| Kalkanli Koridor DQN (egitim tohumu 1) | 10 | 973/1000 | 0.5 ± 0.0 | 2323.5 ± 763.9 | 2324.0 ± 763.9 | 4490.5 ± 2508.4 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | 700/700 | 0.5 ± 0.0 | 2925.3 ± 812.8 | 2925.8 ± 812.8 | 5985.0 ± 2201.9 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | 685/700 | 0.5 ± 0.0 | 2442.7 ± 547.8 | 2443.2 ± 547.8 | 3945.2 ± 1441.4 |
+| Ablasyon: sade durum | 7 | 673/700 | 0.5 ± 0.0 | 3726.9 ± 730.0 | 3727.4 ± 730.0 | 6890.7 ± 3230.7 |
+| Ablasyon: yalniz bekleme odulu | 7 | 696/700 | 0.5 ± 0.0 | 4561.7 ± 870.1 | 4562.2 ± 870.1 | 8206.0 ± 1843.0 |
+| Ablasyon: komsusuz | 7 | 683/700 | 0.5 ± 0.0 | 2562.3 ± 405.0 | 2562.8 ± 405.0 | 4209.0 ± 1148.4 |
+| Ablasyon: kalkansiz egitim, test kalkani kapali | 7 | 668/700 | 5.3 ± 12.6 | 3109.2 ± 798.4 | 3114.4 ± 798.0 | 5616.3 ± 1842.1 |
+| Kalkansiz egitim + ortak test kalkani | 7 | 680/700 | 10.2 ± 25.0 | 2808.6 ± 606.5 | 2818.8 ± 608.6 | 4835.1 ± 1645.4 |
+| Kalkanli egitim, test kalkani kapali | 7 | 679/700 | 0.5 ± 0.0 | 2928.2 ± 1154.5 | 2928.7 ± 1154.5 | 5113.5 ± 2475.3 |
 
 **Ag geneli** (tohum ortalamasi)
 
 | Yontem | Tamamlanan arac orani | Ort. gecikme, tum araclar (s) | p95 gecikme, tum araclar (s) | Ort. gecikme, ana yol (s) | Ort. gecikme, yan yol (s) | Ort. bekleme, yan yol (s) | p95 bekleme, yan yol (s) | Ort. duran arac (kuyruk) | En cok duran arac |
 |---|---|---|---|---|---|---|---|---|---|
-| Sabit sureli | 1.000 | 228.7 | 861.8 | 189.1 | 312.3 | 208.9 | 844.1 | 517.1 | 1190.0 |
-| Yesil dalga (ofset duzeltilmis) | 1.000 | 222.7 | 918.7 | 181.4 | 310.2 | 214.1 | 831.8 | 537.8 | 1193.8 |
-| Max-Pressure | 0.996 | 282.0 | 1091.1 | 141.6 | 604.7 | 503.1 | 3123.7 | 722.3 | 1366.6 |
-| Max-Pressure + kalkan | 0.982 | 406.5 | 1482.1 | 229.8 | 803.2 | 713.1 | 4340.4 | 1097.5 | 1529.5 |
-| Yalniz kural | 0.994 | 310.5 | 1340.0 | 270.7 | 391.0 | 313.5 | 1218.3 | 794.4 | 1808.0 |
-| DQL (egitildigi haliyle) | 0.998 | 118.1 | 486.9 | 86.9 | 185.0 | 139.2 | 485.7 | 272.3 | 694.2 |
-| DQL + guvenlik katmani | 0.993 | 240.4 | 913.8 | 183.0 | 363.6 | 289.3 | 1062.5 | 611.6 | 1171.2 |
-| Kalkanli Koridor DQN (egitim tohumu 1) | 0.994 | 216.0 | 701.6 | 160.3 | 335.5 | 264.9 | 795.1 | 570.2 | 1012.0 |
+| Sabit sureli | 1.000 | 229.8 | 862.2 | 190.1 | 313.6 | 210.0 | 841.6 | 518.5 | 1198.4 |
+| Yesil dalga (ofset duzeltilmis) | 0.999 | 240.2 | 979.4 | 192.7 | 341.5 | 243.0 | 961.1 | 587.6 | 1239.2 |
+| Max-Pressure | 0.996 | 287.8 | 1104.4 | 143.1 | 620.7 | 516.9 | 3269.0 | 734.6 | 1369.8 |
+| Max-Pressure + kalkan | 0.982 | 411.1 | 1476.0 | 232.3 | 816.7 | 725.2 | 4500.8 | 1103.3 | 1554.0 |
+| Yalniz kural | 0.994 | 311.9 | 1338.5 | 270.2 | 396.4 | 316.5 | 1284.9 | 793.1 | 1831.8 |
+| DQL (egitildigi haliyle) | 0.999 | 119.4 | 495.8 | 87.8 | 187.5 | 141.4 | 517.2 | 274.5 | 710.1 |
+| DQL + guvenlik katmani | 0.992 | 255.7 | 959.9 | 193.1 | 389.0 | 314.4 | 1342.2 | 658.1 | 1228.3 |
+| Kalkanli Koridor DQN (egitim tohumu 1) | 0.994 | 223.5 | 738.7 | 164.4 | 349.4 | 278.5 | 988.7 | 591.4 | 1059.6 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 0.997 | 195.7 | 788.7 | 174.0 | 236.1 | 171.4 | 484.9 | 494.2 | 1077.0 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 0.990 | 293.4 | 901.6 | 199.2 | 500.2 | 415.9 | 1703.0 | 774.9 | 1325.7 |
+| Ablasyon: sade durum | 0.988 | 304.6 | 1049.3 | 197.1 | 533.4 | 454.2 | 1592.0 | 816.2 | 1355.3 |
+| Ablasyon: yalniz bekleme odulu | 0.989 | 325.4 | 1357.7 | 250.2 | 479.2 | 398.3 | 1892.9 | 855.9 | 1436.0 |
+| Ablasyon: komsusuz | 0.991 | 287.8 | 864.5 | 209.3 | 456.6 | 376.7 | 1053.8 | 730.2 | 1250.3 |
+| Ablasyon: kalkansiz egitim, test kalkani kapali | 0.989 | 316.3 | 978.2 | 200.7 | 569.7 | 492.3 | 2603.5 | 842.3 | 1434.7 |
+| Kalkansiz egitim + ortak test kalkani | 0.990 | 272.7 | 888.2 | 186.7 | 458.0 | 381.2 | 1356.1 | 718.1 | 1249.3 |
+| Kalkanli egitim, test kalkani kapali | 0.992 | 267.0 | 831.5 | 183.0 | 446.7 | 370.1 | 1070.9 | 678.9 | 1228.9 |
 
 **Guvenlik ve kalkan** (kosu basina ortalama; mudahale orani = mudahale / karar)
 
 | Yontem | Isinlanma | Acil durus | Carpisma | Sarisiz gecis | Karar | Kalkan mudahalesi | Mudahale orani |
 |---|---|---|---|---|---|---|---|
-| Sabit sureli | 0.0 | 0.0 | 0.0 | 0.0 | – | – |  |
-| Yesil dalga (ofset duzeltilmis) | 0.0 | 0.0 | 0.0 | 0.0 | – | – |  |
-| Max-Pressure | 1155.0 | 0.0 | 0.0 | 2.4 | 20130.0 | 0.0 | %0.0 |
-| Max-Pressure + kalkan | 1592.2 | 0.0 | 0.2 | 0.0 | 15460.2 | 1615.0 | %10.4 |
-| Yalniz kural | 481.8 | 0.0 | 0.0 | 0.0 | 18708.0 | 2636.2 | %14.1 |
-| DQL (egitildigi haliyle) | 402.0 | 54.6 | 0.8 | 2618.0 | 17182.4 | 0.0 | %0.0 |
-| DQL + guvenlik katmani | 645.0 | 0.0 | 0.2 | 14.8 | 15858.0 | 760.0 | %4.8 |
-| Kalkanli Koridor DQN (egitim tohumu 1) | 577.4 | 0.0 | 0.0 | 0.0 | 11598.6 | 298.4 | %2.4 |
+| Sabit sureli | 0.1 | 0.0 | 0.1 | 0.0 | – | – |  |
+| Yesil dalga (ofset duzeltilmis) | 77.2 | 0.0 | 0.0 | 0.0 | – | – |  |
+| Max-Pressure | 1187.4 | 0.0 | 0.1 | 2.0 | 20131.8 | 0.0 | %0.0 |
+| Max-Pressure + kalkan | 1606.0 | 0.0 | 0.1 | 0.0 | 15384.2 | 1611.6 | %10.5 |
+| Yalniz kural | 480.2 | 0.0 | 0.1 | 0.0 | 18732.2 | 2624.0 | %14.0 |
+| DQL (egitildigi haliyle) | 398.6 | 57.7 | 0.5 | 2655.7 | 17126.4 | 0.0 | %0.0 |
+| DQL + guvenlik katmani | 714.2 | 0.0 | 0.2 | 14.2 | 15839.4 | 811.3 | %5.1 |
+| Kalkanli Koridor DQN (egitim tohumu 1) | 624.1 | 0.0 | 0.0 | 0.0 | 11640.0 | 329.4 | %2.7 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 377.9 | 0.0 | 0.1 | 0.0 | 12757.4 | 315.9 | %2.4 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 981.0 | 0.0 | 0.0 | 0.0 | 14156.6 | 424.1 | %3.0 |
+| Ablasyon: sade durum | 1086.3 | 0.0 | 0.0 | 0.3 | 14933.4 | 808.7 | %5.4 |
+| Ablasyon: yalniz bekleme odulu | 1015.1 | 0.0 | 0.1 | 0.3 | 15824.3 | 1193.4 | %7.6 |
+| Ablasyon: komsusuz | 873.4 | 0.1 | 0.0 | 0.0 | 13595.1 | 339.9 | %2.5 |
+| Ablasyon: kalkansiz egitim, test kalkani kapali | 1097.3 | 0.0 | 0.0 | 0.0 | 15264.1 | 0.0 | %0.0 |
+| Kalkansiz egitim + ortak test kalkani | 909.0 | 0.0 | 0.0 | 0.0 | 13313.7 | 430.0 | %3.1 |
+| Kalkanli egitim, test kalkani kapali | 781.4 | 0.0 | 0.0 | 0.0 | 15333.9 | 0.0 | %0.0 |
 
 **Eslestirilmis fark: yontem − Kalkanli Koridor DQN (agda gecen sure)**, Holm ailesi = bu tablo
 
 | Yontem | n | Ort. fark | %95 GA | p (t) | p (Holm) | p (Wilcoxon) |
 |---|---|---|---|---|---|---|
-| Sabit sureli | 5 | +433.7 | [-359.2, +1226.6] | 0.203 | 1.000 | 0.312 |
-| Yesil dalga (ofset duzeltilmis) | 5 | +353.2 | [-513.1, +1219.4] | 0.321 | 1.000 | 0.312 |
-| Max-Pressure | 5 | +312.3 | [-520.6, +1145.3] | 0.357 | 1.000 | 0.312 |
-| Max-Pressure + kalkan | 4 | +1174.0 | [-252.7, +2600.8] | 0.079 | 0.475 | 0.250 |
-| Yalniz kural | 5 | +1997.2 | [+615.2, +3379.2] | 0.016 | 0.112 | 0.062 |
-| DQL (egitildigi haliyle) | 5 | -381.2 | [-1260.9, +498.5] | 0.295 | 1.000 | 0.312 |
-| DQL + guvenlik katmani | 5 | +487.7 | [-579.4, +1554.9] | 0.273 | 1.000 | 0.438 |
+| Sabit sureli | 10 | +246.5 | [-294.3, +787.3] | 0.329 | 1.000 | 0.375 |
+| Yesil dalga (ofset duzeltilmis) | 10 | +320.0 | [-195.5, +835.5] | 0.194 | 0.969 | 0.232 |
+| Max-Pressure | 10 | +283.2 | [-246.8, +813.3] | 0.258 | 1.000 | 0.232 |
+| Max-Pressure + kalkan | 10 | +866.3 | [+369.4, +1363.1] | 0.003 | 0.044 | 0.010 |
+| Yalniz kural | 10 | +1725.0 | [+788.0, +2662.1] | 0.002 | 0.034 | 0.004 |
+| DQL (egitildigi haliyle) | 10 | -556.7 | [-1108.5, -4.9] | 0.048 | 0.484 | 0.064 |
+| DQL + guvenlik katmani | 10 | +998.2 | [-312.5, +2308.9] | 0.119 | 0.833 | 0.049 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | +733.2 | [-108.3, +1574.7] | 0.077 | 0.693 | 0.109 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | +250.6 | [-686.1, +1187.2] | 0.537 | 1.000 | 0.578 |
+| Ablasyon: sade durum | 7 | +1534.7 | [+483.4, +2586.1] | 0.012 | 0.129 | 0.016 |
+| Ablasyon: yalniz bekleme odulu | 7 | +2369.5 | [+1301.8, +3437.2] | 0.002 | 0.024 | 0.016 |
+| Ablasyon: komsusuz | 7 | +370.2 | [-420.6, +1161.0] | 0.296 | 1.000 | 0.375 |
+| Ablasyon: kalkansiz egitim, test kalkani kapali | 7 | +917.1 | [+394.5, +1439.6] | 0.005 | 0.062 | 0.016 |
+| Kalkansiz egitim + ortak test kalkani | 7 | +616.5 | [-119.1, +1352.1] | 0.086 | 0.693 | 0.156 |
+| Kalkanli egitim, test kalkani kapali | 7 | +736.0 | [-372.1, +1844.2] | 0.155 | 0.931 | 0.297 |
 
 **Eslestirilmis fark: yontem − Kalkanli Koridor DQN (toplam sure)**, Holm ailesi = bu tablo
 
 | Yontem | n | Ort. fark | %95 GA | p (t) | p (Holm) | p (Wilcoxon) |
 |---|---|---|---|---|---|---|
-| Sabit sureli | 5 | +529.2 | [-319.4, +1377.9] | 0.158 | 0.634 | 0.188 |
-| Yesil dalga (ofset duzeltilmis) | 5 | +404.4 | [-502.2, +1311.0] | 0.283 | 0.820 | 0.312 |
-| Max-Pressure | 5 | +734.8 | [-120.4, +1589.9] | 0.076 | 0.453 | 0.125 |
-| Max-Pressure + kalkan | 4 | +1174.0 | [-252.7, +2600.7] | 0.079 | 0.453 | 0.250 |
-| Yalniz kural | 5 | +1997.2 | [+615.2, +3379.2] | 0.016 | 0.112 | 0.062 |
-| DQL (egitildigi haliyle) | 5 | -381.2 | [-1260.9, +498.5] | 0.295 | 0.820 | 0.312 |
-| DQL + guvenlik katmani | 5 | +487.7 | [-579.4, +1554.9] | 0.273 | 0.820 | 0.438 |
+| Sabit sureli | 10 | +342.3 | [-210.3, +894.8] | 0.195 | 0.745 | 0.232 |
+| Yesil dalga (ofset duzeltilmis) | 10 | +364.1 | [-157.7, +886.0] | 0.149 | 0.745 | 0.131 |
+| Max-Pressure | 10 | +923.6 | [+383.1, +1464.1] | 0.004 | 0.046 | 0.006 |
+| Max-Pressure + kalkan | 10 | +866.3 | [+369.4, +1363.1] | 0.003 | 0.044 | 0.010 |
+| Yalniz kural | 10 | +1725.0 | [+788.0, +2662.1] | 0.002 | 0.034 | 0.004 |
+| DQL (egitildigi haliyle) | 10 | -556.7 | [-1108.5, -4.9] | 0.048 | 0.436 | 0.064 |
+| DQL + guvenlik katmani | 10 | +998.2 | [-312.5, +2308.9] | 0.119 | 0.714 | 0.049 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | +733.2 | [-108.3, +1574.7] | 0.077 | 0.616 | 0.109 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | +250.6 | [-686.1, +1187.2] | 0.537 | 0.745 | 0.578 |
+| Ablasyon: sade durum | 7 | +1534.7 | [+483.4, +2586.1] | 0.012 | 0.118 | 0.016 |
+| Ablasyon: yalniz bekleme odulu | 7 | +2369.5 | [+1301.9, +3437.2] | 0.002 | 0.024 | 0.016 |
+| Ablasyon: komsusuz | 7 | +370.2 | [-420.6, +1161.0] | 0.296 | 0.745 | 0.375 |
+| Ablasyon: kalkansiz egitim, test kalkani kapali | 7 | +921.8 | [+393.4, +1450.2] | 0.005 | 0.058 | 0.016 |
+| Kalkansiz egitim + ortak test kalkani | 7 | +626.2 | [-118.1, +1370.4] | 0.085 | 0.616 | 0.156 |
+| Kalkanli egitim, test kalkani kapali | 7 | +736.0 | [-372.1, +1844.2] | 0.155 | 0.745 | 0.297 |
 
 **Eslestirilmis fark: yontem − Kalkanli Koridor DQN (tum araclarin ort. gecikmesi)**, Holm ailesi = bu tablo
 
 | Yontem | n | Ort. fark | %95 GA | p (t) | p (Holm) | p (Wilcoxon) |
 |---|---|---|---|---|---|---|
-| Sabit sureli | 5 | +11.1 | [-115.5, +137.6] | 0.820 | 1.000 | 0.812 |
-| Yesil dalga (ofset duzeltilmis) | 5 | +6.0 | [-120.8, +132.8] | 0.902 | 1.000 | 0.812 |
-| Max-Pressure | 5 | +66.0 | [-70.7, +202.7] | 0.251 | 1.000 | 0.312 |
-| Max-Pressure + kalkan | 4 | +206.2 | [+36.3, +376.1] | 0.031 | 0.215 | 0.125 |
-| Yalniz kural | 5 | +94.6 | [-18.5, +207.6] | 0.081 | 0.486 | 0.062 |
-| DQL (egitildigi haliyle) | 5 | -97.9 | [-228.7, +33.0] | 0.106 | 0.532 | 0.312 |
-| DQL + guvenlik katmani | 5 | +24.4 | [-86.8, +135.7] | 0.575 | 1.000 | 0.812 |
+| Sabit sureli | 10 | +6.2 | [-67.3, +79.8] | 0.852 | 1.000 | 0.557 |
+| Yesil dalga (ofset duzeltilmis) | 10 | +16.6 | [-55.5, +88.8] | 0.614 | 1.000 | 0.275 |
+| Max-Pressure | 10 | +64.3 | [-9.3, +137.8] | 0.080 | 0.751 | 0.105 |
+| Max-Pressure + kalkan | 10 | +187.6 | [+112.8, +262.3] | <0.001 | 0.005 | 0.002 |
+| Yalniz kural | 10 | +88.4 | [-0.9, +177.7] | 0.052 | 0.622 | 0.105 |
+| DQL (egitildigi haliyle) | 10 | -104.1 | [-177.6, -30.7] | 0.011 | 0.150 | 0.084 |
+| DQL + guvenlik katmani | 10 | +32.2 | [-34.7, +99.1] | 0.305 | 1.000 | 0.322 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | -17.9 | [-113.8, +78.0] | 0.664 | 1.000 | 0.812 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | +79.8 | [-28.2, +187.9] | 0.121 | 0.802 | 0.219 |
+| Ablasyon: sade durum | 7 | +91.0 | [-12.6, +194.6] | 0.075 | 0.751 | 0.109 |
+| Ablasyon: yalniz bekleme odulu | 7 | +111.8 | [-1.2, +224.8] | 0.052 | 0.622 | 0.047 |
+| Ablasyon: komsusuz | 7 | +74.2 | [-19.3, +167.8] | 0.100 | 0.802 | 0.156 |
+| Ablasyon: kalkansiz egitim, test kalkani kapali | 7 | +102.7 | [+9.9, +195.5] | 0.035 | 0.458 | 0.016 |
+| Kalkansiz egitim + ortak test kalkani | 7 | +59.1 | [-19.1, +137.4] | 0.114 | 0.802 | 0.156 |
+| Kalkanli egitim, test kalkani kapali | 7 | +53.4 | [-59.7, +166.5] | 0.292 | 1.000 | 0.469 |
+
+**Egitim tohumlari** (3 bagimsiz egitim): agda gecen sure dqlk_ana: 2323.5 s, dqlk_ana_t2: 2925.3 s, dqlk_ana_t3: 2442.7 s; egitimler arasi ort. 2563.8 ± 318.7 s.
+
+### Profil: yuksek
+
+**Koridor test araclari** (ort. ± tohumlar arasi sd; sureler yalniz varan araclar)
+
+| Yontem | Tohum | Varan | Giris gecikmesi (s) | Agda gecen sure (s) | Toplam sure (s) | Agda sure p95 (s) |
+|---|---|---|---|---|---|---|
+| Sabit sureli | 10 | 1000/1000 | 1803.4 ± 79.8 | 3091.2 ± 131.0 | 4894.6 ± 130.7 | 4101.5 ± 331.2 |
+| Yesil dalga (ofset duzeltilmis) | 10 | 1000/1000 | 1691.6 ± 92.3 | 3099.2 ± 294.2 | 4790.8 ± 330.7 | 4179.0 ± 695.1 |
+| Max-Pressure | 10 | 845/1000 | 3401.5 ± 706.6 | 3788.4 ± 750.2 | 7189.9 ± 1090.9 | 7021.7 ± 2631.5 |
+| Max-Pressure + kalkan | 10 | 959/1000 | 0.5 ± 0.0 | 3554.0 ± 638.1 | 3554.5 ± 638.1 | 6417.3 ± 2621.4 |
+| Yalniz kural | 10 | 927/1000 | 1818.3 ± 1556.5 | 4687.2 ± 301.2 | 6505.6 ± 1543.4 | 6331.3 ± 776.2 |
+| DQL (egitildigi haliyle) | 10 | 1000/1000 | 0.5 ± 0.0 | 2660.3 ± 277.9 | 2660.8 ± 277.9 | 4563.7 ± 1065.6 |
+| DQL + guvenlik katmani | 10 | 997/1000 | 14.7 ± 35.3 | 3125.2 ± 392.2 | 3140.0 ± 397.2 | 4719.5 ± 1261.3 |
+| Kalkanli Koridor DQN (egitim tohumu 1) | 10 | 982/1000 | 0.5 ± 0.0 | 2758.7 ± 348.4 | 2759.2 ± 348.4 | 4362.3 ± 1458.5 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | 683/700 | 243.2 ± 642.1 | 4121.2 ± 944.7 | 4364.4 ± 1429.4 | 7769.3 ± 2108.3 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | 686/700 | 35.8 ± 91.1 | 3571.2 ± 610.0 | 3607.0 ± 634.8 | 5676.8 ± 1701.1 |
+
+**Ag geneli** (tohum ortalamasi)
+
+| Yontem | Tamamlanan arac orani | Ort. gecikme, tum araclar (s) | p95 gecikme, tum araclar (s) | Ort. gecikme, ana yol (s) | Ort. gecikme, yan yol (s) | Ort. bekleme, yan yol (s) | p95 bekleme, yan yol (s) | Ort. duran arac (kuyruk) | En cok duran arac |
+|---|---|---|---|---|---|---|---|---|---|
+| Sabit sureli | 0.996 | 309.1 | 1070.9 | 278.1 | 380.1 | 252.4 | 897.6 | 881.1 | 1698.1 |
+| Yesil dalga (ofset duzeltilmis) | 0.996 | 307.0 | 1034.5 | 270.5 | 391.9 | 271.3 | 955.6 | 910.1 | 1631.2 |
+| Max-Pressure | 0.990 | 307.6 | 1048.9 | 168.9 | 670.8 | 568.9 | 3390.7 | 1049.3 | 1619.9 |
+| Max-Pressure + kalkan | 0.984 | 447.1 | 1383.7 | 267.3 | 901.2 | 773.6 | 4245.3 | 1424.1 | 2168.6 |
+| Yalniz kural | 0.989 | 413.8 | 1467.6 | 351.4 | 562.0 | 464.1 | 1837.3 | 1353.0 | 2638.2 |
+| DQL (egitildigi haliyle) | 0.991 | 259.5 | 709.3 | 182.3 | 449.6 | 367.7 | 1751.0 | 863.8 | 1359.8 |
+| DQL + guvenlik katmani | 0.989 | 347.9 | 1053.1 | 246.9 | 597.0 | 484.7 | 1994.2 | 1109.7 | 1850.9 |
+| Kalkanli Koridor DQN (egitim tohumu 1) | 0.992 | 315.3 | 903.4 | 243.1 | 486.0 | 383.8 | 746.0 | 998.8 | 1675.1 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 0.994 | 318.3 | 1127.1 | 287.4 | 382.5 | 278.2 | 889.5 | 1009.5 | 1858.0 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 0.989 | 368.1 | 1143.3 | 288.2 | 554.4 | 446.3 | 1496.7 | 1174.0 | 1940.4 |
+
+**Guvenlik ve kalkan** (kosu basina ortalama; mudahale orani = mudahale / karar)
+
+| Yontem | Isinlanma | Acil durus | Carpisma | Sarisiz gecis | Karar | Kalkan mudahalesi | Mudahale orani |
+|---|---|---|---|---|---|---|---|
+| Sabit sureli | 53.1 | 0.0 | 0.1 | 0.0 | – | – |  |
+| Yesil dalga (ofset duzeltilmis) | 71.7 | 0.1 | 0.3 | 0.0 | – | – |  |
+| Max-Pressure | 1544.5 | 0.0 | 0.0 | 0.0 | 19882.0 | 0.0 | %0.0 |
+| Max-Pressure + kalkan | 1858.1 | 0.0 | 0.0 | 0.0 | 15097.8 | 1811.5 | %12.0 |
+| Yalniz kural | 989.7 | 0.0 | 0.0 | 0.0 | 18332.1 | 2824.2 | %15.4 |
+| DQL (egitildigi haliyle) | 1302.0 | 64.6 | 0.5 | 3829.5 | 15130.3 | 0.0 | %0.0 |
+| DQL + guvenlik katmani | 1245.9 | 0.0 | 0.2 | 5.5 | 14685.8 | 1139.2 | %7.8 |
+| Kalkanli Koridor DQN (egitim tohumu 1) | 991.8 | 0.0 | 0.1 | 0.0 | 14274.5 | 687.2 | %4.8 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 697.0 | 0.0 | 0.1 | 0.0 | 14139.9 | 921.0 | %6.5 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 1208.7 | 0.0 | 0.0 | 0.0 | 13894.9 | 831.6 | %6.0 |
+
+**Eslestirilmis fark: yontem − Kalkanli Koridor DQN (agda gecen sure)**, Holm ailesi = bu tablo
+
+| Yontem | n | Ort. fark | %95 GA | p (t) | p (Holm) | p (Wilcoxon) |
+|---|---|---|---|---|---|---|
+| Sabit sureli | 10 | +332.6 | [+93.7, +571.4] | 0.012 | 0.059 | 0.027 |
+| Yesil dalga (ofset duzeltilmis) | 10 | +340.6 | [-26.6, +707.8] | 0.065 | 0.135 | 0.049 |
+| Max-Pressure | 10 | +1029.7 | [+368.5, +1690.9] | 0.006 | 0.045 | 0.014 |
+| Max-Pressure + kalkan | 10 | +795.3 | [+183.6, +1407.1] | 0.016 | 0.066 | 0.037 |
+| Yalniz kural | 10 | +1928.6 | [+1480.2, +2377.0] | <0.001 | <0.001 | 0.002 |
+| DQL (egitildigi haliyle) | 10 | -98.3 | [-358.0, +161.3] | 0.414 | 0.414 | 1.000 |
+| DQL + guvenlik katmani | 10 | +366.6 | [+10.2, +722.9] | 0.045 | 0.135 | 0.037 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | +1548.0 | [+719.0, +2376.9] | 0.004 | 0.031 | 0.016 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | +998.0 | [+368.5, +1627.4] | 0.008 | 0.049 | 0.031 |
+
+**Eslestirilmis fark: yontem − Kalkanli Koridor DQN (toplam sure)**, Holm ailesi = bu tablo
+
+| Yontem | n | Ort. fark | %95 GA | p (t) | p (Holm) | p (Wilcoxon) |
+|---|---|---|---|---|---|---|
+| Sabit sureli | 10 | +2135.4 | [+1872.9, +2398.0] | <0.001 | <0.001 | 0.002 |
+| Yesil dalga (ofset duzeltilmis) | 10 | +2031.6 | [+1641.7, +2421.6] | <0.001 | <0.001 | 0.002 |
+| Max-Pressure | 10 | +4430.7 | [+3528.9, +5332.5] | <0.001 | <0.001 | 0.002 |
+| Max-Pressure + kalkan | 10 | +795.3 | [+183.6, +1407.1] | 0.016 | 0.049 | 0.037 |
+| Yalniz kural | 10 | +3746.4 | [+2538.7, +4954.1] | <0.001 | <0.001 | 0.002 |
+| DQL (egitildigi haliyle) | 10 | -98.3 | [-358.0, +161.3] | 0.414 | 0.414 | 1.000 |
+| DQL + guvenlik katmani | 10 | +380.8 | [+24.4, +737.2] | 0.039 | 0.078 | 0.027 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | +1790.6 | [+553.5, +3027.8] | 0.012 | 0.049 | 0.016 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | +1033.3 | [+391.6, +1675.0] | 0.008 | 0.038 | 0.031 |
+
+**Eslestirilmis fark: yontem − Kalkanli Koridor DQN (tum araclarin ort. gecikmesi)**, Holm ailesi = bu tablo
+
+| Yontem | n | Ort. fark | %95 GA | p (t) | p (Holm) | p (Wilcoxon) |
+|---|---|---|---|---|---|---|
+| Sabit sureli | 10 | -6.2 | [-32.8, +20.5] | 0.614 | 1.000 | 0.322 |
+| Yesil dalga (ofset duzeltilmis) | 10 | -8.3 | [-37.1, +20.6] | 0.533 | 1.000 | 0.322 |
+| Max-Pressure | 10 | -7.6 | [-41.6, +26.3] | 0.623 | 1.000 | 0.922 |
+| Max-Pressure + kalkan | 10 | +131.8 | [+99.5, +164.1] | <0.001 | <0.001 | 0.002 |
+| Yalniz kural | 10 | +98.5 | [+44.5, +152.5] | 0.003 | 0.018 | 0.006 |
+| DQL (egitildigi haliyle) | 10 | -55.8 | [-81.4, -30.2] | <0.001 | 0.006 | 0.004 |
+| DQL + guvenlik katmani | 10 | +32.6 | [+11.7, +53.5] | 0.006 | 0.038 | 0.010 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | +9.4 | [-61.4, +80.1] | 0.757 | 1.000 | 0.938 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | +59.2 | [+21.4, +97.1] | 0.009 | 0.043 | 0.016 |
+
+**Egitim tohumlari** (3 bagimsiz egitim): agda gecen sure dqlk_ana: 2758.7 s, dqlk_ana_t2: 4121.2 s, dqlk_ana_t3: 3571.2 s; egitimler arasi ort. 3483.7 ± 685.5 s.
 
