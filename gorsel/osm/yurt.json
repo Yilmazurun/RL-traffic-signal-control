@@ -1,0 +1,404 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-10T15:19:27Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 4807459960,
+  "lat": 41.3487211,
+  "lon": 36.2446723,
+  "tags": {
+    "amenity": "post_office",
+    "name": "Yurtiçi Kargo",
+    "operator": "Yurtiçi Kargo",
+    "operator:wikidata": "Q6505802"
+  }
+},
+{
+  "type": "node",
+  "id": 4940837442,
+  "lat": 41.4218326,
+  "lon": 36.1641827,
+  "tags": {
+    "name": "Yeşilyurt",
+    "place": "suburb",
+    "wikidata": "Q109392497",
+    "wikipedia": "tr:Yeşilyurt, Atakum"
+  }
+},
+{
+  "type": "node",
+  "id": 6969752367,
+  "lat": 41.3713995,
+  "lon": 36.1963404,
+  "tags": {
+    "name": "OMÜ Yurtlar",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "wikidata": "Q112134283"
+  }
+},
+{
+  "type": "node",
+  "id": 8187102952,
+  "lat": 41.3902893,
+  "lon": 36.1500048,
+  "tags": {
+    "name": "Güzelyurt",
+    "place": "suburb",
+    "wikidata": "Q109389394",
+    "wikipedia": "tr:Güzelyurt, Atakum"
+  }
+},
+{
+  "type": "node",
+  "id": 10282373464,
+  "lat": 41.3312146,
+  "lon": 36.2886197,
+  "tags": {
+    "amenity": "bus_station",
+    "bus": "yes",
+    "name": "İlkadım Öğrenci Yurdu",
+    "public_transport": "station"
+  }
+},
+{
+  "type": "way",
+  "id": 103167126,
+  "center": {
+    "lat": 41.3305134,
+    "lon": 36.2881810
+  },
+  "tags": {
+    "building": "yes",
+    "government": "education",
+    "name": "Kredi ve Yurtlar Kurumu Öğrenci Yurdu",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 181480846,
+  "center": {
+    "lat": 41.3308412,
+    "lon": 36.2912109
+  },
+  "tags": {
+    "addr:city": "Samsun",
+    "addr:district": "Atakum",
+    "addr:housenumber": "156",
+    "addr:neighbourhood": "Denizevleri",
+    "addr:postcode": "55200",
+    "addr:street": "Atatürk Bulvarı",
+    "building": "commercial",
+    "name": "Yeşilyurt AVM",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 330367431,
+  "center": {
+    "lat": 41.3788833,
+    "lon": 36.2177464
+  },
+  "tags": {
+    "building": "dormitory",
+    "name": "Turgut Özal Öğrenci Yurdu"
+  }
+},
+{
+  "type": "way",
+  "id": 690352612,
+  "center": {
+    "lat": 41.3721348,
+    "lon": 36.2094022
+  },
+  "tags": {
+    "building": "dormitory",
+    "name": "KYK Münevver Ayaşlı Kız Öğrenci Yurdu"
+  }
+},
+{
+  "type": "way",
+  "id": 690353100,
+  "center": {
+    "lat": 41.3696910,
+    "lon": 36.2004271
+  },
+  "tags": {
+    "female": "yes",
+    "landuse": "residential",
+    "name": "KYK Münevver Ayaşlı Kız Öğrenci Yurdu"
+  }
+},
+{
+  "type": "way",
+  "id": 807619212,
+  "center": {
+    "lat": 41.3634660,
+    "lon": 36.2262175
+  },
+  "tags": {
+    "addr:housename": "Yaşar Doğu Erkek Öğrenci Yurdu",
+    "addr:housenumber": "6",
+    "addr:street": "5082. Sokak",
+    "building": "dormitory",
+    "building:levels": "6",
+    "roof:levels": "0"
+  }
+},
+{
+  "type": "way",
+  "id": 900989239,
+  "center": {
+    "lat": 41.3452167,
+    "lon": 36.2454058
+  },
+  "tags": {
+    "building": "dormitory"
+  }
+},
+{
+  "type": "way",
+  "id": 942621018,
+  "center": {
+    "lat": 41.3521412,
+    "lon": 36.2419199
+  },
+  "tags": {
+    "building": "dormitory"
+  }
+},
+{
+  "type": "way",
+  "id": 942801452,
+  "center": {
+    "lat": 41.3451693,
+    "lon": 36.2500357
+  },
+  "tags": {
+    "building": "dormitory"
+  }
+},
+{
+  "type": "way",
+  "id": 960814758,
+  "center": {
+    "lat": 41.3455048,
+    "lon": 36.2258262
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Kız Öğrenci Yurdu"
+  }
+},
+{
+  "type": "way",
+  "id": 960814762,
+  "center": {
+    "lat": 41.3473230,
+    "lon": 36.2266982
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Erkek Öğrenci Yurdu"
+  }
+},
+{
+  "type": "way",
+  "id": 972353504,
+  "center": {
+    "lat": 41.3699506,
+    "lon": 36.1986749
+  },
+  "tags": {
+    "building": "dormitory"
+  }
+},
+{
+  "type": "way",
+  "id": 972353505,
+  "center": {
+    "lat": 41.3696290,
+    "lon": 36.1996434
+  },
+  "tags": {
+    "building": "dormitory"
+  }
+},
+{
+  "type": "way",
+  "id": 972353506,
+  "center": {
+    "lat": 41.3695390,
+    "lon": 36.2004586
+  },
+  "tags": {
+    "building": "dormitory"
+  }
+},
+{
+  "type": "way",
+  "id": 972353507,
+  "center": {
+    "lat": 41.3695132,
+    "lon": 36.2012619
+  },
+  "tags": {
+    "building": "dormitory"
+  }
+},
+{
+  "type": "way",
+  "id": 972353508,
+  "center": {
+    "lat": 41.3695431,
+    "lon": 36.2020499
+  },
+  "tags": {
+    "building": "dormitory"
+  }
+},
+{
+  "type": "way",
+  "id": 972353509,
+  "center": {
+    "lat": 41.3689421,
+    "lon": 36.2002363
+  },
+  "tags": {
+    "building": "dormitory"
+  }
+},
+{
+  "type": "way",
+  "id": 1062951288,
+  "center": {
+    "lat": 41.4162063,
+    "lon": 36.1705314
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "mobile": "+905445046679",
+    "name": "Güzelyurt Mahallesi Çavuşkardeşler Mescidi",
+    "religion": "muslim",
+    "source": "microsoft/BuildingFootprints"
+  }
+},
+{
+  "type": "way",
+  "id": 1373334199,
+  "center": {
+    "lat": 41.3628784,
+    "lon": 36.1771376
+  },
+  "tags": {
+    "female": "yes",
+    "landuse": "residential",
+    "name": "KYK Fatma Çavuş Kız Öğrenci Yurdu"
+  }
+},
+{
+  "type": "way",
+  "id": 1373334200,
+  "center": {
+    "lat": 41.3714890,
+    "lon": 36.1994263
+  },
+  "tags": {
+    "landuse": "residential",
+    "male": "yes",
+    "name": "KYK Karadeniz Erkek Öğrenci Yurdu"
+  }
+},
+{
+  "type": "way",
+  "id": 1432213571,
+  "center": {
+    "lat": 41.3631340,
+    "lon": 36.2259933
+  },
+  "tags": {
+    "addr:block": "A",
+    "addr:city": "Samsun",
+    "addr:district": "Atakum",
+    "addr:housename": "Nuri Pakdil Erkek Öğrenci Yurdu",
+    "addr:housenumber": "4",
+    "addr:street": "5082. Sokak",
+    "building": "dormitory",
+    "building:levels": "5",
+    "name": "Nuri Pakdil Öğreci Yurdu",
+    "roof:levels": "0",
+    "smoking": "outside"
+  }
+},
+{
+  "type": "way",
+  "id": 1432213572,
+  "center": {
+    "lat": 41.3631106,
+    "lon": 36.2263243
+  },
+  "tags": {
+    "abandoned": "yes",
+    "addr:block": "B",
+    "addr:housenumber": "4",
+    "addr:street": "5082. Sokak",
+    "building": "dormitory"
+  }
+},
+{
+  "type": "relation",
+  "id": 15351431,
+  "center": {
+    "lat": 41.3713186,
+    "lon": 36.2062323
+  },
+  "tags": {
+    "colour": "orange",
+    "from": "Yurtlar",
+    "name": "3: Yurtlar → OMÜ Rektörlük",
+    "network": "Samsun tramvayı",
+    "operator": "SAMULAŞ",
+    "public_transport:version": "2",
+    "ref": "3",
+    "route": "tram",
+    "to": "OMÜ Rektörlük",
+    "type": "route",
+    "wikidata": "Q123362853"
+  }
+},
+{
+  "type": "relation",
+  "id": 15360948,
+  "center": {
+    "lat": 41.3713546,
+    "lon": 36.2062760
+  },
+  "tags": {
+    "colour": "orange",
+    "from": "OMÜ Rektörlük",
+    "name": "3: OMÜ Rektörlük → Yurtlar",
+    "network": "Samsun tramvayı",
+    "operator": "SAMULAŞ",
+    "public_transport:version": "2",
+    "ref": "3",
+    "route": "tram",
+    "to": "Yurtlar",
+    "type": "route",
+    "wikidata": "Q123362853"
+  }
+}
+
+  ]
+}

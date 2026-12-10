@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sergi gorunumu: binalar, simgeler ve isim etiketleri. Simulasyonu degistirmez. -->
+<viewsettings>
+    <scheme name="sergi">
+        <background backgroundColor="235,238,230" showGrid="0" gridXSize="100.00" gridYSize="100.00"/>
+        <polys poly_minSize="0.00" poly_exaggeration="1.00" poly_constantSize="0" poly_constantSizeSelected="0" polyName_show="0" polyName_size="50.00" polyName_color="black" polyName_bgColor="128,0,0,0" polyName_constantSize="1" polyName_onlySelected="0" polyType_show="0" polyType_size="50.00" polyType_color="black" polyType_bgColor="128,0,0,0" polyType_constantSize="1" polyType_onlySelected="0" polyUseCustomLayer="0" polyCustomLayer="0.00"/>
+        <pois poiTextParam="etiket" poi_minSize="0.00" poi_exaggeration="1.00" poi_constantSize="0" poi_constantSizeSelected="0" poiDetail="16" poiName_show="0" poiName_size="50.00" poiName_color="black" poiName_bgColor="128,0,0,0" poiName_constantSize="1" poiName_onlySelected="0" poiType_show="0" poiType_size="60.00" poiType_color="black" poiType_bgColor="128,0,0,0" poiType_constantSize="1" poiType_onlySelected="0" poiText_show="1" poiText_size="70.00" poiText_color="20,20,20" poiText_bgColor="255,255,255,200" poiText_constantSize="1" poiText_onlySelected="0" poiUseCustomLayer="0" poiCustomLayer="0.00"/>
+    </scheme>
+    <viewport zoom="1500" x="264660.66" y="4586543.97"/>
+    <delay value="20"/>
+</viewsettings>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gorsel ek: Turgut Ozal kavsagi. Uretici: gorsel/turgut_ozal_olustur.py
+     Bina sekli (c) OpenStreetMap katkicilari (ODbL), SUMO agina kavsaga gore tasindi. -->
+<additional>
+    <poly id="bina_turgut_yurdu" type="Yurt" color="230,150,60" fill="1" layer="-1" shape="264631.02,4586538.09 264580.08,4586503.41 264579.25,4586498.32 264583.32,4586491.43 264639.97,4586475.00 264698.38,4586456.19 264708.24,4586462.83 264708.73,4586481.01 264690.62,4586497.54 264650.92,4586527.85 264631.02,4586538.09"/>
+    <poi id="yurt_turgut_ozal" name="Turgut Özal Öğrenci Yurdu" type="Yurt" color="255,255,255" layer="5"
+         x="264645.60" y="4586497.25" imgFile="simgeler/yurt.png" width="28" height="28">
+        <param key="etiket" value="Turgut Özal Öğrenci Yurdu"/>
+    </poi>
+    <poi id="tabela_turgut_ozal" name="Turgut Özal Kavşağı" type="Kavşak" color="20,90,200" layer="6"
+         x="264660.66" y="4586603.97">
+        <param key="etiket" value="TURGUT ÖZAL KAVŞAĞI"/>
+    </poi>
+</additional>
