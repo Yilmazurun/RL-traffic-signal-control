@@ -1,0 +1,2292 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-11T11:20:04Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 3824808850,
+  "lat": 41.4159520,
+  "lon": 36.1736523,
+  "tags": {
+    "name": "Kadhırga Otel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4960431226,
+  "lat": 41.3556314,
+  "lon": 36.2351235,
+  "tags": {
+    "addr:housenumber": "5054, Street",
+    "addr:street": "İsmet İnönü Bulvarı",
+    "name": "Yeşil Süit",
+    "name:en": "Yeshil Suit",
+    "operator": "Huseyn Tonya",
+    "phone": "+90 541 713 59 61",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 5352761011,
+  "lat": 41.3230652,
+  "lon": 36.3144959,
+  "tags": {
+    "amenity": "university",
+    "name": "Resim-İş Eğitimi Anabilim Dalı"
+  }
+},
+{
+  "type": "node",
+  "id": 6095706736,
+  "lat": 41.3418984,
+  "lon": 36.2563896,
+  "tags": {
+    "leisure": "sports_centre",
+    "name": "Atakum Sporcu Fabrikası",
+    "sport": "athletics"
+  }
+},
+{
+  "type": "node",
+  "id": 6644840885,
+  "lat": 41.3544308,
+  "lon": 36.2380713,
+  "tags": {
+    "addr:street": "Atatürk Bulvarı 5. Kısım",
+    "internet_access": "wlan",
+    "name": "Aripsas hotel",
+    "name:en": "Aripsas Hotel",
+    "opening_hours": "24/7",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6651603285,
+  "lat": 41.3604865,
+  "lon": 36.2346519,
+  "tags": {
+    "name": "B&C HOTEL",
+    "name:en": "B&C Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6710363085,
+  "lat": 41.3392837,
+  "lon": 36.2592889,
+  "tags": {
+    "amenity": "school",
+    "name": "Kuzey okçuluk",
+    "name:en": "Kuzey archery",
+    "opening_hours": "Tu-Su 09:00-18:00",
+    "phone": "+90 541 868 55 50"
+  }
+},
+{
+  "type": "node",
+  "id": 8046289768,
+  "lat": 41.3998920,
+  "lon": 36.1960364,
+  "tags": {
+    "name": "Kanarya Camping",
+    "tourism": "camp_site"
+  }
+},
+{
+  "type": "node",
+  "id": 8464139917,
+  "lat": 41.3721917,
+  "lon": 36.2274138,
+  "tags": {
+    "internet_access": "wlan",
+    "name": "Kampüs Pension",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 8605541980,
+  "lat": 41.3444982,
+  "lon": 36.2473981,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Yaşar Market",
+    "opening_hours": "Mo-Su 10:00-20:00"
+  }
+},
+{
+  "type": "node",
+  "id": 8605542004,
+  "lat": 41.3416397,
+  "lon": 36.2580693,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Kadıoğlu Market",
+    "opening_hours": "Mo-Su 10:00-20:00"
+  }
+},
+{
+  "type": "node",
+  "id": 10116581617,
+  "lat": 41.3334535,
+  "lon": 36.2709039,
+  "tags": {
+    "addr:housenumber": "32",
+    "addr:postcode": "55200",
+    "addr:street": "Alparslan Bulvarı",
+    "amenity": "place_of_worship",
+    "name": "Dost Camii",
+    "name:en": "Dost Mosque",
+    "opening_hours": "24/7",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 10116712418,
+  "lat": 41.3383780,
+  "lon": 36.2572801,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Selam Mescidi",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 10116852365,
+  "lat": 41.3260978,
+  "lon": 36.2983273,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Bahattin Yüksel Mescidi",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 10284319838,
+  "lat": 41.3297078,
+  "lon": 36.2851751,
+  "tags": {
+    "amenity": "school",
+    "name": "Atakum Halk Eğitimi Merkezi",
+    "name:en": "Samsun Public Education Center"
+  }
+},
+{
+  "type": "node",
+  "id": 10561676100,
+  "lat": 41.3264561,
+  "lon": 36.3093754,
+  "tags": {
+    "leisure": "park",
+    "name": "Kent Park"
+  }
+},
+{
+  "type": "node",
+  "id": 14106243901,
+  "lat": 41.3430154,
+  "lon": 36.2595150,
+  "tags": {
+    "addr:postcode": "55200",
+    "amenity": "place_of_worship",
+    "check_date": "2026-08-19",
+    "name": "İskele Mescidi",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 181480846,
+  "bounds": {
+    "minlat": 41.3304162,
+    "minlon": 36.2906525,
+    "maxlat": 41.3312662,
+    "maxlon": 36.2917694
+  },
+  "geometry": [
+    { "lat": 41.3312662, "lon": 36.2910240 },
+    { "lat": 41.3306848, "lon": 36.2906525 },
+    { "lat": 41.3304162, "lon": 36.2913979 },
+    { "lat": 41.3309977, "lon": 36.2917694 },
+    { "lat": 41.3312662, "lon": 36.2910240 }
+  ],
+  "tags": {
+    "addr:city": "Samsun",
+    "addr:district": "Atakum",
+    "addr:housenumber": "156",
+    "addr:neighbourhood": "Denizevleri",
+    "addr:postcode": "55200",
+    "addr:street": "Atatürk Bulvarı",
+    "building": "commercial",
+    "name": "Yeşilyurt AVM",
+    "opening_hours": "Mo-Su 10:00-22:00",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 181490020,
+  "bounds": {
+    "minlat": 41.3311405,
+    "minlon": 36.2802487,
+    "maxlat": 41.3321637,
+    "maxlon": 36.2815775
+  },
+  "geometry": [
+    { "lat": 41.3314119, "lon": 36.2802487 },
+    { "lat": 41.3311405, "lon": 36.2811366 },
+    { "lat": 41.3318371, "lon": 36.2815775 },
+    { "lat": 41.3321637, "lon": 36.2806070 },
+    { "lat": 41.3320374, "lon": 36.2804537 },
+    { "lat": 41.3314119, "lon": 36.2802487 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "name": "Mimar Sinan İlkokulu"
+  }
+},
+{
+  "type": "way",
+  "id": 181492918,
+  "bounds": {
+    "minlat": 41.3586704,
+    "minlon": 36.1737594,
+    "maxlat": 41.3782637,
+    "maxlon": 36.2229645
+  },
+  "geometry": [
+    { "lat": 41.3597067, "lon": 36.1804140 },
+    { "lat": 41.3591913, "lon": 36.1789870 },
+    { "lat": 41.3593282, "lon": 36.1785149 },
+    { "lat": 41.3601109, "lon": 36.1789337 },
+    { "lat": 41.3603524, "lon": 36.1777186 },
+    { "lat": 41.3627578, "lon": 36.1737594 },
+    { "lat": 41.3631676, "lon": 36.1743541 },
+    { "lat": 41.3644869, "lon": 36.1775633 },
+    { "lat": 41.3648342, "lon": 36.1799211 },
+    { "lat": 41.3651154, "lon": 36.1818297 },
+    { "lat": 41.3662269, "lon": 36.1833785 },
+    { "lat": 41.3673784, "lon": 36.1844481 },
+    { "lat": 41.3678869, "lon": 36.1857936 },
+    { "lat": 41.3685225, "lon": 36.1850966 },
+    { "lat": 41.3695699, "lon": 36.1857521 },
+    { "lat": 41.3700134, "lon": 36.1857891 },
+    { "lat": 41.3721712, "lon": 36.1850381 },
+    { "lat": 41.3738620, "lon": 36.1860466 },
+    { "lat": 41.3740552, "lon": 36.1884284 },
+    { "lat": 41.3744094, "lon": 36.1897588 },
+    { "lat": 41.3750046, "lon": 36.1904031 },
+    { "lat": 41.3749247, "lon": 36.1971187 },
+    { "lat": 41.3751179, "lon": 36.2004018 },
+    { "lat": 41.3746349, "lon": 36.2021827 },
+    { "lat": 41.3748764, "lon": 36.2116885 },
+    { "lat": 41.3759369, "lon": 36.2151011 },
+    { "lat": 41.3782637, "lon": 36.2190083 },
+    { "lat": 41.3763658, "lon": 36.2213766 },
+    { "lat": 41.3742403, "lon": 36.2220097 },
+    { "lat": 41.3737544, "lon": 36.2219054 },
+    { "lat": 41.3734191, "lon": 36.2229645 },
+    { "lat": 41.3723034, "lon": 36.2219586 },
+    { "lat": 41.3714718, "lon": 36.2218367 },
+    { "lat": 41.3710019, "lon": 36.2220861 },
+    { "lat": 41.3704562, "lon": 36.2219586 },
+    { "lat": 41.3703548, "lon": 36.2208639 },
+    { "lat": 41.3701937, "lon": 36.2203062 },
+    { "lat": 41.3703142, "lon": 36.2199621 },
+    { "lat": 41.3705825, "lon": 36.2197770 },
+    { "lat": 41.3707690, "lon": 36.2195724 },
+    { "lat": 41.3704977, "lon": 36.2189651 },
+    { "lat": 41.3694727, "lon": 36.2179929 },
+    { "lat": 41.3694705, "lon": 36.2157861 },
+    { "lat": 41.3697102, "lon": 36.2157370 },
+    { "lat": 41.3706453, "lon": 36.2140365 },
+    { "lat": 41.3693297, "lon": 36.2122797 },
+    { "lat": 41.3676407, "lon": 36.2097880 },
+    { "lat": 41.3669876, "lon": 36.2079482 },
+    { "lat": 41.3667252, "lon": 36.2067833 },
+    { "lat": 41.3662567, "lon": 36.2053367 },
+    { "lat": 41.3658303, "lon": 36.2046835 },
+    { "lat": 41.3657827, "lon": 36.2035795 },
+    { "lat": 41.3656312, "lon": 36.2030301 },
+    { "lat": 41.3655366, "lon": 36.2022930 },
+    { "lat": 41.3655971, "lon": 36.2017781 },
+    { "lat": 41.3646090, "lon": 36.1957378 },
+    { "lat": 41.3636566, "lon": 36.1937702 },
+    { "lat": 41.3629413, "lon": 36.1928986 },
+    { "lat": 41.3626319, "lon": 36.1925751 },
+    { "lat": 41.3623127, "lon": 36.1922414 },
+    { "lat": 41.3622958, "lon": 36.1899647 },
+    { "lat": 41.3603076, "lon": 36.1880478 },
+    { "lat": 41.3600329, "lon": 36.1881710 },
+    { "lat": 41.3586704, "lon": 36.1844380 },
+    { "lat": 41.3594933, "lon": 36.1825812 },
+    { "lat": 41.3594087, "lon": 36.1819696 },
+    { "lat": 41.3597067, "lon": 36.1804140 }
+  ],
+  "tags": {
+    "alt_name": "OMÜ",
+    "amenity": "university",
+    "education": "university",
+    "email": "iletisim@omu.edu.tr",
+    "internet_access": "wlan",
+    "name": "Ondokuz Mayıs Üniversitesi",
+    "phone": "+90 362 312 19 19",
+    "website": "https://www.omu.edu.tr/tr",
+    "wikidata": "Q7092215",
+    "wikimedia_commons": "Category:Ondokuz Mayıs University",
+    "wikipedia": "tr:Ondokuz Mayıs Üniversitesi"
+  }
+},
+{
+  "type": "way",
+  "id": 181492919,
+  "bounds": {
+    "minlat": 41.3218763,
+    "minlon": 36.3131384,
+    "maxlat": 41.3249705,
+    "maxlon": 36.3179068
+  },
+  "geometry": [
+    { "lat": 41.3229500, "lon": 36.3131384 },
+    { "lat": 41.3227622, "lon": 36.3132691 },
+    { "lat": 41.3225692, "lon": 36.3135009 },
+    { "lat": 41.3224154, "lon": 36.3137292 },
+    { "lat": 41.3222723, "lon": 36.3141830 },
+    { "lat": 41.3222141, "lon": 36.3145228 },
+    { "lat": 41.3218763, "lon": 36.3171071 },
+    { "lat": 41.3223779, "lon": 36.3172379 },
+    { "lat": 41.3228808, "lon": 36.3177505 },
+    { "lat": 41.3230329, "lon": 36.3179068 },
+    { "lat": 41.3233056, "lon": 36.3174367 },
+    { "lat": 41.3235453, "lon": 36.3170077 },
+    { "lat": 41.3242363, "lon": 36.3156077 },
+    { "lat": 41.3247961, "lon": 36.3150642 },
+    { "lat": 41.3248011, "lon": 36.3148651 },
+    { "lat": 41.3249705, "lon": 36.3146971 },
+    { "lat": 41.3246907, "lon": 36.3142197 },
+    { "lat": 41.3240694, "lon": 36.3138556 },
+    { "lat": 41.3232277, "lon": 36.3133535 },
+    { "lat": 41.3229500, "lon": 36.3131384 }
+  ],
+  "tags": {
+    "amenity": "college",
+    "name": "OMÜ Güzel Sanatlar Kampüsü"
+  }
+},
+{
+  "type": "way",
+  "id": 261701612,
+  "bounds": {
+    "minlat": 41.3907854,
+    "minlon": 36.1970197,
+    "maxlat": 41.3921134,
+    "maxlon": 36.1987363
+  },
+  "geometry": [
+    { "lat": 41.3921134, "lon": 36.1979531 },
+    { "lat": 41.3912844, "lon": 36.1970197 },
+    { "lat": 41.3907854, "lon": 36.1978243 },
+    { "lat": 41.3915178, "lon": 36.1987363 },
+    { "lat": 41.3921134, "lon": 36.1979531 }
+  ],
+  "tags": {
+    "amenity": "college",
+    "name": "Anadolu Otelcilik ve Turizm Meslek Lisesi",
+    "website": "http://mebk12.meb.gov.tr/meb_iys_dosyalar/55/01/970340/"
+  }
+},
+{
+  "type": "way",
+  "id": 303466070,
+  "bounds": {
+    "minlat": 41.3228109,
+    "minlon": 36.3018279,
+    "maxlat": 41.3229684,
+    "maxlon": 36.3020427
+  },
+  "geometry": [
+    { "lat": 41.3229395, "lon": 36.3018279 },
+    { "lat": 41.3228109, "lon": 36.3018649 },
+    { "lat": 41.3228397, "lon": 36.3020427 },
+    { "lat": 41.3229684, "lon": 36.3020057 },
+    { "lat": 41.3229395, "lon": 36.3018279 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "Şahin Cami",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 303466072,
+  "bounds": {
+    "minlat": 41.3290453,
+    "minlon": 36.2833127,
+    "maxlat": 41.3293101,
+    "maxlon": 36.2835663
+  },
+  "geometry": [
+    { "lat": 41.3291810, "lon": 36.2833127 },
+    { "lat": 41.3290453, "lon": 36.2833681 },
+    { "lat": 41.3290737, "lon": 36.2835663 },
+    { "lat": 41.3293101, "lon": 36.2835284 },
+    { "lat": 41.3293057, "lon": 36.2834001 },
+    { "lat": 41.3292598, "lon": 36.2834031 },
+    { "lat": 41.3292488, "lon": 36.2833477 },
+    { "lat": 41.3291941, "lon": 36.2833593 },
+    { "lat": 41.3291810, "lon": 36.2833127 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "Zirve Camii",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 309226723,
+  "bounds": {
+    "minlat": 41.3487339,
+    "minlon": 36.2413555,
+    "maxlat": 41.3489297,
+    "maxlon": 36.2415730
+  },
+  "geometry": [
+    { "lat": 41.3489297, "lon": 36.2415370 },
+    { "lat": 41.3487835, "lon": 36.2415730 },
+    { "lat": 41.3487437, "lon": 36.2415023 },
+    { "lat": 41.3487339, "lon": 36.2413797 },
+    { "lat": 41.3489115, "lon": 36.2413555 },
+    { "lat": 41.3489285, "lon": 36.2414858 },
+    { "lat": 41.3489297, "lon": 36.2415370 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Şirinevler Camii",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 330367431,
+  "bounds": {
+    "minlat": 41.3785320,
+    "minlon": 36.2169248,
+    "maxlat": 41.3792345,
+    "maxlon": 36.2185681
+  },
+  "geometry": [
+    { "lat": 41.3792345, "lon": 36.2175281 },
+    { "lat": 41.3789069, "lon": 36.2169321 },
+    { "lat": 41.3788608, "lon": 36.2169248 },
+    { "lat": 41.3788016, "lon": 36.2169749 },
+    { "lat": 41.3786597, "lon": 36.2177193 },
+    { "lat": 41.3785320, "lon": 36.2184625 },
+    { "lat": 41.3786035, "lon": 36.2185681 },
+    { "lat": 41.3787746, "lon": 36.2185351 },
+    { "lat": 41.3789057, "lon": 36.2182994 },
+    { "lat": 41.3791508, "lon": 36.2177852 },
+    { "lat": 41.3792345, "lon": 36.2175281 }
+  ],
+  "tags": {
+    "building": "dormitory",
+    "name": "Turgut Özal Öğrenci Yurdu"
+  }
+},
+{
+  "type": "way",
+  "id": 333766050,
+  "bounds": {
+    "minlat": 41.3345327,
+    "minlon": 36.2771540,
+    "maxlat": 41.3347675,
+    "maxlon": 36.2774344
+  },
+  "geometry": [
+    { "lat": 41.3346056, "lon": 36.2771540 },
+    { "lat": 41.3347675, "lon": 36.2772403 },
+    { "lat": 41.3347189, "lon": 36.2774344 },
+    { "lat": 41.3345327, "lon": 36.2773589 },
+    { "lat": 41.3346056, "lon": 36.2771540 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Sultan Camii",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 376245479,
+  "bounds": {
+    "minlat": 41.3210560,
+    "minlon": 36.3130535,
+    "maxlat": 41.3211984,
+    "maxlon": 36.3131901
+  },
+  "geometry": [
+    { "lat": 41.3211984, "lon": 36.3130833 },
+    { "lat": 41.3211663, "lon": 36.3130540 },
+    { "lat": 41.3210724, "lon": 36.3130535 },
+    { "lat": 41.3210560, "lon": 36.3130918 },
+    { "lat": 41.3210564, "lon": 36.3131465 },
+    { "lat": 41.3210827, "lon": 36.3131767 },
+    { "lat": 41.3211947, "lon": 36.3131901 },
+    { "lat": 41.3211984, "lon": 36.3130833 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "Nuru Osmaniye Caddesi",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 379143917,
+  "bounds": {
+    "minlat": 41.3403001,
+    "minlon": 36.2552486,
+    "maxlat": 41.3405124,
+    "maxlon": 36.2555063
+  },
+  "geometry": [
+    { "lat": 41.3405124, "lon": 36.2554625 },
+    { "lat": 41.3404836, "lon": 36.2552486 },
+    { "lat": 41.3403001, "lon": 36.2552924 },
+    { "lat": 41.3403289, "lon": 36.2555063 },
+    { "lat": 41.3405124, "lon": 36.2554625 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "Atakent Yeni Camii",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 379154508,
+  "bounds": {
+    "minlat": 41.3370336,
+    "minlon": 36.2629225,
+    "maxlat": 41.3372894,
+    "maxlon": 36.2631531
+  },
+  "geometry": [
+    { "lat": 41.3372675, "lon": 36.2629225 },
+    { "lat": 41.3370336, "lon": 36.2629570 },
+    { "lat": 41.3370505, "lon": 36.2631531 },
+    { "lat": 41.3372894, "lon": 36.2631067 },
+    { "lat": 41.3372675, "lon": 36.2629225 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "Ömürevleri Cami",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 427372066,
+  "bounds": {
+    "minlat": 41.3461282,
+    "minlon": 36.2471893,
+    "maxlat": 41.3462952,
+    "maxlon": 36.2474668
+  },
+  "geometry": [
+    { "lat": 41.3462461, "lon": 36.2471893 },
+    { "lat": 41.3462952, "lon": 36.2474204 },
+    { "lat": 41.3461748, "lon": 36.2474668 },
+    { "lat": 41.3461282, "lon": 36.2472233 },
+    { "lat": 41.3462461, "lon": 36.2471893 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Atakent Merkez Cami",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 437363184,
+  "bounds": {
+    "minlat": 41.3225568,
+    "minlon": 36.2990146,
+    "maxlat": 41.3235671,
+    "maxlon": 36.3003534
+  },
+  "geometry": [
+    { "lat": 41.3235671, "lon": 36.2993013 },
+    { "lat": 41.3235671, "lon": 36.3003534 },
+    { "lat": 41.3225568, "lon": 36.2998029 },
+    { "lat": 41.3227256, "lon": 36.2990146 },
+    { "lat": 41.3235671, "lon": 36.2993013 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "grades": "9-12",
+    "name": "Cumhuriyet Anadolu Lisesi",
+    "operator": "Millî Eğitim Bakanlığı",
+    "operator:en": "Ministry of National Education",
+    "operator:short": "MEB",
+    "operator:tr": "Millî Eğitim Bakanlığı",
+    "operator:type": "government",
+    "operator:wikidata": "Q1359675"
+  }
+},
+{
+  "type": "way",
+  "id": 487509217,
+  "bounds": {
+    "minlat": 41.3260657,
+    "minlon": 36.3116512,
+    "maxlat": 41.3262256,
+    "maxlon": 36.3118158
+  },
+  "geometry": [
+    { "lat": 41.3262074, "lon": 36.3116512 },
+    { "lat": 41.3260657, "lon": 36.3116866 },
+    { "lat": 41.3260839, "lon": 36.3118158 },
+    { "lat": 41.3262256, "lon": 36.3117803 },
+    { "lat": 41.3262074, "lon": 36.3116512 }
+  ],
+  "tags": {
+    "addr:city": "Samsun",
+    "addr:district": "Atakum",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "Köy Hizmetleri Camii",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 488916492,
+  "bounds": {
+    "minlat": 41.4134102,
+    "minlon": 36.1768857,
+    "maxlat": 41.4136868,
+    "maxlon": 36.1771856
+  },
+  "geometry": [
+    { "lat": 41.4136546, "lon": 36.1768857 },
+    { "lat": 41.4134102, "lon": 36.1769435 },
+    { "lat": 41.4134425, "lon": 36.1771856 },
+    { "lat": 41.4136868, "lon": 36.1771277 },
+    { "lat": 41.4136546, "lon": 36.1768857 }
+  ],
+  "tags": {
+    "addr:city": "Samsun",
+    "addr:district": "Atakum",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "Polis Okulu Camii",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 494882532,
+  "bounds": {
+    "minlat": 41.3643169,
+    "minlon": 36.2301151,
+    "maxlat": 41.3644882,
+    "maxlon": 36.2304171
+  },
+  "geometry": [
+    { "lat": 41.3644737, "lon": 36.2301151 },
+    { "lat": 41.3643169, "lon": 36.2301291 },
+    { "lat": 41.3643313, "lon": 36.2304171 },
+    { "lat": 41.3644882, "lon": 36.2304032 },
+    { "lat": 41.3644737, "lon": 36.2301151 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "Kurupelit Cami",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 500406325,
+  "bounds": {
+    "minlat": 41.3206742,
+    "minlon": 36.3126774,
+    "maxlat": 41.3210884,
+    "maxlon": 36.3132058
+  },
+  "geometry": [
+    { "lat": 41.3206742, "lon": 36.3126820 },
+    { "lat": 41.3207691, "lon": 36.3131550 },
+    { "lat": 41.3209901, "lon": 36.3132058 },
+    { "lat": 41.3209612, "lon": 36.3131457 },
+    { "lat": 41.3210884, "lon": 36.3129747 },
+    { "lat": 41.3206962, "lon": 36.3126774 },
+    { "lat": 41.3206742, "lon": 36.3126820 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Kalkancı Cep Parkı"
+  }
+},
+{
+  "type": "way",
+  "id": 500996836,
+  "bounds": {
+    "minlat": 41.3257204,
+    "minlon": 36.2924230,
+    "maxlat": 41.3261604,
+    "maxlon": 36.2940082
+  },
+  "geometry": [
+    { "lat": 41.3261604, "lon": 36.2924782 },
+    { "lat": 41.3259908, "lon": 36.2924230 },
+    { "lat": 41.3259601, "lon": 36.2925854 },
+    { "lat": 41.3257204, "lon": 36.2938529 },
+    { "lat": 41.3258972, "lon": 36.2940052 },
+    { "lat": 41.3259254, "lon": 36.2940082 },
+    { "lat": 41.3259596, "lon": 36.2939808 },
+    { "lat": 41.3260216, "lon": 36.2935259 },
+    { "lat": 41.3261397, "lon": 36.2926348 },
+    { "lat": 41.3261604, "lon": 36.2924782 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Çocuk Parkı"
+  }
+},
+{
+  "type": "way",
+  "id": 500996838,
+  "bounds": {
+    "minlat": 41.3264846,
+    "minlon": 36.2915042,
+    "maxlat": 41.3272060,
+    "maxlon": 36.2926565
+  },
+  "geometry": [
+    { "lat": 41.3266747, "lon": 36.2915042 },
+    { "lat": 41.3266083, "lon": 36.2917323 },
+    { "lat": 41.3266385, "lon": 36.2918115 },
+    { "lat": 41.3264846, "lon": 36.2924102 },
+    { "lat": 41.3267509, "lon": 36.2925267 },
+    { "lat": 41.3270475, "lon": 36.2926565 },
+    { "lat": 41.3272060, "lon": 36.2917649 },
+    { "lat": 41.3269642, "lon": 36.2916462 },
+    { "lat": 41.3266747, "lon": 36.2915042 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "barrier": "fence",
+    "name": "Milli Eğitim Vakfı İlkokulu"
+  }
+},
+{
+  "type": "way",
+  "id": 500996839,
+  "bounds": {
+    "minlat": 41.3286002,
+    "minlon": 36.2928645,
+    "maxlat": 41.3288770,
+    "maxlon": 36.2933226
+  },
+  "geometry": [
+    { "lat": 41.3286404, "lon": 36.2932645 },
+    { "lat": 41.3286206, "lon": 36.2931043 },
+    { "lat": 41.3286002, "lon": 36.2930652 },
+    { "lat": 41.3286524, "lon": 36.2928645 },
+    { "lat": 41.3287483, "lon": 36.2929158 },
+    { "lat": 41.3287115, "lon": 36.2930659 },
+    { "lat": 41.3287345, "lon": 36.2930601 },
+    { "lat": 41.3287425, "lon": 36.2931161 },
+    { "lat": 41.3288458, "lon": 36.2930899 },
+    { "lat": 41.3288770, "lon": 36.2933083 },
+    { "lat": 41.3288204, "lon": 36.2933226 },
+    { "lat": 41.3288056, "lon": 36.2932188 },
+    { "lat": 41.3286404, "lon": 36.2932645 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "Devlet Su İşleri Cami",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 500996843,
+  "bounds": {
+    "minlat": 41.3337556,
+    "minlon": 36.2789697,
+    "maxlat": 41.3341973,
+    "maxlon": 36.2797772
+  },
+  "geometry": [
+    { "lat": 41.3339823, "lon": 36.2789697 },
+    { "lat": 41.3341973, "lon": 36.2790743 },
+    { "lat": 41.3339533, "lon": 36.2797772 },
+    { "lat": 41.3337556, "lon": 36.2796577 },
+    { "lat": 41.3339823, "lon": 36.2789697 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Taşçıoğlu Parkı"
+  }
+},
+{
+  "type": "way",
+  "id": 500996847,
+  "bounds": {
+    "minlat": 41.3361889,
+    "minlon": 36.2652529,
+    "maxlat": 41.3375336,
+    "maxlon": 36.2668809
+  },
+  "geometry": [
+    { "lat": 41.3375336, "lon": 36.2658899 },
+    { "lat": 41.3372470, "lon": 36.2656964 },
+    { "lat": 41.3369960, "lon": 36.2655269 },
+    { "lat": 41.3367191, "lon": 36.2653399 },
+    { "lat": 41.3365902, "lon": 36.2652529 },
+    { "lat": 41.3363015, "lon": 36.2658868 },
+    { "lat": 41.3361889, "lon": 36.2661341 },
+    { "lat": 41.3364927, "lon": 36.2663809 },
+    { "lat": 41.3365410, "lon": 36.2664200 },
+    { "lat": 41.3365535, "lon": 36.2664302 },
+    { "lat": 41.3368859, "lon": 36.2667002 },
+    { "lat": 41.3371084, "lon": 36.2668809 },
+    { "lat": 41.3372600, "lon": 36.2665276 },
+    { "lat": 41.3375336, "lon": 36.2658899 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Banda Aceh Parkı"
+  }
+},
+{
+  "type": "way",
+  "id": 500996863,
+  "bounds": {
+    "minlat": 41.3372411,
+    "minlon": 36.2623080,
+    "maxlat": 41.3376890,
+    "maxlon": 36.2629461
+  },
+  "geometry": [
+    { "lat": 41.3374682, "lon": 36.2623080 },
+    { "lat": 41.3376890, "lon": 36.2625206 },
+    { "lat": 41.3374916, "lon": 36.2629461 },
+    { "lat": 41.3372411, "lon": 36.2627545 },
+    { "lat": 41.3374682, "lon": 36.2623080 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Ömürevleri Parkı"
+  }
+},
+{
+  "type": "way",
+  "id": 501004493,
+  "bounds": {
+    "minlat": 41.3421770,
+    "minlon": 36.2471677,
+    "maxlat": 41.3428453,
+    "maxlon": 36.2479627
+  },
+  "geometry": [
+    { "lat": 41.3426281, "lon": 36.2471677 },
+    { "lat": 41.3421770, "lon": 36.2476014 },
+    { "lat": 41.3423988, "lon": 36.2479627 },
+    { "lat": 41.3428453, "lon": 36.2475313 },
+    { "lat": 41.3426281, "lon": 36.2471677 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "name": "Adnan Kahveci İlkokulu"
+  }
+},
+{
+  "type": "way",
+  "id": 502731901,
+  "bounds": {
+    "minlat": 41.3341538,
+    "minlon": 36.2654514,
+    "maxlat": 41.3350815,
+    "maxlon": 36.2667429
+  },
+  "geometry": [
+    { "lat": 41.3350815, "lon": 36.2660564 },
+    { "lat": 41.3348455, "lon": 36.2667429 },
+    { "lat": 41.3341538, "lon": 36.2663379 },
+    { "lat": 41.3344337, "lon": 36.2654514 },
+    { "lat": 41.3350815, "lon": 36.2660564 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "name": "Recep Tanrıverdi Ortaokulu"
+  }
+},
+{
+  "type": "way",
+  "id": 502769502,
+  "bounds": {
+    "minlat": 41.4054253,
+    "minlon": 36.1801020,
+    "maxlat": 41.4055905,
+    "maxlon": 36.1803042
+  },
+  "geometry": [
+    { "lat": 41.4055905, "lon": 36.1801151 },
+    { "lat": 41.4055815, "lon": 36.1803042 },
+    { "lat": 41.4054253, "lon": 36.1802911 },
+    { "lat": 41.4054342, "lon": 36.1801020 },
+    { "lat": 41.4055905, "lon": 36.1801151 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "Çakırlar Cami",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 502965572,
+  "bounds": {
+    "minlat": 41.4138693,
+    "minlon": 36.1736590,
+    "maxlat": 41.4188826,
+    "maxlon": 36.1790386
+  },
+  "geometry": [
+    { "lat": 41.4138693, "lon": 36.1743916 },
+    { "lat": 41.4139325, "lon": 36.1754703 },
+    { "lat": 41.4139155, "lon": 36.1759781 },
+    { "lat": 41.4142198, "lon": 36.1766158 },
+    { "lat": 41.4144782, "lon": 36.1771750 },
+    { "lat": 41.4155019, "lon": 36.1770719 },
+    { "lat": 41.4162641, "lon": 36.1770031 },
+    { "lat": 41.4168349, "lon": 36.1781522 },
+    { "lat": 41.4172793, "lon": 36.1790386 },
+    { "lat": 41.4180526, "lon": 36.1781891 },
+    { "lat": 41.4188826, "lon": 36.1774182 },
+    { "lat": 41.4185733, "lon": 36.1762004 },
+    { "lat": 41.4179487, "lon": 36.1737890 },
+    { "lat": 41.4176882, "lon": 36.1738454 },
+    { "lat": 41.4165657, "lon": 36.1749701 },
+    { "lat": 41.4158955, "lon": 36.1755299 },
+    { "lat": 41.4153410, "lon": 36.1748179 },
+    { "lat": 41.4147812, "lon": 36.1736590 },
+    { "lat": 41.4138693, "lon": 36.1743916 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "name": "19 Mayıs Polis Meslek Yüksek Okulu"
+  }
+},
+{
+  "type": "way",
+  "id": 503105711,
+  "bounds": {
+    "minlat": 41.3256745,
+    "minlon": 36.3043129,
+    "maxlat": 41.3258351,
+    "maxlon": 36.3044561
+  },
+  "geometry": [
+    { "lat": 41.3258351, "lon": 36.3043216 },
+    { "lat": 41.3258309, "lon": 36.3044561 },
+    { "lat": 41.3256745, "lon": 36.3044474 },
+    { "lat": 41.3256788, "lon": 36.3043129 },
+    { "lat": 41.3258351, "lon": 36.3043216 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "Ataç Cami",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 503368480,
+  "bounds": {
+    "minlat": 41.3897984,
+    "minlon": 36.1981127,
+    "maxlat": 41.3900110,
+    "maxlon": 36.1983760
+  },
+  "geometry": [
+    { "lat": 41.3899826, "lon": 36.1981127 },
+    { "lat": 41.3900110, "lon": 36.1983340 },
+    { "lat": 41.3898267, "lon": 36.1983760 },
+    { "lat": 41.3897984, "lon": 36.1981547 },
+    { "lat": 41.3899826, "lon": 36.1981127 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "Altınkum Merkez Cami",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 503368483,
+  "bounds": {
+    "minlat": 41.3858788,
+    "minlon": 36.2073205,
+    "maxlat": 41.3860802,
+    "maxlon": 36.2075334
+  },
+  "geometry": [
+    { "lat": 41.3860561, "lon": 36.2073205 },
+    { "lat": 41.3860802, "lon": 36.2074880 },
+    { "lat": 41.3859030, "lon": 36.2075334 },
+    { "lat": 41.3858788, "lon": 36.2073659 },
+    { "lat": 41.3860561, "lon": 36.2073205 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "name": "İncesu Merkez Yalı Cami",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 554666816,
+  "bounds": {
+    "minlat": 41.3227352,
+    "minlon": 36.3044317,
+    "maxlat": 41.3233147,
+    "maxlon": 36.3055649
+  },
+  "geometry": [
+    { "lat": 41.3233147, "lon": 36.3044767 },
+    { "lat": 41.3228704, "lon": 36.3044317 },
+    { "lat": 41.3227876, "lon": 36.3050975 },
+    { "lat": 41.3227683, "lon": 36.3052841 },
+    { "lat": 41.3227352, "lon": 36.3055216 },
+    { "lat": 41.3229896, "lon": 36.3055649 },
+    { "lat": 41.3233147, "lon": 36.3044767 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "name": "İlkışık İlkokulu"
+  }
+},
+{
+  "type": "way",
+  "id": 554666820,
+  "bounds": {
+    "minlat": 41.3244815,
+    "minlon": 36.2993158,
+    "maxlat": 41.3267090,
+    "maxlon": 36.3015853
+  },
+  "geometry": [
+    { "lat": 41.3267090, "lon": 36.3003722 },
+    { "lat": 41.3263691, "lon": 36.3015051 },
+    { "lat": 41.3262892, "lon": 36.3015740 },
+    { "lat": 41.3261432, "lon": 36.3015853 },
+    { "lat": 41.3258848, "lon": 36.3014596 },
+    { "lat": 41.3249676, "lon": 36.3011925 },
+    { "lat": 41.3245165, "lon": 36.3010633 },
+    { "lat": 41.3244815, "lon": 36.3010073 },
+    { "lat": 41.3244844, "lon": 36.3009586 },
+    { "lat": 41.3246103, "lon": 36.3002395 },
+    { "lat": 41.3247801, "lon": 36.2993158 },
+    { "lat": 41.3257615, "lon": 36.2998588 },
+    { "lat": 41.3262176, "lon": 36.3001045 },
+    { "lat": 41.3262856, "lon": 36.3001389 },
+    { "lat": 41.3265416, "lon": 36.3002824 },
+    { "lat": 41.3266038, "lon": 36.3003167 },
+    { "lat": 41.3267090, "lon": 36.3003722 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "barrier": "fence",
+    "name": "Atakum Mesleki ve Teknik Anadolu Lisesi",
+    "operator": "Millî Eğitim Bakanlığı",
+    "operator:en": "Ministry of National Education",
+    "operator:short": "MEB",
+    "operator:tr": "Millî Eğitim Bakanlığı",
+    "operator:type": "government",
+    "operator:wikidata": "Q1359675"
+  }
+},
+{
+  "type": "way",
+  "id": 555462741,
+  "bounds": {
+    "minlat": 41.3802363,
+    "minlon": 36.2146247,
+    "maxlat": 41.3810245,
+    "maxlon": 36.2156225
+  },
+  "geometry": [
+    { "lat": 41.3810245, "lon": 36.2152636 },
+    { "lat": 41.3807923, "lon": 36.2156225 },
+    { "lat": 41.3802363, "lon": 36.2149836 },
+    { "lat": 41.3804685, "lon": 36.2146247 },
+    { "lat": 41.3810245, "lon": 36.2152636 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "name": "Orhan Gencebay Ortaokulu",
+    "operator": "Millî Eğitim Bakanlığı",
+    "operator:en": "Ministry of National Education",
+    "operator:short": "MEB",
+    "operator:tr": "Millî Eğitim Bakanlığı",
+    "operator:type": "government",
+    "operator:wikidata": "Q1359675"
+  }
+},
+{
+  "type": "way",
+  "id": 555462766,
+  "bounds": {
+    "minlat": 41.4003006,
+    "minlon": 36.1869681,
+    "maxlat": 41.4010793,
+    "maxlon": 36.1881389
+  },
+  "geometry": [
+    { "lat": 41.4008658, "lon": 36.1869681 },
+    { "lat": 41.4010793, "lon": 36.1875047 },
+    { "lat": 41.4010610, "lon": 36.1875982 },
+    { "lat": 41.4006798, "lon": 36.1881389 },
+    { "lat": 41.4003006, "lon": 36.1875458 },
+    { "lat": 41.4008658, "lon": 36.1869681 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Altınkum Nikah Salonu"
+  }
+},
+{
+  "type": "way",
+  "id": 555462772,
+  "bounds": {
+    "minlat": 41.3998461,
+    "minlon": 36.1905815,
+    "maxlat": 41.4005307,
+    "maxlon": 36.1916403
+  },
+  "geometry": [
+    { "lat": 41.4002835, "lon": 36.1905815 },
+    { "lat": 41.3998461, "lon": 36.1912132 },
+    { "lat": 41.4001606, "lon": 36.1916403 },
+    { "lat": 41.4005307, "lon": 36.1910787 },
+    { "lat": 41.4002835, "lon": 36.1905815 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "name": "Samsun Uğur Hazırlık Liseleri"
+  }
+},
+{
+  "type": "way",
+  "id": 676053448,
+  "bounds": {
+    "minlat": 41.3969431,
+    "minlon": 36.1989056,
+    "maxlat": 41.3971189,
+    "maxlon": 36.1991325
+  },
+  "geometry": [
+    { "lat": 41.3970572, "lon": 36.1989056 },
+    { "lat": 41.3969431, "lon": 36.1990379 },
+    { "lat": 41.3970048, "lon": 36.1991325 },
+    { "lat": 41.3971189, "lon": 36.1990002 },
+    { "lat": 41.3970572, "lon": 36.1989056 }
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Çamlık Büfe",
+    "restaurant": "fast_food",
+    "tourism": "chalet"
+  }
+},
+{
+  "type": "way",
+  "id": 676053975,
+  "bounds": {
+    "minlat": 41.3910133,
+    "minlon": 36.2058142,
+    "maxlat": 41.3910883,
+    "maxlon": 36.2059152
+  },
+  "geometry": [
+    { "lat": 41.3910568, "lon": 36.2058142 },
+    { "lat": 41.3910883, "lon": 36.2058540 },
+    { "lat": 41.3910448, "lon": 36.2059152 },
+    { "lat": 41.3910133, "lon": 36.2058754 },
+    { "lat": 41.3910568, "lon": 36.2058142 }
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Huzur Plajı tatil evleri",
+    "tourism": "chalet"
+  }
+},
+{
+  "type": "way",
+  "id": 742194262,
+  "bounds": {
+    "minlat": 41.3235248,
+    "minlon": 36.3026124,
+    "maxlat": 41.3238455,
+    "maxlon": 36.3034422
+  },
+  "geometry": [
+    { "lat": 41.3238455, "lon": 36.3026245 },
+    { "lat": 41.3235750, "lon": 36.3026124 },
+    { "lat": 41.3235248, "lon": 36.3033916 },
+    { "lat": 41.3236008, "lon": 36.3034422 },
+    { "lat": 41.3238455, "lon": 36.3026245 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Siteler Parkı"
+  }
+},
+{
+  "type": "way",
+  "id": 742200212,
+  "bounds": {
+    "minlat": 41.3315130,
+    "minlon": 36.2770916,
+    "maxlat": 41.3318834,
+    "maxlon": 36.2775739
+  },
+  "geometry": [
+    { "lat": 41.3318834, "lon": 36.2772071 },
+    { "lat": 41.3315612, "lon": 36.2770916 },
+    { "lat": 41.3315260, "lon": 36.2772957 },
+    { "lat": 41.3315130, "lon": 36.2773893 },
+    { "lat": 41.3318663, "lon": 36.2775739 },
+    { "lat": 41.3318738, "lon": 36.2773414 },
+    { "lat": 41.3318834, "lon": 36.2772071 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Vatandaş Mustafa Parkı"
+  }
+},
+{
+  "type": "way",
+  "id": 742200218,
+  "bounds": {
+    "minlat": 41.3294640,
+    "minlon": 36.2824300,
+    "maxlat": 41.3299296,
+    "maxlon": 36.2827618
+  },
+  "geometry": [
+    { "lat": 41.3294640, "lon": 36.2825669 },
+    { "lat": 41.3297990, "lon": 36.2827618 },
+    { "lat": 41.3298897, "lon": 36.2825121 },
+    { "lat": 41.3299115, "lon": 36.2825234 },
+    { "lat": 41.3299296, "lon": 36.2824702 },
+    { "lat": 41.3298607, "lon": 36.2824300 },
+    { "lat": 41.3297204, "lon": 36.2824300 },
+    { "lat": 41.3295861, "lon": 36.2824686 },
+    { "lat": 41.3295087, "lon": 36.2825202 },
+    { "lat": 41.3294640, "lon": 36.2825669 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Dostlar Parkı"
+  }
+},
+{
+  "type": "way",
+  "id": 777344108,
+  "bounds": {
+    "minlat": 41.3352207,
+    "minlon": 36.2727798,
+    "maxlat": 41.3360525,
+    "maxlon": 36.2739001
+  },
+  "geometry": [
+    { "lat": 41.3360461, "lon": 36.2731503 },
+    { "lat": 41.3354507, "lon": 36.2727798 },
+    { "lat": 41.3352207, "lon": 36.2735488 },
+    { "lat": 41.3357970, "lon": 36.2738815 },
+    { "lat": 41.3358169, "lon": 36.2738196 },
+    { "lat": 41.3359581, "lon": 36.2739001 },
+    { "lat": 41.3360525, "lon": 36.2736064 },
+    { "lat": 41.3359748, "lon": 36.2735638 },
+    { "lat": 41.3360070, "lon": 36.2734504 },
+    { "lat": 41.3360211, "lon": 36.2733310 },
+    { "lat": 41.3360221, "lon": 36.2732238 },
+    { "lat": 41.3360461, "lon": 36.2731503 }
+  ],
+  "tags": {
+    "building": "commercial",
+    "name": "CityMall AVM",
+    "opening_hours": "closed",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 807584029,
+  "bounds": {
+    "minlat": 41.3548397,
+    "minlon": 36.2372432,
+    "maxlat": 41.3551202,
+    "maxlon": 36.2375999
+  },
+  "geometry": [
+    { "lat": 41.3550246, "lon": 36.2372432 },
+    { "lat": 41.3548397, "lon": 36.2374426 },
+    { "lat": 41.3549353, "lon": 36.2375999 },
+    { "lat": 41.3551202, "lon": 36.2374005 },
+    { "lat": 41.3550246, "lon": 36.2372432 }
+  ],
+  "tags": {
+    "addr:city": "Samsun",
+    "addr:district": "Atakum",
+    "building": "yes",
+    "name": "Grand Atakum Hotel",
+    "phone": "+90 362 439 05 55",
+    "tourism": "hotel",
+    "website": "http://www.grandatakumhotel.com/",
+    "wikidata": "Q111856411"
+  }
+},
+{
+  "type": "way",
+  "id": 807584035,
+  "bounds": {
+    "minlat": 41.3546112,
+    "minlon": 36.2369517,
+    "maxlat": 41.3548769,
+    "maxlon": 36.2372796
+  },
+  "geometry": [
+    { "lat": 41.3547978, "lon": 36.2369517 },
+    { "lat": 41.3546112, "lon": 36.2371418 },
+    { "lat": 41.3546902, "lon": 36.2372796 },
+    { "lat": 41.3548769, "lon": 36.2370895 },
+    { "lat": 41.3547978, "lon": 36.2369517 }
+  ],
+  "tags": {
+    "addr:city": "Samsun",
+    "addr:district": "Atakum",
+    "building": "yes",
+    "name": "Konaks Otel",
+    "name:ar": "فندق كوناكس",
+    "name:en": "Konaks Hotel",
+    "phone": "+90 362 437 46 37",
+    "tourism": "hotel",
+    "website": "https://www.konaksotel.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 863694615,
+  "bounds": {
+    "minlat": 41.4011482,
+    "minlon": 36.1865608,
+    "maxlat": 41.4014859,
+    "maxlon": 36.1869149
+  },
+  "geometry": [
+    { "lat": 41.4014540, "lon": 36.1865608 },
+    { "lat": 41.4011482, "lon": 36.1866195 },
+    { "lat": 41.4011801, "lon": 36.1869149 },
+    { "lat": 41.4014859, "lon": 36.1868562 },
+    { "lat": 41.4014540, "lon": 36.1865608 }
+  ],
+  "tags": {
+    "addr:city": "Samsun",
+    "addr:district": "Atakum",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "15 Temmuz Şehitler Camii",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 863697949,
+  "bounds": {
+    "minlat": 41.3790584,
+    "minlon": 36.2193286,
+    "maxlat": 41.3795639,
+    "maxlon": 36.2199911
+  },
+  "geometry": [
+    { "lat": 41.3794804, "lon": 36.2193286 },
+    { "lat": 41.3792993, "lon": 36.2196050 },
+    { "lat": 41.3792636, "lon": 36.2195636 },
+    { "lat": 41.3790584, "lon": 36.2198767 },
+    { "lat": 41.3791417, "lon": 36.2199736 },
+    { "lat": 41.3792670, "lon": 36.2197824 },
+    { "lat": 41.3794463, "lon": 36.2199911 },
+    { "lat": 41.3795627, "lon": 36.2198134 },
+    { "lat": 41.3794385, "lon": 36.2196688 },
+    { "lat": 41.3794407, "lon": 36.2196137 },
+    { "lat": 41.3795639, "lon": 36.2194257 },
+    { "lat": 41.3794804, "lon": 36.2193286 }
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Omtel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 900989254,
+  "bounds": {
+    "minlat": 41.3438530,
+    "minlon": 36.2449364,
+    "maxlat": 41.3448481,
+    "maxlon": 36.2458676
+  },
+  "geometry": [
+    { "lat": 41.3446715, "lon": 36.2449364 },
+    { "lat": 41.3447468, "lon": 36.2451236 },
+    { "lat": 41.3447972, "lon": 36.2450914 },
+    { "lat": 41.3448481, "lon": 36.2452171 },
+    { "lat": 41.3439916, "lon": 36.2458676 },
+    { "lat": 41.3439266, "lon": 36.2457287 },
+    { "lat": 41.3438530, "lon": 36.2455714 },
+    { "lat": 41.3440778, "lon": 36.2453970 },
+    { "lat": 41.3446715, "lon": 36.2449364 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "name": "Şehit Ahmet Özsoy İlkokulu"
+  }
+},
+{
+  "type": "way",
+  "id": 917846694,
+  "bounds": {
+    "minlat": 41.3466288,
+    "minlon": 36.2428638,
+    "maxlat": 41.3473322,
+    "maxlon": 36.2438882
+  },
+  "geometry": [
+    { "lat": 41.3473322, "lon": 36.2434599 },
+    { "lat": 41.3470365, "lon": 36.2428655 },
+    { "lat": 41.3469900, "lon": 36.2428638 },
+    { "lat": 41.3466288, "lon": 36.2432088 },
+    { "lat": 41.3470170, "lon": 36.2438882 },
+    { "lat": 41.3473253, "lon": 36.2435223 },
+    { "lat": 41.3473322, "lon": 36.2434599 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "name": "Atakent Ortaokulu"
+  }
+},
+{
+  "type": "way",
+  "id": 917846698,
+  "bounds": {
+    "minlat": 41.3419478,
+    "minlon": 36.2467624,
+    "maxlat": 41.3426281,
+    "maxlon": 36.2476014
+  },
+  "geometry": [
+    { "lat": 41.3426281, "lon": 36.2471677 },
+    { "lat": 41.3423969, "lon": 36.2467624 },
+    { "lat": 41.3419478, "lon": 36.2472144 },
+    { "lat": 41.3421770, "lon": 36.2476014 },
+    { "lat": 41.3426281, "lon": 36.2471677 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "name": "Atakum Özel Eğitim Uygulama Okulu III. Kademe"
+  }
+},
+{
+  "type": "way",
+  "id": 919744731,
+  "bounds": {
+    "minlat": 41.3530164,
+    "minlon": 36.2385822,
+    "maxlat": 41.3536567,
+    "maxlon": 36.2395044
+  },
+  "geometry": [
+    { "lat": 41.3533558, "lon": 36.2385822 },
+    { "lat": 41.3530164, "lon": 36.2390377 },
+    { "lat": 41.3532933, "lon": 36.2395044 },
+    { "lat": 41.3536567, "lon": 36.2390739 },
+    { "lat": 41.3533558, "lon": 36.2385822 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "name": "Özel Samsun Takev Anadolu Lisesi"
+  }
+},
+{
+  "type": "way",
+  "id": 921785341,
+  "bounds": {
+    "minlat": 41.3433139,
+    "minlon": 36.2437932,
+    "maxlat": 41.3439404,
+    "maxlon": 36.2448232
+  },
+  "geometry": [
+    { "lat": 41.3439343, "lon": 36.2444074 },
+    { "lat": 41.3435678, "lon": 36.2448232 },
+    { "lat": 41.3433139, "lon": 36.2443886 },
+    { "lat": 41.3436753, "lon": 36.2437932 },
+    { "lat": 41.3439404, "lon": 36.2443323 },
+    { "lat": 41.3439343, "lon": 36.2444074 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "name": "Özel Atakent Açı İlkokulu ve Ortaokulu"
+  }
+},
+{
+  "type": "way",
+  "id": 925786962,
+  "bounds": {
+    "minlat": 41.3542265,
+    "minlon": 36.2363581,
+    "maxlat": 41.3549281,
+    "maxlon": 36.2371333
+  },
+  "geometry": [
+    { "lat": 41.3547414, "lon": 36.2367456 },
+    { "lat": 41.3548135, "lon": 36.2366640 },
+    { "lat": 41.3548383, "lon": 36.2366361 },
+    { "lat": 41.3548897, "lon": 36.2365779 },
+    { "lat": 41.3549281, "lon": 36.2365345 },
+    { "lat": 41.3548627, "lon": 36.2364420 },
+    { "lat": 41.3548547, "lon": 36.2364307 },
+    { "lat": 41.3548475, "lon": 36.2364206 },
+    { "lat": 41.3548033, "lon": 36.2363581 },
+    { "lat": 41.3545642, "lon": 36.2365677 },
+    { "lat": 41.3545562, "lon": 36.2365747 },
+    { "lat": 41.3542265, "lon": 36.2368637 },
+    { "lat": 41.3542736, "lon": 36.2369456 },
+    { "lat": 41.3542928, "lon": 36.2369790 },
+    { "lat": 41.3543815, "lon": 36.2371333 },
+    { "lat": 41.3544859, "lon": 36.2370148 },
+    { "lat": 41.3544585, "lon": 36.2369702 },
+    { "lat": 41.3545232, "lon": 36.2368998 },
+    { "lat": 41.3545298, "lon": 36.2368926 },
+    { "lat": 41.3546528, "lon": 36.2367607 },
+    { "lat": 41.3546728, "lon": 36.2367369 },
+    { "lat": 41.3547107, "lon": 36.2366956 },
+    { "lat": 41.3547414, "lon": 36.2367456 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Duygu Gürcan Parkı"
+  }
+},
+{
+  "type": "way",
+  "id": 926026797,
+  "bounds": {
+    "minlat": 41.3427946,
+    "minlon": 36.2494755,
+    "maxlat": 41.3433262,
+    "maxlon": 36.2497397
+  },
+  "geometry": [
+    { "lat": 41.3433262, "lon": 36.2496646 },
+    { "lat": 41.3429860, "lon": 36.2495260 },
+    { "lat": 41.3428620, "lon": 36.2494755 },
+    { "lat": 41.3427946, "lon": 36.2497397 },
+    { "lat": 41.3433181, "lon": 36.2497021 },
+    { "lat": 41.3433262, "lon": 36.2496646 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Şehit Jandarma Er Özgür Ekinci Parkı"
+  }
+},
+{
+  "type": "way",
+  "id": 926026804,
+  "bounds": {
+    "minlat": 41.3447297,
+    "minlon": 36.2452406,
+    "maxlat": 41.3450287,
+    "maxlon": 36.2457271
+  },
+  "geometry": [
+    { "lat": 41.3449019, "lon": 36.2457271 },
+    { "lat": 41.3447297, "lon": 36.2453409 },
+    { "lat": 41.3448565, "lon": 36.2452406 },
+    { "lat": 41.3448870, "lon": 36.2453089 },
+    { "lat": 41.3449289, "lon": 36.2454030 },
+    { "lat": 41.3450287, "lon": 36.2456268 },
+    { "lat": 41.3449359, "lon": 36.2457002 },
+    { "lat": 41.3449262, "lon": 36.2457079 },
+    { "lat": 41.3449019, "lon": 36.2457271 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Sevgi Parkı"
+  }
+},
+{
+  "type": "way",
+  "id": 943251209,
+  "bounds": {
+    "minlat": 41.3427262,
+    "minlon": 36.2608454,
+    "maxlat": 41.3429315,
+    "maxlon": 36.2611191
+  },
+  "geometry": [
+    { "lat": 41.3428067, "lon": 36.2611163 },
+    { "lat": 41.3428357, "lon": 36.2611191 },
+    { "lat": 41.3428641, "lon": 36.2611110 },
+    { "lat": 41.3428897, "lon": 36.2610927 },
+    { "lat": 41.3429105, "lon": 36.2610657 },
+    { "lat": 41.3429248, "lon": 36.2610319 },
+    { "lat": 41.3429315, "lon": 36.2609942 },
+    { "lat": 41.3429305, "lon": 36.2609592 },
+    { "lat": 41.3429229, "lon": 36.2609257 },
+    { "lat": 41.3429092, "lon": 36.2608957 },
+    { "lat": 41.3428903, "lon": 36.2608714 },
+    { "lat": 41.3428673, "lon": 36.2608543 },
+    { "lat": 41.3428419, "lon": 36.2608454 },
+    { "lat": 41.3428105, "lon": 36.2608464 },
+    { "lat": 41.3427807, "lon": 36.2608599 },
+    { "lat": 41.3427554, "lon": 36.2608848 },
+    { "lat": 41.3427369, "lon": 36.2609186 },
+    { "lat": 41.3427268, "lon": 36.2609583 },
+    { "lat": 41.3427262, "lon": 36.2610002 },
+    { "lat": 41.3427351, "lon": 36.2610404 },
+    { "lat": 41.3427527, "lon": 36.2610751 },
+    { "lat": 41.3427773, "lon": 36.2611012 },
+    { "lat": 41.3428067, "lon": 36.2611163 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Denizkızı Parkı"
+  }
+},
+{
+  "type": "way",
+  "id": 1062951288,
+  "bounds": {
+    "minlat": 41.4161318,
+    "minlon": 36.1704547,
+    "maxlat": 41.4162808,
+    "maxlon": 36.1706082
+  },
+  "geometry": [
+    { "lat": 41.4162808, "lon": 36.1705818 },
+    { "lat": 41.4162668, "lon": 36.1704547 },
+    { "lat": 41.4161318, "lon": 36.1704811 },
+    { "lat": 41.4161458, "lon": 36.1706082 },
+    { "lat": 41.4162808, "lon": 36.1705818 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "mobile": "+905445046679",
+    "name": "Güzelyurt Mahallesi Çavuşkardeşler Mescidi",
+    "religion": "muslim",
+    "source": "microsoft/BuildingFootprints"
+  }
+},
+{
+  "type": "way",
+  "id": 1075228890,
+  "bounds": {
+    "minlat": 41.3377377,
+    "minlon": 36.2590358,
+    "maxlat": 41.3383672,
+    "maxlon": 36.2595850
+  },
+  "geometry": [
+    { "lat": 41.3379053, "lon": 36.2590635 },
+    { "lat": 41.3378997, "lon": 36.2591025 },
+    { "lat": 41.3382514, "lon": 36.2591924 },
+    { "lat": 41.3382585, "lon": 36.2591462 },
+    { "lat": 41.3383672, "lon": 36.2591757 },
+    { "lat": 41.3383047, "lon": 36.2595850 },
+    { "lat": 41.3381959, "lon": 36.2595554 },
+    { "lat": 41.3382149, "lon": 36.2594309 },
+    { "lat": 41.3378656, "lon": 36.2593416 },
+    { "lat": 41.3378467, "lon": 36.2594738 },
+    { "lat": 41.3377377, "lon": 36.2594462 },
+    { "lat": 41.3377963, "lon": 36.2590358 },
+    { "lat": 41.3379053, "lon": 36.2590635 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "building": "yes",
+    "education": "school",
+    "name": "Tevfik İleri İmam Hatip Ortaokulu",
+    "operator": "Millî Eğitim Bakanlığı",
+    "operator:en": "Ministry of National Education",
+    "operator:short": "MEB",
+    "operator:tr": "Millî Eğitim Bakanlığı",
+    "operator:type": "government",
+    "operator:wikidata": "Q1359675"
+  }
+},
+{
+  "type": "way",
+  "id": 1075228893,
+  "bounds": {
+    "minlat": 41.3374590,
+    "minlon": 36.2586889,
+    "maxlat": 41.3388546,
+    "maxlon": 36.2597457
+  },
+  "geometry": [
+    { "lat": 41.3378235, "lon": 36.2586889 },
+    { "lat": 41.3376725, "lon": 36.2590590 },
+    { "lat": 41.3375456, "lon": 36.2592897 },
+    { "lat": 41.3374590, "lon": 36.2594318 },
+    { "lat": 41.3374892, "lon": 36.2594962 },
+    { "lat": 41.3385122, "lon": 36.2597457 },
+    { "lat": 41.3385988, "lon": 36.2596920 },
+    { "lat": 41.3387459, "lon": 36.2591502 },
+    { "lat": 41.3386875, "lon": 36.2591207 },
+    { "lat": 41.3387398, "lon": 36.2589732 },
+    { "lat": 41.3388264, "lon": 36.2590268 },
+    { "lat": 41.3388546, "lon": 36.2589517 },
+    { "lat": 41.3385928, "lon": 36.2588578 },
+    { "lat": 41.3381195, "lon": 36.2588391 },
+    { "lat": 41.3378235, "lon": 36.2586889 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "isced:level": "2",
+    "name": "Tevfik İleri İmam Hatip Ortaokulu",
+    "operator": "Millî Eğitim Bakanlığı",
+    "operator:en": "Ministry of National Education",
+    "operator:short": "MEB",
+    "operator:tr": "Millî Eğitim Bakanlığı",
+    "operator:type": "government",
+    "operator:wikidata": "Q1359675",
+    "wall": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1075228939,
+  "bounds": {
+    "minlat": 41.3393611,
+    "minlon": 36.2597202,
+    "maxlat": 41.3396763,
+    "maxlon": 36.2601706
+  },
+  "geometry": [
+    { "lat": 41.3394648, "lon": 36.2597202 },
+    { "lat": 41.3396763, "lon": 36.2598367 },
+    { "lat": 41.3395726, "lon": 36.2601706 },
+    { "lat": 41.3393611, "lon": 36.2600541 },
+    { "lat": 41.3394648, "lon": 36.2597202 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Down Parkı"
+  }
+},
+{
+  "type": "way",
+  "id": 1075744399,
+  "bounds": {
+    "minlat": 41.3377096,
+    "minlon": 36.2676922,
+    "maxlat": 41.3382059,
+    "maxlon": 36.2685391
+  },
+  "geometry": [
+    { "lat": 41.3382059, "lon": 36.2678493 },
+    { "lat": 41.3379357, "lon": 36.2685391 },
+    { "lat": 41.3377096, "lon": 36.2683820 },
+    { "lat": 41.3379797, "lon": 36.2676922 },
+    { "lat": 41.3382059, "lon": 36.2678493 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Hanımeli Parkı"
+  }
+},
+{
+  "type": "way",
+  "id": 1075744563,
+  "bounds": {
+    "minlat": 41.3348100,
+    "minlon": 36.2648358,
+    "maxlat": 41.3356204,
+    "maxlon": 36.2659349
+  },
+  "geometry": [
+    { "lat": 41.3356204, "lon": 36.2652576 },
+    { "lat": 41.3352710, "lon": 36.2659349 },
+    { "lat": 41.3348100, "lon": 36.2655130 },
+    { "lat": 41.3351594, "lon": 36.2648358 },
+    { "lat": 41.3356204, "lon": 36.2652576 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "isced:level": "1",
+    "name": "Fahrettin Ulusoy İlkokulu"
+  }
+},
+{
+  "type": "way",
+  "id": 1077545267,
+  "bounds": {
+    "minlat": 41.3345837,
+    "minlon": 36.2695342,
+    "maxlat": 41.3349740,
+    "maxlon": 36.2702212
+  },
+  "geometry": [
+    { "lat": 41.3349740, "lon": 36.2696531 },
+    { "lat": 41.3347825, "lon": 36.2702212 },
+    { "lat": 41.3345837, "lon": 36.2701023 },
+    { "lat": 41.3347752, "lon": 36.2695342 },
+    { "lat": 41.3349740, "lon": 36.2696531 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Cumhuriyet Parkı"
+  }
+},
+{
+  "type": "way",
+  "id": 1077746516,
+  "bounds": {
+    "minlat": 41.3418300,
+    "minlon": 36.2627338,
+    "maxlat": 41.3419866,
+    "maxlon": 36.2629545
+  },
+  "geometry": [
+    { "lat": 41.3419866, "lon": 36.2628069 },
+    { "lat": 41.3419151, "lon": 36.2629545 },
+    { "lat": 41.3418660, "lon": 36.2629123 },
+    { "lat": 41.3418300, "lon": 36.2628814 },
+    { "lat": 41.3418649, "lon": 36.2628093 },
+    { "lat": 41.3419015, "lon": 36.2627338 },
+    { "lat": 41.3419171, "lon": 36.2627471 },
+    { "lat": 41.3419866, "lon": 36.2628069 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Aletli Spor Parkı",
+    "operator": "Samsun Büyükşehir Belediyesi"
+  }
+},
+{
+  "type": "way",
+  "id": 1124237754,
+  "bounds": {
+    "minlat": 41.3297174,
+    "minlon": 36.2915711,
+    "maxlat": 41.3308904,
+    "maxlon": 36.2933524
+  },
+  "geometry": [
+    { "lat": 41.3307541, "lon": 36.2928761 },
+    { "lat": 41.3305961, "lon": 36.2933524 },
+    { "lat": 41.3300540, "lon": 36.2931078 },
+    { "lat": 41.3297174, "lon": 36.2929559 },
+    { "lat": 41.3302016, "lon": 36.2915711 },
+    { "lat": 41.3306691, "lon": 36.2918358 },
+    { "lat": 41.3308904, "lon": 36.2919644 },
+    { "lat": 41.3308576, "lon": 36.2920623 },
+    { "lat": 41.3305993, "lon": 36.2919027 },
+    { "lat": 41.3304201, "lon": 36.2921065 },
+    { "lat": 41.3304473, "lon": 36.2921467 },
+    { "lat": 41.3303798, "lon": 36.2922299 },
+    { "lat": 41.3303294, "lon": 36.2924217 },
+    { "lat": 41.3303999, "lon": 36.2924606 },
+    { "lat": 41.3304352, "lon": 36.2925813 },
+    { "lat": 41.3304632, "lon": 36.2925673 },
+    { "lat": 41.3304325, "lon": 36.2926778 },
+    { "lat": 41.3307541, "lon": 36.2928761 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Atakum Kentpark"
+  }
+},
+{
+  "type": "way",
+  "id": 1124267810,
+  "bounds": {
+    "minlat": 41.3260510,
+    "minlon": 36.2940456,
+    "maxlat": 41.3265736,
+    "maxlon": 36.2944655
+  },
+  "geometry": [
+    { "lat": 41.3260844, "lon": 36.2940456 },
+    { "lat": 41.3260510, "lon": 36.2941975 },
+    { "lat": 41.3264807, "lon": 36.2944655 },
+    { "lat": 41.3265736, "lon": 36.2941307 },
+    { "lat": 41.3260844, "lon": 36.2940456 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Çocuk Parkı Ve Basketbol Sahası"
+  }
+},
+{
+  "type": "way",
+  "id": 1124918806,
+  "bounds": {
+    "minlat": 41.3287127,
+    "minlon": 36.2977852,
+    "maxlat": 41.3288585,
+    "maxlon": 36.2980216
+  },
+  "geometry": [
+    { "lat": 41.3288585, "lon": 36.2978324 },
+    { "lat": 41.3288023, "lon": 36.2980216 },
+    { "lat": 41.3287127, "lon": 36.2979744 },
+    { "lat": 41.3287689, "lon": 36.2977852 },
+    { "lat": 41.3288585, "lon": 36.2978324 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "residential",
+    "name": "Samsun Protestan Kilisesi",
+    "religion": "christian"
+  }
+},
+{
+  "type": "way",
+  "id": 1126664114,
+  "bounds": {
+    "minlat": 41.3493162,
+    "minlon": 36.2380130,
+    "maxlat": 41.3495354,
+    "maxlon": 36.2382293
+  },
+  "geometry": [
+    { "lat": 41.3494888, "lon": 36.2380130 },
+    { "lat": 41.3493162, "lon": 36.2380446 },
+    { "lat": 41.3493352, "lon": 36.2382293 },
+    { "lat": 41.3495072, "lon": 36.2381978 },
+    { "lat": 41.3495039, "lon": 36.2381667 },
+    { "lat": 41.3495354, "lon": 36.2381610 },
+    { "lat": 41.3495228, "lon": 36.2380387 },
+    { "lat": 41.3494921, "lon": 36.2380444 },
+    { "lat": 41.3494888, "lon": 36.2380130 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Vatan Camii",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1126664115,
+  "bounds": {
+    "minlat": 41.3558118,
+    "minlon": 36.2333128,
+    "maxlat": 41.3561171,
+    "maxlon": 36.2337503
+  },
+  "geometry": [
+    { "lat": 41.3559899, "lon": 36.2333128 },
+    { "lat": 41.3559090, "lon": 36.2333190 },
+    { "lat": 41.3558396, "lon": 36.2333806 },
+    { "lat": 41.3558142, "lon": 36.2334546 },
+    { "lat": 41.3558118, "lon": 36.2335593 },
+    { "lat": 41.3558234, "lon": 36.2336363 },
+    { "lat": 41.3558604, "lon": 36.2337041 },
+    { "lat": 41.3559159, "lon": 36.2337380 },
+    { "lat": 41.3559853, "lon": 36.2337503 },
+    { "lat": 41.3560454, "lon": 36.2337195 },
+    { "lat": 41.3561056, "lon": 36.2336363 },
+    { "lat": 41.3561171, "lon": 36.2336117 },
+    { "lat": 41.3560686, "lon": 36.2335686 },
+    { "lat": 41.3560593, "lon": 36.2335193 },
+    { "lat": 41.3560524, "lon": 36.2334761 },
+    { "lat": 41.3560339, "lon": 36.2334392 },
+    { "lat": 41.3559830, "lon": 36.2334145 },
+    { "lat": 41.3559899, "lon": 36.2333128 }
+  ],
+  "tags": {
+    "addr:city": "Samsun",
+    "addr:district": "Atakum",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Körfez Camii",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1230251199,
+  "bounds": {
+    "minlat": 41.3328452,
+    "minlon": 36.2711806,
+    "maxlat": 41.3340200,
+    "maxlon": 36.2724227
+  },
+  "geometry": [
+    { "lat": 41.3340200, "lon": 36.2717299 },
+    { "lat": 41.3338286, "lon": 36.2724227 },
+    { "lat": 41.3328452, "lon": 36.2720170 },
+    { "lat": 41.3331097, "lon": 36.2711806 },
+    { "lat": 41.3340200, "lon": 36.2717299 }
+  ],
+  "tags": {
+    "addr:city": "Samsun",
+    "addr:district": "Atakum",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Medical Park Hastanesi",
+    "operator": "Medical Park",
+    "operator:type": "private",
+    "operator:wikidata": "Q6073312"
+  }
+},
+{
+  "type": "way",
+  "id": 1303228859,
+  "bounds": {
+    "minlat": 41.3350103,
+    "minlon": 36.2676920,
+    "maxlat": 41.3352208,
+    "maxlon": 36.2678680
+  },
+  "geometry": [
+    { "lat": 41.3352208, "lon": 36.2677957 },
+    { "lat": 41.3350327, "lon": 36.2676920 },
+    { "lat": 41.3350103, "lon": 36.2677643 },
+    { "lat": 41.3351984, "lon": 36.2678680 },
+    { "lat": 41.3352208, "lon": 36.2677957 }
+  ],
+  "tags": {
+    "addr:city": "Samsun",
+    "amenity": "place_of_worship",
+    "building": "mosque",
+    "denomination": "sunni",
+    "name": "Çiçek Dağı Camii",
+    "religion": "muslim",
+    "start_date": "1990"
+  }
+},
+{
+  "type": "way",
+  "id": 1372076881,
+  "bounds": {
+    "minlat": 41.3390138,
+    "minlon": 36.2667817,
+    "maxlat": 41.3391108,
+    "maxlon": 36.2669058
+  },
+  "geometry": [
+    { "lat": 41.3390138, "lon": 36.2668662 },
+    { "lat": 41.3390832, "lon": 36.2669058 },
+    { "lat": 41.3391108, "lon": 36.2668201 },
+    { "lat": 41.3390410, "lon": 36.2667817 },
+    { "lat": 41.3390138, "lon": 36.2668662 }
+  ],
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "Samsun Valilik Lojmanı Polis Noktası",
+    "operator": "Emniyet Genel Müdürlüğü",
+    "operator:short": "EGM",
+    "operator:wikidata": "Q943607"
+  }
+},
+{
+  "type": "way",
+  "id": 1372076884,
+  "bounds": {
+    "minlat": 41.3395395,
+    "minlon": 36.2671293,
+    "maxlat": 41.3396322,
+    "maxlon": 36.2672474
+  },
+  "geometry": [
+    { "lat": 41.3395395, "lon": 36.2672069 },
+    { "lat": 41.3396045, "lon": 36.2672474 },
+    { "lat": 41.3396322, "lon": 36.2671687 },
+    { "lat": 41.3396165, "lon": 36.2671593 },
+    { "lat": 41.3395661, "lon": 36.2671293 },
+    { "lat": 41.3395395, "lon": 36.2672069 }
+  ],
+  "tags": {
+    "amenity": "police",
+    "building": "yes",
+    "name": "Samsun Valilik Lojmanı Polis Noktası",
+    "operator": "Emniyet Genel Müdürlüğü",
+    "operator:short": "EGM",
+    "operator:wikidata": "Q943607"
+  }
+},
+{
+  "type": "way",
+  "id": 1432213571,
+  "bounds": {
+    "minlat": 41.3630054,
+    "minlon": 36.2258650,
+    "maxlat": 41.3632627,
+    "maxlon": 36.2261215
+  },
+  "geometry": [
+    { "lat": 41.3632380, "lon": 36.2258996 },
+    { "lat": 41.3630256, "lon": 36.2258650 },
+    { "lat": 41.3630054, "lon": 36.2260856 },
+    { "lat": 41.3632255, "lon": 36.2261215 },
+    { "lat": 41.3632281, "lon": 36.2260930 },
+    { "lat": 41.3632502, "lon": 36.2260966 },
+    { "lat": 41.3632627, "lon": 36.2259606 },
+    { "lat": 41.3632329, "lon": 36.2259557 },
+    { "lat": 41.3632380, "lon": 36.2258996 }
+  ],
+  "tags": {
+    "addr:block": "A",
+    "addr:city": "Samsun",
+    "addr:district": "Atakum",
+    "addr:housename": "Nuri Pakdil Erkek Öğrenci Yurdu",
+    "addr:housenumber": "4",
+    "addr:street": "5082. Sokak",
+    "building": "dormitory",
+    "building:levels": "5",
+    "name": "Nuri Pakdil Öğreci Yurdu",
+    "roof:levels": "0",
+    "smoking": "outside"
+  }
+},
+{
+  "type": "way",
+  "id": 1531422351,
+  "bounds": {
+    "minlat": 41.3620986,
+    "minlon": 36.2267930,
+    "maxlat": 41.3629360,
+    "maxlon": 36.2273462
+  },
+  "geometry": [
+    { "lat": 41.3628990, "lon": 36.2273459 },
+    { "lat": 41.3623266, "lon": 36.2273462 },
+    { "lat": 41.3620986, "lon": 36.2269667 },
+    { "lat": 41.3621086, "lon": 36.2268748 },
+    { "lat": 41.3621439, "lon": 36.2268078 },
+    { "lat": 41.3621690, "lon": 36.2267930 },
+    { "lat": 41.3628389, "lon": 36.2268427 },
+    { "lat": 41.3629013, "lon": 36.2268473 },
+    { "lat": 41.3629360, "lon": 36.2268949 },
+    { "lat": 41.3628990, "lon": 36.2273459 }
+  ],
+  "tags": {
+    "amenity": "school",
+    "education": "school",
+    "name": "Kurupelit İlkokulu"
+  }
+},
+{
+  "type": "way",
+  "id": 1552371056,
+  "bounds": {
+    "minlat": 41.3383328,
+    "minlon": 36.2595270,
+    "maxlat": 41.3385183,
+    "maxlon": 36.2597134
+  },
+  "geometry": [
+    { "lat": 41.3383539, "lon": 36.2595270 },
+    { "lat": 41.3383328, "lon": 36.2596742 },
+    { "lat": 41.3384998, "lon": 36.2597134 },
+    { "lat": 41.3385183, "lon": 36.2595732 },
+    { "lat": 41.3383539, "lon": 36.2595270 }
+  ],
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "name": "Tevfik İleri İmam Hatip Ortaokulu Mescidi",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "way",
+  "id": 1554436745,
+  "bounds": {
+    "minlat": 41.3279950,
+    "minlon": 36.2957822,
+    "maxlat": 41.3281763,
+    "maxlon": 36.2960122
+  },
+  "geometry": [
+    { "lat": 41.3281763, "lon": 36.2958599 },
+    { "lat": 41.3280373, "lon": 36.2957822 },
+    { "lat": 41.3279950, "lon": 36.2959270 },
+    { "lat": 41.3281274, "lon": 36.2960122 },
+    { "lat": 41.3281763, "lon": 36.2958599 }
+  ],
+  "tags": {
+    "leisure": "park",
+    "name": "Çocuk Oyun Parkı"
+  }
+},
+{
+  "type": "relation",
+  "id": 15052273,
+  "bounds": {
+    "minlat": 41.3191698,
+    "minlon": 36.3148317,
+    "maxlat": 41.3253911,
+    "maxlon": 36.3349585
+  },
+  "tags": {
+    "landuse": "grass",
+    "leisure": "park",
+    "name": "Batı Park",
+    "type": "multipolygon",
+    "wikidata": "Q118378334"
+  }
+}
+
+  ]
+}

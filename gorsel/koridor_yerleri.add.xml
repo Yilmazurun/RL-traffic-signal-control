@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gorsel ek: koridordaki bilinen yerler. Uretici: gorsel/koridor_yerleri_olustur.py
+     Bina sekilleri (c) OpenStreetMap katkicilari (ODbL), SUMO agina kavsaklara gore tasindi. -->
+<additional>
+    <poly id="bina_w554666820" type="okul" color="245,215,120" fill="1" layer="-1" shape="271147.48,4580719.96 271243.95,4580677.37 271249.56,4580668.26 271252.52,4580651.20 271243.26,4580622.06 271216.86,4580521.84 271193.72,4580477.54 271191.20,4580472.71 271190.54,4580471.46 271115.06,4580493.03 271039.30,4580515.38 271091.10,4580621.22 271118.12,4580668.76 271121.96,4580675.88 271137.59,4580702.50 271141.35,4580708.98 271147.48,4580719.96"/>
+    <poi id="yer_w554666820" name="Atakum Mesleki ve Teknik Anadolu Lisesi" type="okul" color="255,255,255" layer="5" x="271167.12" y="4580611.07" imgFile="simgeler/okul.png" width="26" height="26">
+        <param key="etiket" value="Atakum Mesleki ve Teknik Anadolu Lisesi"/>
+    </poi>
+    <poly id="bina_w181480846" type="avm" color="190,140,210" fill="1" layer="-1" shape="270402.32,4581239.35 270361.09,4581180.69 270422.47,4581148.23 270457.00,4581210.70 270402.32,4581239.35"/>
+    <poi id="yer_w181480846" name="Yeşilyurt AVM" type="avm" color="255,255,255" layer="5" x="270409.04" y="4581203.66" imgFile="simgeler/avm.png" width="26" height="26">
+        <param key="etiket" value="Yeşilyurt AVM"/>
+    </poi>
+    <poly id="bina_w1124237754" type="park" color="150,210,130" fill="1" layer="-1" shape="270539.15,4581185.77 270592.28,4581161.39 270566.51,4581103.23 270549.69,4581067.68 270433.75,4581125.71 270453.63,4581178.68 270463.71,4581203.56 270482.41,4581193.96 270466.45,4581166.63 270473.80,4581151.52 270475.29,4581155.45 270490.52,4581144.66 270511.10,4581133.95 270514.95,4581141.50 270518.39,4581148.25 270519.44,4581150.30 270523.62,4581149.56 270539.15,4581185.77"/>
+    <poi id="yer_w1124237754" name="Atakum Kentpark" type="park" color="255,255,255" layer="5" x="270506.32" y="4581152.64" imgFile="simgeler/park.png" width="26" height="26">
+        <param key="etiket" value="Atakum Kentpark"/>
+    </poi>
+    <poly id="bina_w181490020" type="okul" color="245,215,120" fill="1" layer="-1" shape="269595.06,4581239.00 269653.79,4581214.01 269692.74,4581290.30 269635.29,4581317.77 269626.98,4581301.50 269595.06,4581239.00"/>
+    <poi id="yer_w181490020" name="Mimar Sinan İlkokulu" type="okul" color="255,255,255" layer="5" x="269633.15" y="4581266.93" imgFile="simgeler/okul.png" width="26" height="26">
+        <param key="etiket" value="Mimar Sinan İlkokulu"/>
+    </poi>
+    <poly id="bina_w777344108" type="avm" color="190,140,210" fill="1" layer="-1" shape="269152.76,4581702.48 269150.56,4581619.97 269175.59,4581613.60 269208.24,4581675.06 269213.01,4581671.38 269217.73,4581687.72 269188.67,4581703.46 269183.39,4581695.75 269186.23,4581693.64 269182.75,4581691.32 269175.42,4581689.20 269152.76,4581702.48"/>
+    <poi id="yer_w777344108" name="CityMall AVM" type="avm" color="255,255,255" layer="5" x="269182.26" y="4581678.84" imgFile="simgeler/avm.png" width="26" height="26">
+        <param key="etiket" value="CityMall AVM"/>
+    </poi>
+    <poly id="bina_w1230251199" type="hastane" color="240,170,170" fill="1" layer="-1" shape="269073.02,4581459.75 269098.38,4581452.38 269082.66,4581331.65 269056.36,4581343.52 269073.02,4581459.75"/>
+    <poi id="yer_w1230251199" name="Medical Park Hastanesi" type="hastane" color="255,255,255" layer="5" x="269076.69" y="4581409.41" imgFile="simgeler/hastane.png" width="26" height="26">
+        <param key="etiket" value="Medical Park Hastanesi"/>
+    </poi>
+    <poly id="bina_w500996863" type="park" color="150,210,130" fill="1" layer="-1" shape="268383.68,4581824.36 268396.35,4581851.78 268353.43,4581866.69 268383.59,4581817.45 268383.68,4581824.36"/>
+    <poi id="yer_w500996863" name="Ömürevleri Parkı" type="park" color="255,255,255" layer="5" x="268380.15" y="4581836.93" imgFile="simgeler/park.png" width="26" height="26">
+        <param key="etiket" value="Ömürevleri Parkı"/>
+    </poi>
+    <poly id="bina_w943251209" type="park" color="150,210,130" fill="1" layer="-1" shape="268247.29,4582444.96 268248.64,4582447.63 268235.21,4582456.65 268232.69,4582459.78 268229.33,4582462.39 268235.47,4582459.91 268219.30,4582467.83 268215.60,4582468.00 268212.21,4582467.37 268211.04,4582465.09 268209.74,4582462.58 268208.39,4582459.98 268207.09,4582457.47 268206.21,4582454.56 268208.29,4582450.87 268211.49,4582447.63 268226.07,4582438.91 268221.64,4582441.44 268226.18,4582441.12 268230.33,4582441.92 268244.18,4582438.80 268245.72,4582441.85 268247.29,4582444.96"/>
+    <poi id="yer_w943251209" name="Denizkızı Parkı" type="park" color="255,255,255" layer="5" x="268225.19" y="4582453.12" imgFile="simgeler/park.png" width="26" height="26">
+        <param key="etiket" value="Denizkızı Parkı"/>
+    </poi>
+    <poly id="bina_w427372066" type="cami" color="170,215,200" fill="1" layer="-1" shape="266740.64,4583008.71 266761.07,4583009.87 266770.91,4582989.55 266749.63,4582984.36 266740.64,4583008.71"/>
+    <poi id="yer_w427372066" name="Atakent Merkez Cami" type="cami" color="255,255,255" layer="5" x="266752.58" y="4583000.24" imgFile="simgeler/cami.png" width="26" height="26">
+        <param key="etiket" value="Atakent Merkez Cami"/>
+    </poi>
+    <poly id="bina_w919744731" type="okul" color="245,215,120" fill="1" layer="-1" shape="266015.97,4583863.86 266062.07,4583817.31 266097.00,4583852.69 266058.13,4583896.01 266015.97,4583863.86"/>
+    <poi id="yer_w919744731" name="Özel Samsun Takev Anadolu Lisesi" type="okul" color="255,255,255" layer="5" x="266049.83" y="4583858.75" imgFile="simgeler/okul.png" width="26" height="26">
+        <param key="etiket" value="Özel Samsun Takev Anadolu Lisesi"/>
+    </poi>
+    <poi id="yer_n6651603285" name="B&amp;C Hotel" type="otel" color="255,255,255" layer="5" x="265697.41" y="4584657.70" imgFile="simgeler/otel.png" width="26" height="26">
+        <param key="etiket" value="B&amp;C Hotel"/>
+    </poi>
+    <poly id="bina_w494882532" type="cami" color="170,215,200" fill="1" layer="-1" shape="265390.26,4584948.84 265389.38,4584937.05 265411.93,4584942.37 265412.54,4584955.01 265390.26,4584948.84"/>
+    <poi id="yer_w494882532" name="Kurupelit Cami" type="cami" color="255,255,255" layer="5" x="265398.88" y="4584946.42" imgFile="simgeler/cami.png" width="26" height="26">
+        <param key="etiket" value="Kurupelit Cami"/>
+    </poi>
+    <poi id="tabela_omu" name="→ OMÜ Kurupelit Kampüsü" type="universite" color="255,255,255" layer="5" x="265127.92" y="4585783.45" imgFile="simgeler/universite.png" width="26" height="26">
+        <param key="etiket" value="→ OMÜ Kurupelit Kampüsü"/>
+    </poi>
+    <poi id="tabela_atakum_lisesi_kavsak" name="Atakum Lisesi Kavşağı" type="Kavşak" color="20,90,200" layer="6" x="271050.37" y="4580814.61">
+        <param key="etiket" value="ATAKUM LISESI KAVŞAĞI"/>
+    </poi>
+    <poi id="tabela_yesilyurt_avm_kavsak" name="Yeşilyurt AVM Kavşağı" type="Kavşak" color="20,90,200" layer="6" x="270239.67" y="4581237.64">
+        <param key="etiket" value="YEŞILYURT AVM KAVŞAĞI"/>
+    </poi>
+    <poi id="tabela_mimar_sinan_kavsak" name="Mimar Sinan Kavşağı" type="Kavşak" color="20,90,200" layer="6" x="269861.32" y="4581421.18">
+        <param key="etiket" value="MIMAR SINAN KAVŞAĞI"/>
+    </poi>
+    <poi id="tabela_turkis_kavsak" name="Türkiş Kavşağı" type="Kavşak" color="20,90,200" layer="6" x="269161.59" y="4581778.18">
+        <param key="etiket" value="TÜRKIŞ KAVŞAĞI"/>
+    </poi>
+    <poi id="tabela_omurevleri_kavsak" name="Ömürevleri Kavşağı" type="Kavşak" color="20,90,200" layer="6" x="268262.27" y="4582238.09">
+        <param key="etiket" value="ÖMÜREVLERI KAVŞAĞI"/>
+    </poi>
+    <poi id="tabela_atakent_kavsak" name="Atakent Kavşağı" type="Kavşak" color="20,90,200" layer="6" x="266898.15" y="4582937.07">
+        <param key="etiket" value="ATAKENT KAVŞAĞI"/>
+    </poi>
+    <poi id="tabela_yenimahalle_kavsak" name="Yenimahalle Göbeği" type="Kavşak" color="20,90,200" layer="6" x="266163.95" y="4583837.04">
+        <param key="etiket" value="YENIMAHALLE GÖBEĞI"/>
+    </poi>
+    <poi id="tabela_pelitkoy_kavsak" name="Pelitköy Kavşağı" type="Kavşak" color="20,90,200" layer="6" x="265637.38" y="4584675.99">
+        <param key="etiket" value="PELITKÖY KAVŞAĞI"/>
+    </poi>
+    <poi id="tabela_korfez_kavsak" name="Körfez Kavşağı" type="Kavşak" color="20,90,200" layer="6" x="265353.85" y="4585232.47">
+        <param key="etiket" value="KÖRFEZ KAVŞAĞI"/>
+    </poi>
+</additional>

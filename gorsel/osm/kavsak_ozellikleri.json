@@ -1,0 +1,467 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-11T11:20:04Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 104523864,
+  "bounds": {
+    "minlat": 41.3730848,
+    "minlon": 36.2251725,
+    "maxlat": 41.3745756,
+    "maxlon": 36.2262637
+  },
+  "geometry": [
+    { "lat": 41.3730848, "lon": 36.2262637 },
+    { "lat": 41.3733544, "lon": 36.2261347 },
+    { "lat": 41.3735988, "lon": 36.2260712 },
+    { "lat": 41.3742148, "lon": 36.2260379 },
+    { "lat": 41.3743536, "lon": 36.2259824 },
+    { "lat": 41.3744119, "lon": 36.2259380 },
+    { "lat": 41.3745062, "lon": 36.2258308 },
+    { "lat": 41.3745589, "lon": 36.2256644 },
+    { "lat": 41.3745756, "lon": 36.2255165 },
+    { "lat": 41.3745478, "lon": 36.2253611 },
+    { "lat": 41.3744785, "lon": 36.2251725 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "name": "Omü Caddesi",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 104523878,
+  "bounds": {
+    "minlat": 41.3741871,
+    "minlon": 36.2246289,
+    "maxlat": 41.3744785,
+    "maxlon": 36.2251725
+  },
+  "geometry": [
+    { "lat": 41.3744785, "lon": 36.2251725 },
+    { "lat": 41.3741871, "lon": 36.2246289 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "highway": "trunk_link",
+    "layer": "3",
+    "name": "Omü Caddesi",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 329105997,
+  "bounds": {
+    "minlat": 41.3739623,
+    "minlon": 36.2252111,
+    "maxlat": 41.3744424,
+    "maxlon": 36.2259084
+  },
+  "geometry": [
+    { "lat": 41.3743879, "lon": 36.2252516 },
+    { "lat": 41.3744230, "lon": 36.2253500 },
+    { "lat": 41.3744424, "lon": 36.2254869 },
+    { "lat": 41.3744341, "lon": 36.2256422 },
+    { "lat": 41.3744008, "lon": 36.2257716 },
+    { "lat": 41.3743258, "lon": 36.2258604 },
+    { "lat": 41.3742370, "lon": 36.2259084 },
+    { "lat": 41.3741371, "lon": 36.2259047 },
+    { "lat": 41.3740511, "lon": 36.2258678 },
+    { "lat": 41.3739873, "lon": 36.2257531 },
+    { "lat": 41.3739623, "lon": 36.2256311 },
+    { "lat": 41.3739651, "lon": 36.2255054 },
+    { "lat": 41.3740289, "lon": 36.2253500 },
+    { "lat": 41.3741150, "lon": 36.2252111 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "name": "Omü Caddesi",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 329105998,
+  "bounds": {
+    "minlat": 41.3740927,
+    "minlon": 36.2247066,
+    "maxlat": 41.3743879,
+    "maxlon": 36.2252516
+  },
+  "geometry": [
+    { "lat": 41.3740927, "lon": 36.2247066 },
+    { "lat": 41.3743879, "lon": 36.2252516 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "trunk_link",
+    "layer": "1",
+    "name": "Omü Caddesi",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 329110977,
+  "bounds": {
+    "minlat": 41.3739190,
+    "minlon": 36.2230398,
+    "maxlat": 41.3750824,
+    "maxlon": 36.2241993
+  },
+  "geometry": [
+    { "lat": 41.3750824, "lon": 36.2240170 },
+    { "lat": 41.3748729, "lon": 36.2241267 },
+    { "lat": 41.3747095, "lon": 36.2241853 },
+    { "lat": 41.3745602, "lon": 36.2241993 },
+    { "lat": 41.3744277, "lon": 36.2241741 },
+    { "lat": 41.3742994, "lon": 36.2241180 },
+    { "lat": 41.3741858, "lon": 36.2240311 },
+    { "lat": 41.3740912, "lon": 36.2238994 },
+    { "lat": 41.3740197, "lon": 36.2237088 },
+    { "lat": 41.3739699, "lon": 36.2234508 },
+    { "lat": 41.3739447, "lon": 36.2232148 },
+    { "lat": 41.3739190, "lon": 36.2230398 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "name": "Omü Caddesi",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 504401877,
+  "bounds": {
+    "minlat": 41.3728942,
+    "minlon": 36.2231915,
+    "maxlat": 41.3737630,
+    "maxlon": 36.2262426
+  },
+  "geometry": [
+    { "lat": 41.3737630, "lon": 36.2231915 },
+    { "lat": 41.3736737, "lon": 36.2235269 },
+    { "lat": 41.3736543, "lon": 36.2237483 },
+    { "lat": 41.3736016, "lon": 36.2243516 },
+    { "lat": 41.3735433, "lon": 36.2247768 },
+    { "lat": 41.3734545, "lon": 36.2251208 },
+    { "lat": 41.3732991, "lon": 36.2255867 },
+    { "lat": 41.3731437, "lon": 36.2259084 },
+    { "lat": 41.3728942, "lon": 36.2262426 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "name": "Omü Caddesi",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 718460723,
+  "bounds": {
+    "minlat": 41.4150961,
+    "minlon": 36.1728903,
+    "maxlat": 41.4153099,
+    "maxlon": 36.1731037
+  },
+  "geometry": [
+    { "lat": 41.4150961, "lon": 36.1728903 },
+    { "lat": 41.4153099, "lon": 36.1731037 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 718460724,
+  "bounds": {
+    "minlat": 41.4153006,
+    "minlon": 36.1726945,
+    "maxlat": 41.4155685,
+    "maxlon": 36.1728520
+  },
+  "geometry": [
+    { "lat": 41.4155685, "lon": 36.1728520 },
+    { "lat": 41.4153006, "lon": 36.1726945 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1311243379,
+  "bounds": {
+    "minlat": 41.3527973,
+    "minlon": 36.2405058,
+    "maxlat": 41.3529922,
+    "maxlon": 36.2407087
+  },
+  "geometry": [
+    { "lat": 41.3527973, "lon": 36.2407087 },
+    { "lat": 41.3528876, "lon": 36.2406188 },
+    { "lat": 41.3529922, "lon": 36.2405058 }
+  ],
+  "tags": {
+    "highway": "primary",
+    "junction": "circular",
+    "name": "Atatürk Bulvarı 5. Kısım",
+    "oneway": "yes",
+    "source": "GPS"
+  }
+},
+{
+  "type": "way",
+  "id": 1311243380,
+  "bounds": {
+    "minlat": 41.3526278,
+    "minlon": 36.2404629,
+    "maxlat": 41.3527973,
+    "maxlon": 36.2407087
+  },
+  "geometry": [
+    { "lat": 41.3526278, "lon": 36.2404629 },
+    { "lat": 41.3526862, "lon": 36.2405840 },
+    { "lat": 41.3527456, "lon": 36.2406550 },
+    { "lat": 41.3527973, "lon": 36.2407087 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "junction": "circular",
+    "name": "Vatan Bulvarı",
+    "oneway": "yes",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 1311243381,
+  "bounds": {
+    "minlat": 41.3526278,
+    "minlon": 36.2402193,
+    "maxlat": 41.3528199,
+    "maxlon": 36.2404629
+  },
+  "geometry": [
+    { "lat": 41.3528199, "lon": 36.2402193 },
+    { "lat": 41.3527225, "lon": 36.2403452 },
+    { "lat": 41.3526278, "lon": 36.2404629 }
+  ],
+  "tags": {
+    "highway": "primary",
+    "junction": "circular",
+    "name": "Atatürk Bulvarı 5. Kısım",
+    "oneway": "yes",
+    "source": "GPS"
+  }
+},
+{
+  "type": "way",
+  "id": 1311243382,
+  "bounds": {
+    "minlat": 41.3528199,
+    "minlon": 36.2402193,
+    "maxlat": 41.3529922,
+    "maxlon": 36.2405058
+  },
+  "geometry": [
+    { "lat": 41.3529922, "lon": 36.2405058 },
+    { "lat": 41.3529480, "lon": 36.2403962 },
+    { "lat": 41.3528757, "lon": 36.2402902 },
+    { "lat": 41.3528199, "lon": 36.2402193 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "junction": "circular",
+    "name": "Vatan Bulvarı",
+    "oneway": "yes",
+    "source": "bing"
+  }
+},
+{
+  "type": "way",
+  "id": 1556358081,
+  "bounds": {
+    "minlat": 41.4086290,
+    "minlon": 36.1776289,
+    "maxlat": 41.4087334,
+    "maxlon": 36.1778957
+  },
+  "geometry": [
+    { "lat": 41.4087334, "lon": 36.1778957 },
+    { "lat": 41.4086290, "lon": 36.1776289 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1556358082,
+  "bounds": {
+    "minlat": 41.4084446,
+    "minlon": 36.1777677,
+    "maxlat": 41.4085611,
+    "maxlon": 36.1780403
+  },
+  "geometry": [
+    { "lat": 41.4084446, "lon": 36.1777677 },
+    { "lat": 41.4085611, "lon": 36.1780403 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1556358083,
+  "bounds": {
+    "minlat": 41.4037876,
+    "minlon": 36.1854744,
+    "maxlat": 41.4039708,
+    "maxlon": 36.1856619
+  },
+  "geometry": [
+    { "lat": 41.4039708, "lon": 36.1856619 },
+    { "lat": 41.4037876, "lon": 36.1854744 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1556358084,
+  "bounds": {
+    "minlat": 41.4036567,
+    "minlon": 36.1857536,
+    "maxlat": 41.4038313,
+    "maxlon": 36.1859264
+  },
+  "geometry": [
+    { "lat": 41.4036567, "lon": 36.1857536 },
+    { "lat": 41.4038313, "lon": 36.1859264 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1556358087,
+  "bounds": {
+    "minlat": 41.3914627,
+    "minlon": 36.2015387,
+    "maxlat": 41.3915885,
+    "maxlon": 36.2017739
+  },
+  "geometry": [
+    { "lat": 41.3915885, "lon": 36.2017739 },
+    { "lat": 41.3914627, "lon": 36.2015387 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1556358088,
+  "bounds": {
+    "minlat": 41.3913073,
+    "minlon": 36.2016831,
+    "maxlat": 41.3914030,
+    "maxlon": 36.2019311
+  },
+  "geometry": [
+    { "lat": 41.3913073, "lon": 36.2016831 },
+    { "lat": 41.3914030, "lon": 36.2019311 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1556358093,
+  "bounds": {
+    "minlat": 41.3794647,
+    "minlon": 36.2177843,
+    "maxlat": 41.3796443,
+    "maxlon": 36.2179835
+  },
+  "geometry": [
+    { "lat": 41.3794647, "lon": 36.2177843 },
+    { "lat": 41.3796443, "lon": 36.2179835 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1556358094,
+  "bounds": {
+    "minlat": 41.3796162,
+    "minlon": 36.2175553,
+    "maxlat": 41.3798154,
+    "maxlon": 36.2177300
+  },
+  "geometry": [
+    { "lat": 41.3798154, "lon": 36.2177300 },
+    { "lat": 41.3796162, "lon": 36.2175553 }
+  ],
+  "tags": {
+    "highway": "trunk_link",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1556358097,
+  "bounds": {
+    "minlat": 41.3791040,
+    "minlon": 36.2172534,
+    "maxlat": 41.3798411,
+    "maxlon": 36.2184113
+  },
+  "geometry": [
+    { "lat": 41.3798411, "lon": 36.2172534 },
+    { "lat": 41.3797366, "lon": 36.2173211 },
+    { "lat": 41.3795988, "lon": 36.2174280 },
+    { "lat": 41.3795368, "lon": 36.2175052 },
+    { "lat": 41.3794309, "lon": 36.2176372 },
+    { "lat": 41.3793871, "lon": 36.2176918 },
+    { "lat": 41.3792769, "lon": 36.2178838 },
+    { "lat": 41.3792343, "lon": 36.2180240 },
+    { "lat": 41.3792055, "lon": 36.2181108 },
+    { "lat": 41.3791478, "lon": 36.2182210 },
+    { "lat": 41.3791240, "lon": 36.2183112 },
+    { "lat": 41.3791040, "lon": 36.2184113 }
+  ],
+  "tags": {
+    "fixme": "Uydu görüntüleri güncellenince iyi çizin.",
+    "highway": "trunk_link",
+    "oneway": "yes"
+  }
+}
+
+  ]
+}
