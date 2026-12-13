@@ -57,6 +57,9 @@ FINAL_METHODS = {
     "dqlk_ana": "Kalkanli Koridor DQN (egitim tohumu 1)",
     "dqlk_ana_t2": "Kalkanli Koridor DQN (egitim tohumu 2)",
     "dqlk_ana_t3": "Kalkanli Koridor DQN (egitim tohumu 3)",
+    "dqlk_duz_t1": "Duzeltilmis talepte egitim (tohum 11)",
+    "dqlk_duz_t2": "Duzeltilmis talepte egitim (tohum 12)",
+    "dqlk_duz_t3": "Duzeltilmis talepte egitim (tohum 13)",
     "dqlk_abl_durum_sade": "Ablasyon: sade durum",
     "dqlk_abl_odul_bekleme": "Ablasyon: yalniz bekleme odulu",
     "dqlk_abl_komsusuz": "Ablasyon: komsusuz",
@@ -65,6 +68,7 @@ FINAL_METHODS = {
     "dqlk_ana-tz": "Kalkanli egitim, test kalkani kapali",
 }
 TRAIN_SEED_RUNS = ["dqlk_ana", "dqlk_ana_t2", "dqlk_ana_t3"]
+DUZ_SEED_RUNS = ["dqlk_duz_t1", "dqlk_duz_t2", "dqlk_duz_t3"]
 
 
 # ---------------------------------------------------------------- yardimcilar
@@ -421,17 +425,21 @@ def analyse_final():
                 lines.append(md_table(["Yontem", "n", "Ort. fark", "%95 GA", "p (t)", "p (Holm)", "p (Wilcoxon)"], table))
                 lines.append("")
 
-        # Egitim tohumlari
-        runs = [m for m in TRAIN_SEED_RUNS if (profile, m) in by]
-        if len(runs) > 1:
-            run_means = {m: mean([num(r, "test_mean_network_time") for r in by[(profile, m)].values()]) for m in runs}
-            values = list(run_means.values())
-            lines.append(
-                f"**Egitim tohumlari** ({len(runs)} bagimsiz egitim): agda gecen sure "
-                + ", ".join(f"{m}: {f1(v)} s" for m, v in run_means.items())
-                + f"; egitimler arasi ort. {f1(mean(values))} ± {f1(sd(values))} s."
-            )
-            lines.append("")
+        # Egitim tohumlari (eski talepte egitilen ana model ve duzeltilmis talepte egitilen modeller)
+        for group, title in ((TRAIN_SEED_RUNS, "Egitim tohumlari (eski egitim talebi)"),
+                             (DUZ_SEED_RUNS, "Duzeltilmis talepte egitim tohumlari")):
+            runs = [m for m in group if (profile, m) in by]
+            if len(runs) > 1:
+                # karsilastirilabilir olsun diye yalniz tum kosularin ortak test tohumlari
+                common = sorted(set.intersection(*(set(by[(profile, m)]) for m in runs)))
+                run_means = {m: mean([num(by[(profile, m)][s], "test_mean_network_time") for s in common]) for m in runs}
+                values = list(run_means.values())
+                lines.append(
+                    f"**{title}** ({len(runs)} bagimsiz egitim, ortak {len(common)} test tohumu): agda gecen sure "
+                    + ", ".join(f"{m}: {f1(v)} s" for m, v in run_means.items())
+                    + f"; egitimler arasi ort. {f1(mean(values))} ± {f1(sd(values))} s."
+                )
+                lines.append("")
 
     fields = []
     for row in all_csv:

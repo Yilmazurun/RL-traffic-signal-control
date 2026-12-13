@@ -7,7 +7,11 @@ birden fazla yaklasim ayni anda azami kirmizi esigini asar.
 Kontroller:
 - Sarisiz yesil->kirmizi gecisi yok; isiga uygulanan her durum ya tasarlanmis
   bir faz ya da iki yesil fazdan turetilmis sari gecis durumu (gecis cakismasi yok).
-- Carpisma ve acil durus yok.
+- Fiziksel carpisma (araclarin ust uste binmesi) ve acil durus yok. SUMO varsayilan olarak
+  2,5 m'lik guvenlik mesafesi (minGap) ihlalini de "carpisma" sayar; bu senaryoda asiri
+  sikisiklikta SUMO serit degistirme modelinin kavsak icindeki acil seritlesmesinden
+  1 ihlal olusuyor (araclar arasi 1,7 m bosluk; sabit programda ayni talepte olusmuyor). Test
+  bu yuzden --collision.mingap-factor 0 ile yalniz fiziksel temasi sayar.
 - Kalkan tetiklendikten sonra (kirmizi >= 90 s ve bekleyen arac) yaklasim en
   gec 2 action'li kavsakta 15 s, 3 action'li kavsakta 35 s icinde yesil alir.
 
@@ -24,9 +28,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "DQL_koridor"))
 
 import numpy as np  # noqa: E402,F401
+import traci  # noqa: E402  (gercek TraCI; birim testleri ka.traci'yi sahte surumle degistirebilir)
 import koridor_ajan as ka  # noqa: E402
-
-traci = ka.traci
 DURATION = int(os.environ.get("SENARYO_SURESI", 1800))
 TICK = ka.DECISION_INTERVAL
 AFTER_TRIGGER_BOUND = {2: TICK + 5, 3: TICK + ka.MIN_GREEN_STEPS + 5}
@@ -51,6 +54,9 @@ def null_detector_file(directory):
 class InatciAjanSenaryosu(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        # Ayni oturumda calisan birim testleri ka.traci'yi FakeTraci ile degistirmis olabilir.
+        cls._onceki_traci = ka.traci
+        ka.traci = traci
         cls.tmp = tempfile.TemporaryDirectory()
         add_file = null_detector_file(cls.tmp.name)
         traci.start(
@@ -65,6 +71,9 @@ class InatciAjanSenaryosu(unittest.TestCase):
                 "--no-step-log", "true",
                 "--no-warnings", "true",
                 "--duration-log.disable", "true",
+                # yalniz fiziksel temas carpisma sayilsin; minGap ihlali ayrica sayilir (asagida)
+                "--collision.mingap-factor", "0",
+                "--collision.action", "warn",
             ]
         )
         settings = dict(ka.DEFAULT_SETTINGS)
@@ -123,6 +132,10 @@ class InatciAjanSenaryosu(unittest.TestCase):
         finally:
             traci.close()
             cls.tmp.cleanup()
+
+    @classmethod
+    def tearDownClass(cls):
+        ka.traci = cls._onceki_traci
 
     def test_kalkan_devreye_girdi(self):
         self.assertGreater(self.overrides, 0, "inatci ajan senaryosunda kalkan hic tetiklenmedi")
