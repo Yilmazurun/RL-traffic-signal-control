@@ -88,7 +88,7 @@ tohumuyla** ve tüm yöntemlere aynı faz, sarı ve asgari yeşil kurallarıyla 
 **Sonuç (final test):**
 
 - **Düşük trafikte** Kalkanlı Koridor DQN koridor süresini sabit süreli programa göre
-  **%22 kısalttı** (1230 s → 957 s; fark −273 s, %95 GA −373 … −173 s, Holm p < 0,001). Ağdaki
+  **%22 kısalttı** (1230 s → 957 s; fark −273 s, %95 GA −373 … −173 s, Holm p = 0,001). Ağdaki
   tüm araçların ortalama gecikmesi de 133 s'den 48 s'ye indi.
 - **Orta ve yüksek trafikte** eski (yapay kuyruklu) talepte eğitilen model sabit programdan
   anlamlı biçimde farklı **bulunmadı**. Aynı yöntem **düzeltilmiş talepte yeniden eğitilince**
