@@ -425,6 +425,42 @@ def analyse_final():
                 lines.append(md_table(["Yontem", "n", "Ort. fark", "%95 GA", "p (t)", "p (Holm)", "p (Wilcoxon)"], table))
                 lines.append("")
 
+        # Eslestirilmis farklar: sabit programa gore (her egitim ayri + 3 egitimin ortalamasi)
+        if (profile, "sabit") in by:
+            sabit = by[(profile, "sabit")]
+            for key, label in (("test_mean_network_time", "agda gecen sure"),
+                               ("mean_time_loss_all", "tum araclarin ort. gecikmesi")):
+                results = []
+                for m in methods:
+                    if m == "sabit":
+                        continue
+                    common = sorted(set(sabit) & set(by[(profile, m)]))
+                    diffs = [num(by[(profile, m)][x], key) - num(sabit[x], key) for x in common]
+                    diffs = [d for d in diffs if d == d]
+                    if len(diffs) >= 2:
+                        results.append((FINAL_METHODS[m], m, paired(diffs)))
+                for group, name in ((TRAIN_SEED_RUNS, "Kalkanli Koridor DQN, 3 egitimin ortalamasi"),
+                                    (DUZ_SEED_RUNS, "Duzeltilmis talepte egitim, 3 egitimin ortalamasi")):
+                    runs = [m for m in group if (profile, m) in by]
+                    if len(runs) != len(group):
+                        continue
+                    common = sorted(set(sabit).intersection(*(set(by[(profile, m)]) for m in runs)))
+                    diffs = [mean([num(by[(profile, m)][x], key) for m in runs]) - num(sabit[x], key) for x in common]
+                    if len(diffs) >= 2:
+                        results.append((name, name, paired(diffs)))
+                if not results:
+                    continue
+                adjusted = holm([r["p_t"] for _, _, r in results])
+                table = []
+                for (label_m, m, r), p_h in zip(results, adjusted):
+                    table.append([label_m, r["n"], f"{r['mean']:+.1f}", f"[{r['lo']:+.1f}, {r['hi']:+.1f}]",
+                                  p_text(r["p_t"]), p_text(p_h), p_text(r["p_w"])])
+                    all_csv.append({"profil": profile, "yontem": m, "karsilastirma": f"{key} - sabit", **r, "p_holm": p_h})
+                lines.append(f"**Eslestirilmis fark: yontem − Sabit sureli ({label})**, Holm ailesi = bu tablo")
+                lines.append("")
+                lines.append(md_table(["Yontem", "n", "Ort. fark", "%95 GA", "p (t)", "p (Holm)", "p (Wilcoxon)"], table))
+                lines.append("")
+
         # Egitim tohumlari (eski talepte egitilen ana model ve duzeltilmis talepte egitilen modeller)
         for group, title in ((TRAIN_SEED_RUNS, "Egitim tohumlari (eski egitim talebi)"),
                              (DUZ_SEED_RUNS, "Duzeltilmis talepte egitim tohumlari")):

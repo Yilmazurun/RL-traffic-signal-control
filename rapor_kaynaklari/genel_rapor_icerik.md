@@ -18,12 +18,16 @@
 > - Yöntemleri "eski / yeni" diye adlandırma. Her yöntemi kendi adıyla anlat: **DQL**,
 >   **DQL + güvenlik katmanı**, **Kalkanlı Koridor DQN**. Anlatım bir gelişim sırası olsun: "DQL kullandık, sonuç bu,
 >   şu sorunlar çıktı → güvenlik katmanı ekledik, sonuç bu → Kalkanlı Koridor DQN geliştirdik, sonuç bu".
-> - Abartılı ifade kullanma. Özellikle: Kalkanlı Koridor DQN ile "DQL + güvenlik katmanı"
->   arasındaki 12 s fark **anlamlı bulunmadı** (p = 0,15; %95 GA −6,6 … +30,5 s). Bu
->   **eşitlik kanıtı değildir**; "aynı hızda" deme, "fark gösterilemedi" de. Belirgin fark
->   **ajanın kurala bağımlılığındadır**.
+> - **Ana sonuç final test protokolüdür (Bölüm 10.6).** Bölüm 10.1–10.5 ve 11, eğitim talebiyle
+>   (yapay giriş kuyruğu içeren) 5 tohumluk **ön ölçümdür**; gelişim sürecini anlatmak için
+>   tutulur, özet ve sonuç cümleleri Bölüm 10.6'ya dayanır.
+> - Abartılı ifade kullanma. Anlamlı olmayan farkı "aynı" diye değil, "fark gösterilemedi"
+>   diye yaz ve güven aralığını ver. Örnek: ön ölçümde Kalkanlı Koridor DQN ile
+>   "DQL + güvenlik katmanı" arasındaki 12 s fark anlamlı bulunmadı (p = 0,15; %95 GA −6,6 … +30,5 s);
+>   bu **eşitlik kanıtı değildir**.
 > - İstatistik birimi **senaryodur (tohum)**. 5 tohum × 100 araç = 500 araç, bağımsız 500
->   senaryo değildir; p ve güven aralıkları n = 5 tohum ortalaması üzerinden hesaplanır.
+>   senaryo değildir; p ve güven aralıkları tohum ortalamaları üzerinden hesaplanır (final testte
+>   n = 10 veya 7 test tohumu).
 > - Güncel istatistik ve düzeltilmiş tablolar: `analiz/sonuclar/ISTATISTIK.md`
 >   (`python analiz\istatistik.py` ile üretilir). Kaynakça: `rapor_kaynaklari/kaynakca.md`.
 > - Tüm sonuçlar **SUMO simülasyonudur**; gerçek sahada test edilmemiştir. Bunu özette ve
@@ -56,7 +60,7 @@
 - **Başlık:** Samsun Batıpark–Engiz Koridorunda Pekiştirmeli Öğrenme ile Trafik Işığı Kontrolü
 - **Alt başlık:** Kalkanlı, çok metrikli, koridor farkındalıklı Derin Q-Ağı (DQN)
 - Hazırlayan: Yılmaz Berat Ürün
-- Tarih: Kasım 2026
+- Tarih: Aralık 2026
 - Kapakta küçük görsel: koridor şeması (Bölüm 4'teki şemanın sade hali).
 
 ---
@@ -76,13 +80,28 @@ kırmızı yaşı, komşu kavşak kuyruğu), birleşik ödül (bekleme + basın�
 değiştirme), eğitim sırasında da açık bir güvenlik kalkanı ve 10 ajanın aynı simülasyonda
 birlikte eğitilmesi.
 
-**Sonuç:** Kalkanlı Koridor DQN, koridor geçiş süresini sabit süreli ışıklara göre **%47 kısalttı
-(1254 s → 665 s; 20,9 dk → 11,1 dk)**, senaryolar arası sapma ±10 s. Acil duruş ve takılan
-araç sayısı **0**. "DQL + güvenlik katmanı" ile aynı hıza ulaşıldı, ancak
-kuralın ajana müdahalesi **885'ten 23'e** indi: başarı kuraldan değil, ajanın öğrendiği
-davranıştan geliyor. Tüm sonuçlar simülasyondur.
+İlk ölçümlerde araçların ağa girişte ~37 dk yapay bekleme yaptığı görüldü. Sebep talep
+dosyasındaki araç ekleme ayarlarıydı. Bu düzeltildi ve **final test**, düzeltilmiş sentetik
+talepten üretilen **üç trafik profiliyle (düşük / orta / yüksek)**, eğitimden ayrı **10 test
+tohumuyla** ve tüm yöntemlere aynı faz, sarı ve asgari yeşil kurallarıyla yapıldı.
 
-📊 Görsel: Özetin yanına 3 büyük sayı kartı: **%47** daha hızlı · **0** acil duruş/takılan araç · **885 → 23** kural müdahalesi.
+**Sonuç (final test):**
+
+- **Düşük trafikte** Kalkanlı Koridor DQN koridor süresini sabit süreli programa göre
+  **%22 kısalttı** (1230 s → 957 s; fark −273 s, %95 GA −373 … −173 s, Holm p < 0,001). Ağdaki
+  tüm araçların ortalama gecikmesi de 133 s'den 48 s'ye indi.
+- **Orta ve yüksek trafikte** eski (yapay kuyruklu) talepte eğitilen model sabit programdan
+  anlamlı biçimde farklı **bulunmadı**. Aynı yöntem **düzeltilmiş talepte yeniden eğitilince**
+  (3 bağımsız eğitim) orta trafikte koridor süresi sabite göre **ortalama 837 s (~%32) kısaldı**
+  (%95 GA −1073 … −602 s, Holm p = 0,002) ve ağ geneli gecikme 96 s azaldı.
+- **Güvenlik:** Kalkanlı Koridor DQN'de sarısız geçiş ve acil duruş **0**. Kalkanın müdahale
+  oranı kararların %1,2–4,8'i (DQL + güvenlik katmanında %5,1–7,8). Yalnız kuralla (öğrenmesiz)
+  kontrol en kötü sonucu verdi; başarı kuraldan değil öğrenmeden geliyor.
+- **Sınırlar:** Üç eğitim tohumu arasında belirgin fark var. Yüksek trafikte öğrenen yöntemlerde
+  yan yollarda araç ışınlanması (sıkışma) sık görülüyor. Talep sentetiktir ve tüm sonuçlar
+  **SUMO simülasyonudur**, gerçek sahada denenmemiştir.
+
+📊 Görsel: Özetin yanına 3 büyük sayı kartı: **%22** düşük trafikte daha hızlı · **0** acil duruş / sarısız geçiş · **%32** düzeltilmiş talepte eğitimle orta trafikte daha hızlı.
 
 ---
 
@@ -99,6 +118,7 @@ davranıştan geliyor. Tüm sonuçlar simülasyondur.
   1. RL tabanlı kontrol, sabit süreli ve yeşil dalga programlarına göre koridor süresini ne kadar kısaltır?
   2. DQL'de görülen sorunlar (kilitlenme, güvensiz geçiş, açlık) nasıl giderilir?
   3. Kalkanlı Koridor DQN'in her bileşeni sonuca ne katıyor? (ablasyon)
+  4. Sonuç farklı trafik yoğunluklarında ve ağın geneli için de geçerli mi? (final test, Bölüm 10.6)
 
 ---
 
@@ -109,6 +129,12 @@ davranıştan geliyor. Tüm sonuçlar simülasyondur.
 - Kavşak tipleri: **üç yollu** ve **göbek (dönel)** kavşaklar; hepsi 6 fazlı sinyal programına
   sahip (3 yeşil faz + her birinin sarı geçiş fazı). Ajan her kavşakta 3 eylemden
   (3 yeşil faz) birini seçer.
+- **Ağ geometrisi kaynağı:** SUMO ağı **OpenStreetMap** verisinden türetildi (© OpenStreetMap
+  katkıcıları, ODbL) ve SUMO netedit 1.26 ile düzenlendi (kavşak fazları, şeritler, detektörler).
+  Ağ dosyasında UTM 37N projeksiyonu ve 35,98–36,27° D / 41,34–41,54° K sınırları kayıtlıdır;
+  yol tipleri OSM etiketleridir (ör. `highway.trunk`). Düzenleme sırasında koridor gerçek konumuna
+  göre yaklaşık 1 km kaymış ve yer yer biçimi bozulmuştur. Kavşak sırası ve aralarındaki mesafe
+  oranları gerçek Atatürk Bulvarı ile tutarlıdır (Ek C).
 
 | Sıra | Kavşak | Tip |
 |---|---|---|
@@ -152,7 +178,8 @@ Turgut Özal turuncu renkte (DQL ölçümlerinde kilitlenmenin yaşandığı kav
 - Arka plan trafiği: senaryo başına **~110.000 araç**
 - Durum bilgisi: kavşak yaklaşımlarına yerleştirilmiş **E2 (alan) detektörleri**
 
-**Ölçüm (tüm yöntemler için aynı)**
+**Ön ölçüm düzeni (eğitim talebi, 5 tohum; Bölüm 10.1–10.5 ve 11).** Final test düzeni
+farklıdır ve Bölüm 10.6'da verilir (3 talep profili, 10 test tohumu, ağ geneli metrikler).
 
 | Koşul | Değer |
 |---|---|
@@ -197,7 +224,9 @@ yöntemlerde aynı] → Ağa giriş → [KORİDORDA GEÇEN SÜRE = ana metrik] �
 |---|---|---|
 | **Sabit süreli (mevcut)** | Her kavşakta önceden belirlenmiş sabit faz süreleri | Hayır |
 | **Yeşil dalga** | Ardışık kavşakların yeşil başlangıçları ofsetlerle kaydırılır, ana yönde araç dalgası art arda yeşile denk gelir (ofset işareti hatası düzeltilmiş sürüm kullanıldı) | Hayır |
-| **Max-Pressure** | Her adımda "giren – çıkan araç" basıncı en yüksek fazı seçen öğrenmesiz uyarlamalı yöntem | Hayır |
+| **Max-Pressure** | Her karar anında "giren – çıkan araç" basıncı en yüksek fazı seçen öğrenmesiz uyarlamalı yöntem | Hayır |
+| **Max-Pressure + kalkan** | Aynı yöntem, Kalkanlı Koridor DQN ile aynı kurallarla: 20 s asgari yeşil, 5 s sarı, 90 s azami kırmızı (adil karşılaştırma) | Hayır + kural |
+| **Yalnız kural** | Ajan yok: mevcut faz korunur, yalnız kalkan (90 s azami kırmızı) devreye girer. Başarının kuraldan mı öğrenmeden mi geldiğini ayırmak için | Hayır + kural |
 | **DQL** | Her kavşakta ayrı DQN; durum = detektör kuyrukları + faz, ödül = bekleme süresi; her ajan tek başına eğitildi | Evet |
 | **DQL + güvenlik katmanı** | Aynı DQL modelleri, ölçümde üstlerine güvenlik kuralı (doğru sarı + azami kırmızı) eklendi; yeniden eğitim yok | Evet + kural |
 | **Kalkanlı Koridor DQN** | Kalkanlı, çok metrikli, koridor farkındalıklı DQN (Bölüm 8) | Evet |
@@ -365,8 +394,8 @@ en uzun kırmızısı 2 eylemli kavşakta 90 + 10 + 5 = **105 s**, 3 eylemli kav
 yaklaşım önce hizmet alırsa) 90 + 30 + 5 = **125 s** olabilir. Bu sınırlar otomatik testlerle
 doğrulandı (`testler/test_kalkan_ve_faz.py`: hep ana yolu isteyen ve rastgele davranan ajanlar;
 `testler/test_senaryo_sumo.py`: gerçek ağda, yüksek talep altında, 10 kavşakta hep ana yolu isteyen
-ajan → 522 kalkan tetiklenmesi, tetikten yeşile en uzun 35 s, geçiş çatışması / sarısız geçiş /
-çarpışma / acil duruş 0). Bunlar kuralın simülasyondaki davranışını doğrular; **gerçek bir
+ajan → 524 kalkan tetiklenmesi, tetikten yeşile en uzun 35 s, geçiş çatışması / sarısız geçiş /
+fiziksel çarpışma / acil duruş 0; ayrıntı Bölüm 10.7). Bunlar kuralın simülasyondaki davranışını doğrular; **gerçek bir
 güvenlik garantisi iddia edilmez.**
 
 📊 Görsel: Karar akış şeması:
@@ -469,7 +498,9 @@ daha az ihtiyaç duyuyor; ~20. bölümden sonra eğri düzleşiyor."
 
 ## 10. Sonuçlar
 
-### 10.1 Koridor geçiş süresi (ana sonuç)
+> Bölüm 10.1–10.5 **ön ölçümdür** (eğitim talebi, yapay giriş kuyruğu, 5 tohum). Ana sonuç Bölüm 10.6'dadır.
+
+### 10.1 Koridor geçiş süresi (ön ölçüm)
 
 Bir araç 10,3 km'lik koridoru ortalama kaç dakikada geçiyor? (5 senaryo × 100 araç;
 ± = senaryolar arası standart sapma)
@@ -552,9 +583,212 @@ Vurgulanacak cümle:
 > kural ajanı 885 kez düzeltiyor; Kalkanlı Koridor DQN'de yalnızca 23 kez. Oran olarak (müdahale /
 > karar) karşılaştırma final testtedir (Bölüm 10.6).
 
+### 10.6 Final test: düzeltilmiş talep, üç trafik profili, ağ geneli (ana sonuç)
+
+Ön ölçümdeki yapay giriş kuyruğu ve tek talep düzeyi nedeniyle final değerlendirme ayrı bir
+protokolle yeniden yapıldı. Kaynak: `analiz/sonuclar/ISTATISTIK.md` (Bölüm B) ve
+`analiz/sonuclar/ISINLANMA.md`; yapılandırma `koridor_olcumleri/deney_ayarlari.json`.
+
+**10.6.1 Protokol**
+
+| Koşul | Değer |
+|---|---|
+| Talep | Eğitim talebinden türetilmiş **sentetik** profiller (`arac_talepleri/talep_profilleri.py`); `departLane="best"`, `departSpeed="max"`, beş akışta hatalı `number="12000"` yerine `end="12000"` |
+| Profiller | **Düşük:** ana yol ×0,5 · yan yol ×0,8 — **Orta:** ana yol ×0,7 · yan yol ×1,0 — **Yüksek:** ana yol ×1,0 · yan yol ×1,3 (eğitim düzeyi, bilerek aşırı doygun) |
+| Gün içi yapı | 0–3000 s sakin, 3000–7000 s zirve, 7000–12000 s normal; talep 12.000 s'de biter, simülasyon araçlar boşalana kadar (en çok 24.000 s) sürer |
+| Kalibrasyon | Sabit programla ana yol çarpanı taraması: 0,7'de test araçlarının giriş gecikmesi 58 s (eski talepte ~2200 s); orta profil bu yüzden 0,7 |
+| Test araçları | 100 koridor test aracı, kalkışlar 0–12.000 s arasına dağıtılmış (sabit RNG tohumu 2026) |
+| Test tohumları | **101–110** (ana plan, 10 tohum); ek eğitim tohumları ve ablasyonlar için 101–107 (7 tohum). Model seçiminde kullanılan tohumlar (1–5) ve eğitim tohumları (1001+, 11001+ …) ile çakışmaz |
+| Ortak kurallar | Tüm uyarlamalı yöntemlerde karar aralığı 10 s, asgari yeşil 20 s, her geçişte **5 s** sarı; kalkanlı sürümlerde azami kırmızı 90 s |
+| Eğitim tohumları | Kalkanlı Koridor DQN için **3 bağımsız eğitim** (eğitim tohumu 1, 2, 3; eski talep) + düzeltilmiş talepte (orta profil) **3 yeni eğitim** (tohum 11, 12, 13) |
+| İstatistik | Tohum bazında eşleştirilmiş fark, %95 GA (t), eşleştirilmiş t-testi, Holm düzeltmesi (tablo başına aile), Wilcoxon işaretli sıra testi |
+
+Ayrı raporlanan süreler: **giriş gecikmesi** (planlanan kalkış → ağa giriş, `departDelay`),
+**ağda geçen süre** (ağa giriş → varış; ana metrik) ve **toplam süre** (ikisinin toplamı).
+
+**10.6.2 Koridor süresi (ağda geçen süre, test araçları, s; ort. ± tohumlar arası sd)**
+
+| Yöntem | Düşük | Orta | Yüksek |
+|---|---|---|---|
+| Sabit süreli | 1229,6 ± 93,1 | 2570,0 ± 96,4 | 3091,2 ± 131,0 |
+| Yeşil dalga (ofset düzeltilmiş) | 1422,2 | 2643,5 | 3099,2 |
+| Max-Pressure | 1754,3 | 2606,7 | 3788,4 (845/1000 vardı) |
+| Max-Pressure + kalkan (ortak kurallar) | 3106,8 (940/1000) | 3189,7 (939/1000) | 3554,0 (959/1000) |
+| Yalnız kural (öğrenmesiz kalkan) | 3067,2 | 4048,5 | 4687,2 |
+| DQL (eğitildiği hâliyle, 3 s sarı) ⚠️ | 879,7 | 1766,8 | 2660,3 |
+| DQL + güvenlik katmanı | 1644,9 | 3321,7 | 3125,2 |
+| **Kalkanlı Koridor DQN** (eğitim tohumu 1) | **956,7 ± 121,1** | 2323,5 ± 763,9 (973/1000) | 2758,7 ± 348,4 (982/1000) |
+| Kalkanlı Koridor DQN, eğitim tohumu 2 / 3 | 1043,0 / 961,1 | 2925,3 / 2442,7 | 4121,2 / 3571,2 |
+| **Düzeltilmiş talepte eğitim**, tohum 11 / 12 / 13 | 1413,7 / 925,6 / 1222,2 | **1827,3 / 1592,0 / 1814,9** | 2237,4 / 2820,2 / 3279,5 |
+
+⚠️ DQL'in kısa süreleri **güvensiz** sürüşle elde ediliyor: koşu başına 35–65 acil duruş ve
+2087–3830 sarısız yeşil→kırmızı geçiş (Bölüm 10.6.5). Bu nedenle kabul edilebilir bir
+yöntem olarak değerlendirilmez; tabloda referans olarak durur.
+
+**Sabit süreli programa göre eşleştirilmiş fark (ağda geçen süre)**
+
+| Karşılaştırma | Profil | Fark (s) | %95 GA | p (Holm) |
+|---|---|---|---|---|
+| Kalkanlı Koridor DQN (t1) − Sabit | Düşük | **−272,8** | −372,7 … −173,0 | **0,001** |
+| Kalkanlı Koridor DQN, 3 eğitimin ort. − Sabit | Düşük | **−289,1** | −359,7 … −218,5 | **< 0,001** |
+| Kalkanlı Koridor DQN (t1) − Sabit | Orta | −246,5 | −787,3 … +294,3 | 1,000 |
+| Kalkanlı Koridor DQN, 3 eğitimin ort. − Sabit | Orta | −61,8 | −428,6 … +304,9 | 1,000 |
+| **Düzeltilmiş talepte eğitim, 3 eğitimin ort. − Sabit** | Orta | **−837,2** | −1072,8 … −601,5 | **0,002** |
+| Kalkanlı Koridor DQN (t1) − Sabit | Yüksek | −332,6 | −571,4 … −93,7 | 0,117 |
+| Kalkanlı Koridor DQN, 3 eğitimin ort. − Sabit | Yüksek | +363,4 | +39,1 … +687,8 | 0,236 |
+| Düzeltilmiş talepte eğitim, 3 eğitimin ort. − Sabit | Yüksek | **−279,4** | −419,4 … −139,5 | **0,030** |
+| Düzeltilmiş talepte eğitim, 3 eğitimin ort. − Sabit | Düşük | −83,7 | −159,1 … −8,3 | 0,070 |
+
+Yorum:
+
+- **Düşük trafikte** Kalkanlı Koridor DQN'in üç eğitimi de sabit programdan anlamlı biçimde
+  hızlıdır (~%22). Yeşil dalga bu profilde sabitten yavaştır (+192,6 s).
+- **Orta trafikte** eski talepte eğitilen model sabitten farklı **gösterilemedi**; tohumlar arası
+  sapma çok büyük (±764 s). Aynı yöntem düzeltilmiş talepte yeniden eğitilince fark anlamlı
+  hâle geliyor ve sapma küçülüyor. Bu, eğitim talebindeki yapay kuyruğun modelin öğrendiği
+  davranışı bozduğunu gösteriyor; düzeltme yalnız ölçüm için değil **eğitim için de** gerekliydi.
+- **Yüksek trafikte** (bilerek aşırı doygun) sonuçlar eğitime bağlı ve tutarsız; sabitten
+  kesin bir üstünlük iddia edilmez.
+
+**10.6.3 Giriş gecikmesi ve toplam süre**
+
+| Yöntem | Profil | Giriş gecikmesi (s) | Ağda geçen (s) | Toplam (s) |
+|---|---|---|---|---|
+| Sabit süreli | Düşük | 0,5 | 1229,6 | 1230,1 |
+| Sabit süreli | Orta | 96,3 | 2570,0 | 2666,2 |
+| Sabit süreli | Yüksek | **1803,4** | 3091,2 | **4894,6** |
+| Kalkanlı Koridor DQN (t1) | Yüksek | 0,5 | 2758,7 | 2759,2 |
+| Max-Pressure | Orta / Yüksek | 640,8 / 3401,5 | 2606,7 / 3788,4 | 3247,6 / 7189,9 |
+
+Düşük ve orta profilde giriş gecikmesi artık küçüktür (eski talepte ~2200 s). Yüksek profilde sabit
+programda koridor girişindeki kuyruk geri taşıp yeni araçların ağa girmesini engelliyor
+(1803 s). Uyarlamalı yöntemlerde bu gecikme yok, ancak bunun bedeli yan yollarda sıkışma ve
+ışınlanmadır (10.6.6). Bu yüzden yüksek profildeki toplam süre farkı (4895 s → 2759 s)
+tek başına ana sonuç olarak sunulmamalıdır.
+
+**10.6.4 Ağ geneli (tüm ~110.000 araç; tohum ortalaması)**
+
+| Metrik | Profil | Sabit süreli | Kalkanlı Koridor DQN (t1) | Düzeltilmiş eğitim (t11 / t12 / t13) |
+|---|---|---|---|---|
+| Tamamlanan araç oranı | Düşük / Orta / Yüksek | 1,000 / 1,000 / 0,996 | 1,000 / 0,994 / 0,992 | ≥ 0,991 |
+| Ort. gecikme, tüm araçlar (s) | Düşük | 132,9 | **47,8** | 60,3 / 46,9 / 55,0 |
+| | Orta | 229,8 | 223,5 | **138,2 / 122,3 / 141,0** |
+| | Yüksek | 309,1 | 315,3 | 226,8 / 306,4 / 330,9 |
+| p95 gecikme, tüm araçlar (s) | Düşük | 639,9 | 135,4 | 199,4 / 155,6 / 231,1 |
+| | Orta | 862,2 | 738,7 | 675,4 / 547,4 / 575,2 |
+| | Yüksek | 1070,9 | 903,4 | 839,4 / 1021,9 / 1071,8 |
+| Ort. bekleme, yan yol (s) | Düşük | 150,7 | 42,2 | 36,7 / 42,9 / 37,6 |
+| | Orta | 210,0 | 278,5 | 108,0 / 92,3 / 122,7 |
+| | Yüksek | 252,4 | 383,8 | 145,7 / 313,1 / 365,8 |
+| Ort. duran araç (kuyruk) | Düşük | 315,0 | 146,5 | 165,1 / 143,5 / 157,6 |
+| | Orta | 518,5 | 591,4 | 375,7 / 334,1 / 370,8 |
+| | Yüksek | 881,1 | 998,8 | 670,5 / 994,2 / 1087,1 |
+
+Sabit programa göre tüm araçların ortalama gecikmesindeki eşleştirilmiş fark: düşük profilde
+Kalkanlı Koridor DQN −85,2 s (%95 GA −90,7 … −79,7; Holm p < 0,001); orta profilde −6,2 s
+(−79,8 … +67,3; anlamlı değil); düzeltilmiş eğitimin 3 eğitim ortalaması orta profilde −95,5 s
+(−139,4 … −51,6; Holm p = 0,027), yüksek profilde −15,1 s (−25,4 … −4,8; Holm p = 0,092).
+
+Yorum: **Koridor süresindeki iyileşme her profilde ağın geneline yayılmıyor.** Düşük trafikte
+ağ geneli de iyileşiyor. Orta ve yüksek trafikte eski talepte eğitilen model yan yollarda
+sabitten daha uzun bekletiyor (ör. orta profilde yan yol beklemesi 210 → 279 s). Düzeltilmiş
+talepte eğitilen modeller orta profilde hem koridoru hem ağ genelini iyileştiriyor.
+
+**10.6.5 Güvenlik ve kalkan müdahale oranı (koşu başına)**
+
+Müdahale oranı = kalkanın ajanın kararını değiştirdiği sayı / toplam karar sayısı.
+
+| Yöntem | Sarısız geçiş (D / O / Y) | Acil duruş (D / O / Y) | Müdahale oranı (D / O / Y) |
+|---|---|---|---|
+| DQL | 2086,9 / 2655,7 / 3829,5 | 35,3 / 57,7 / 64,6 | – (kalkan yok) |
+| DQL + güvenlik katmanı | 2,3 / 14,2 / 5,5 | 0 / 0 / 0 | %6,6 / %5,1 / %7,8 |
+| Max-Pressure + kalkan | 0 / 0 / 0 | 0 / 0 / 0 | %9,8 / %10,5 / %12,0 |
+| Yalnız kural | 0 / 0 / 0 | 0 / 0 / 0 | %14,1 / %14,0 / %15,4 |
+| **Kalkanlı Koridor DQN (t1)** | **0 / 0 / 0** | **0 / 0 / 0** | **%1,2 / %2,7 / %4,8** |
+| Düzeltilmiş talepte eğitim (t11–t13) | 0 (bir koşuda 0,4) | 0 | %2,1–2,8 / %1,6–1,8 / %2,1–3,6 |
+
+(D = düşük, O = orta, Y = yüksek.) DQL + güvenlik katmanında koşu başına birkaç sarısız geçiş
+kalmaktadır (2,3 / 14,2 / 5,5); Kalkanlı Koridor DQN'de hiç yoktur.
+
+**10.6.6 Işınlanma: sonuçlar bundan etkileniyor mu?**
+
+SUMO, 300 s'den uzun hareketsiz kalan aracı ileri ışınlar; ışınlanan aracın süresi olduğundan
+kısa ölçülür. `analiz/isinlanma_analizi.py` ışınlanmaları koridor test araçları ve diğer araçlar
+olarak ayırır:
+
+| Yöntem | Işınlanma / koşu (D / O / Y) | Işınlanan test aracı / 100 (Y) | Yüksek: koridor süresi, tüm test araçları → ışınlanmayanlar |
+|---|---|---|---|
+| Sabit süreli | 0 / 0,1 / 53 | 0 | 3091,2 → 3091,2 s |
+| Kalkanlı Koridor DQN (t1) | 1,4 / 624 / 992 | 0,4 | 2758,7 → 2744,1 s |
+| Düzeltilmiş eğitim (t11) | 0 / 127 / 163 | 0 | 2237,4 → 2237,4 s |
+| DQL | 220 / 398 / 1302 | 4,7 | 2660,3 → 2556,6 s |
+| Max-Pressure + kalkan | 1420 / 1606 / 1858 | 0,8 | 3554,0 → 3530,0 s |
+
+- **Koridor süresi ışınlanmadan kaynaklanmıyor:** Kalkanlı Koridor DQN'de ışınlanan test aracı
+  100'de en çok 0,4; bunlar çıkarılınca koridor süresi en çok ~15 s değişiyor.
+- **Ağ geneli metrikler ise etkilenebilir:** orta ve yüksek profilde uyarlamalı yöntemlerde koşu
+  başına yüzlerce ışınlanma var (çoğu yan yol araçları, nedeni "jam"/"yield"). Işınlanan araçların
+  gecikmesi kısaldığından bu yöntemlerin ağ geneli gecikmesi **iyimser** ölçülmüş olabilir.
+  Sabit programda ışınlanma neredeyse yoktur.
+
+**10.6.7 Adil karşılaştırma ve kalkan etkisi (orta profil, 7 test tohumu)**
+
+Eşleştirilmiş fark, yöntem − Kalkanlı Koridor DQN (ağda geçen süre):
+
+| Koşu | Fark (s) | %95 GA | p (Holm) |
+|---|---|---|---|
+| Kalkansız eğitim + **ortak test kalkanı** | +616,5 | −119,1 … +1352,1 | 0,862 |
+| Kalkanlı eğitim, test kalkanı kapalı | +736,0 | −372,1 … +1844,2 | 1,000 |
+| Kalkansız eğitim, test kalkanı kapalı | +917,1 | +394,5 … +1439,6 | 0,077 |
+| Ablasyon: yalnız bekleme ödülü | **+2369,5** | +1301,8 … +3437,2 | **0,029** |
+| Ablasyon: sade durum | +1534,7 | +483,4 … +2586,1 | 0,165 |
+| Ablasyon: komşusuz | +370,2 | −420,6 … +1161,0 | 1,000 |
+
+- Eğitimde kalkan var/yok karşılaştırması, **iki modelde de aynı test kalkanı açıkken** yapıldığında
+  fark gösterilemedi (+616,5 s, Holm p = 0,86). Ön ölçümdeki anlamlı fark (Bölüm 11) eğitim ve test
+  kalkanının birlikte değişmesinden etkilenmişti.
+- Final testte Holm düzeltmesinden sonra anlamlı kalan tek ablasyon **yalnız bekleme ödülüdür**:
+  birleşik ödül (basınç + açlık) orta trafikte belirgin katkı sağlıyor.
+- Max-Pressure ve DQL, Kalkanlı Koridor DQN ile aynı faz, asgari yeşil ve 5 s sarı kurallarıyla
+  ("+ kalkan" / "+ güvenlik katmanı" satırları) karşılaştırıldı; Max-Pressure'ın basınç hesabı ve
+  faz seçimi birim testleriyle doğrulandı (`testler/test_kalkan_ve_faz.py`).
+
+**10.6.8 Eğitim tohumu değişkenliği**
+
+Ortak 7 test tohumunda ağda geçen süre (orta profil): eski talepte eğitilen üç model 2192,1 /
+2925,3 / 2442,7 s (eğitimler arası 2520,1 ± 372,7 s); düzeltilmiş talepte eğitilen üç model
+1827,3 / 1592,0 / 1814,9 s (1744,7 ± 132,4 s). Düşük profilde eski talepteki üç eğitim birbirine
+yakın (941,4 / 1043,0 / 961,1 s). Sonuçlar tek bir eğitime değil üç bağımsız eğitime dayanmaktadır;
+eğitimler arasındaki fark küçümsenmemelidir.
+
+📊 Görsel: Üç profil yan yana gruplanmış çubuk grafik (ağda geçen süre): Sabit (gri),
+Kalkanlı Koridor DQN (mavi), Düzeltilmiş eğitim 3'lü ortalaması (koyu mavi); hata çubukları %95 GA.
+Altına ikinci küçük grafik: yan yol ortalama beklemesi.
+
+### 10.7 Otomatik güvenlik senaryo testleri
+
+`python -m pytest testler -q` → **36 testin tamamı geçiyor** (birim testleri + gerçek ağda senaryo
+testleri + hata durumları). Gerçek ağda, yüksek talepte, 10 kavşakta da hep ana yolu isteyen
+"inatçı" ajanla 1800 s'lik senaryoda: **524 kalkan tetiklenmesi**; geçersiz ışık durumu (geçiş
+çatışması) 0, sarısız geçiş 0, fiziksel çarpışma 0, acil duruş 0. Testin sınırı, kalkan tetiklendikten
+sonra aç yaklaşımın 2 eylemli kavşakta en geç 15 s, 3 eylemli kavşakta en geç 35 s içinde yeşil
+almasıdır; ölçülen en uzun süre 35 s (3 eylemli kavşak).
+
+Not: SUMO varsayılan olarak 2,5 m'lik güvenlik mesafesi (minGap) ihlalini de "çarpışma" sayar.
+Bu senaryoda bir kez, Yeşilyurt AVM göbeğinin içindeki 18 m'lik halka parçasında bir aracın kavşak
+içinde acil şerit değiştirmesi sonucu iki araç arasında 1,7 m boşluk kaldı (araçlar temas etmedi;
+sabit programda aynı talepte görülmüyor). Bu, SUMO şerit değiştirme modelinin aşırı sıkışıklıktaki
+davranışıdır; ışık kontrolünde sarısız geçiş veya geçersiz faz yoktur. Test bu nedenle yalnız
+fiziksel teması (`--collision.mingap-factor 0`) sayar. Testler kuralların simülasyondaki davranışını
+doğrular; **gerçek bir trafik güvenliği garantisi değildir.**
+
 ---
 
 ## 11. Ablasyon çalışması: hangi parça ne kattı?
+
+> Bu bölüm ön ölçümdür (eğitim talebi, 5 tohum). Final testteki ablasyon ve ortak test kalkanı
+> karşılaştırması Bölüm 10.6.7'dedir; sonuçlar orada farklıdır (yalnız bekleme ödülü anlamlı,
+> kalkansız eğitim ortak test kalkanıyla anlamlı değil).
 
 Her satırda Kalkanlı Koridor DQN'den **tek bir parça** çıkarılıp model sıfırdan aynı koşullarda
 (30 bölüm) yeniden eğitildi ve aynı 5 tohumla ölçüldü. Fark: tam yönteme göre eşleştirilmiş
@@ -608,30 +842,44 @@ Tam yöntem mavi, ablasyonlar gri; farklar turuncu etiketle (+53 s, +57 s, +214 
 
 ## 12. Tartışma ve sınırlamalar
 
-- **Simülasyon:** Tüm sonuçlar SUMO simülasyonudur; gerçek sahada test edilmemiştir.
-  Talep verisi gerçek sayımlara değil, hazırlanan talep dosyasına dayanır.
-- **Giriş kuyruğu:** Eğitim talebinde araç sokma ayarları, hatalı bitiş süresi olan beş akış ve
-  bazı girişlerde kapasiteyi aşan talep ~37 dk yapay giriş gecikmesi üretiyordu. Final test
-  düzeltilmiş ve kalibre edilmiş sentetik talep profilleriyle yapıldı (Bölüm 10.6). Modeller
-  ise yine eğitim talebiyle eğitildi; final test bu nedenle modeller için farklı talep
-  koşullarında genelleme testidir.
-- **Max-Pressure'ın başarısızlığı:** Öğrenmesiz basınç yöntemi bu koridorda yan yolları aç
-  bırakıp kilitlenmeye yol açtı (97 dk; kalkanlı sürümü 33 dk). Bu, yalnız basınca dayalı
-  kontrolün bu ağ geometrisinde yetersiz olduğunu, basıncın ödülün bir parçası olarak
-  daha faydalı olduğunu gösteriyor.
-- **DQL + güvenlik katmanı ile fark gösterilemedi:** Kalkanlı Koridor DQN'in gösterilebilen katkısı
-  kurala bağımlılıkta (kural müdahalesi 885 → 23). Süre farkı için 5 tohumluk güven aralığı geniş
-  (−6,6 … +30,5 s).
-- **Ablasyon istatistiği:** 5 tohum sınırlı bir örneklem; Holm düzeltmesinden sonra komşusuz
-  (p = 0,36) ve bekleme ödülü (p = 0,19) anlamlı değildir.
+- **Simülasyon ve sentetik talep:** Tüm sonuçlar SUMO simülasyonudur; gerçek sahada test
+  edilmemiştir. Talep gerçek trafik sayımına dayanmaz, **sentetiktir**. Gerçek sayım temin
+  edilirse talep kalibre edilmelidir.
+- **Giriş kuyruğu ve eğitim talebi:** Eğitim talebindeki araç ekleme ayarları ve hatalı bitiş
+  süreli beş akış ~37 dk yapay giriş gecikmesi üretiyordu. Final test düzeltilmiş profillerle
+  yapıldı. Ana model eski talepte eğitildiği için final test onun için bir genelleme testidir;
+  düzeltilmiş talepte yeniden eğitilen modeller orta profilde belirgin şekilde daha iyi sonuç
+  verdi (Bölüm 10.6.2). Bu modeller orta profilde eğitildiği için orta profildeki sonuçları
+  "eğitim koşuluna yakın" bir testtir; test tohumları eğitimden ayrıdır.
+- **Trafik düzeyine bağımlılık:** Kalkanlı Koridor DQN'in sabit programa üstünlüğü düşük trafikte
+  açık, orta ve yüksek trafikte eğitime bağlıdır. Yüksek profil bilerek aşırı doygundur; orada
+  hiçbir yöntem için güçlü bir sonuç iddia edilmez.
+- **Eğitim değişkenliği:** Aynı yöntemin üç bağımsız eğitimi orta profilde 2192–2925 s arasında
+  sonuç verdi. Tek bir eğitimin sonucu genellenmemelidir.
+- **Ağ geneli ve ışınlanma:** Koridordaki iyileşme her profilde ağın geneline yayılmıyor; orta ve
+  yüksek trafikte eski talepte eğitilen model yan yolları sabitten uzun bekletiyor. Uyarlamalı
+  yöntemlerde sık görülen ışınlanma, ağ geneli gecikmeyi iyimser gösterebilir. Koridor sonuçları
+  ise ışınlanmadan etkilenmiyor (Bölüm 10.6.6).
+- **Max-Pressure:** Öğrenmesiz basınç yöntemi bu koridorda, aynı kurallar uygulandığında da sabit
+  programdan iyi sonuç vermedi; yan yolları aç bırakıp ışınlanmaya yol açtı. Basıncın ödülün bir
+  parçası olarak daha faydalı olduğu, final ablasyonda (yalnız bekleme ödülü +2370 s) de görülüyor.
+- **DQL:** Eğitildiği hâliyle DQL bazı profillerde en kısa koridor süresini veriyor, ancak bunu
+  sarısız geçiş (koşu başına 2000–3800) ve acil duruşla (35–65) elde ediyor; kabul edilebilir
+  değildir. Güvenlik katmanı eklenince süre belirgin uzuyor.
+- **İstatistik:** p = 0,15 veya 0,18 gibi değerler eşitlik kanıtı değildir; anlamlı olmayan
+  farklar için güven aralığı verildi. Çoklu karşılaştırmalarda Holm düzeltmesi uygulandı.
+  Ek eğitimler ve ablasyonlar 7 test tohumuyla ölçüldü (ana plan 10).
 - **Güvenlik:** Kalkan bir kural katmanıdır; **gerçek bir trafik güvenliği garantisi değildir.**
   90 s bir tetik eşiğidir; asgari yeşil (20 s), 10 s karar aralığı ve 5 s sarı nedeniyle bir
   yaklaşım en çok 105 s (2 eylemli) / 125 s (3 eylemli kavşak) kırmızı kalabilir (Bölüm 8.5,
-  `testler/`). Testler yalnızca simülasyondaki kural davranışını doğrular.
-- **Yeşil dalga ofset hatası:** İlk yeşil dalga uygulamasında ofset işareti tersti
-  (1240 s); düzeltilmiş sürüm (1099 s) kullanıldı.
-- **Önceki rapordaki tablo:** İlk ara rapordaki tablo (tek tohum, eski dosyalar; DQL 94/100
-  araç) yerine bu rapordaki 5 tohumlu, tüm araçları kapsayan sonuçlar geçerlidir.
+  `testler/`). Testler yalnızca simülasyondaki kural davranışını doğrular. Gerçek bir saha
+  uygulaması ancak yetkili kurumlarla ve gerekli güvenlik süreçleriyle değerlendirilebilir.
+- **Ağ geometrisi:** Ağ OpenStreetMap'ten türetilmiş ve elle düzenlenmiştir; gerçek konumdan
+  ~1 km kaymış ve yer yer biçimi bozulmuştur. Kavşak sırası ve şerit yapıları korunmuştur.
+- **Yeşil dalga ofset hatası:** İlk yeşil dalga uygulamasında ofset işareti tersti; düzeltilmiş
+  sürüm kullanıldı.
+- **Önceki rapordaki tablo:** İlk ara rapordaki tablo (tek tohum, eski dosyalar) ve ön ölçüm
+  (Bölüm 10.1–10.5) yerine ana sonuç olarak Bölüm 10.6 geçerlidir.
 
 ---
 
@@ -639,19 +887,28 @@ Tam yöntem mavi, ablasyonlar gri; farklar turuncu etiketle (+53 s, +57 s, +214 
 
 **Üç ana bulgu** (📊 Görsel: 3 koyu renkli kart):
 
-1. **%47 daha hızlı geçiş** – Koridor süresi 20,9 dk'dan 11,1 dk'ya indi; senaryolar arası
-   fark çok küçük (±10 s).
-2. **Güvenli** – Acil duruş ve takılan araç sıfır; DQL'de görülen kilitlenme yok.
-3. **Öğrenen ajan** – Güvenlik kuralına ihtiyaç 885'ten 23'e indi: başarı kuraldan değil,
-   ajanın öğrendiği davranıştan geliyor.
+1. **Düşük trafikte %22 daha hızlı ve ağ geneli de iyileşiyor** – Kalkanlı Koridor DQN koridor
+   süresini 1230 s'den 957 s'ye indirdi; tüm araçların ortalama gecikmesi 133 s'den 48 s'ye düştü.
+   Üç bağımsız eğitimin üçü de sabit programdan anlamlı biçimde hızlı.
+2. **Doğru talepte eğitim önemli** – Düzeltilmiş talepte yeniden eğitilen modeller orta trafikte
+   koridor süresini sabite göre ortalama 837 s (~%32) kısalttı ve ağ geneli gecikmeyi 96 s azalttı.
+   Eski talepte eğitilen modelde bu fark gösterilemedi.
+3. **Güvenli ve öğrenen** – Sarısız geçiş ve acil duruş sıfır; kalkan kararların yalnız
+   %1,2–4,8'ine müdahale ediyor. Öğrenmesiz "yalnız kural" en kötü sonucu verdiği için başarı
+   kuraldan değil öğrenmeden geliyor.
+
+Bunlarla birlikte orta ve yüksek trafikte sonuçlar eğitime bağlı ve değişkendir, yüksek trafikte
+yan yollarda sıkışma görülür. Tüm sonuçlar sentetik talep altında SUMO simülasyonudur.
 
 **Gelecek çalışmalar:**
 
-- Gerçek trafik sayımlarıyla kalibre edilmiş talep ve saatlik değişen talep profilleri
-- Daha fazla tohumla ölçüm, farklı talep seviyelerinde (yoğun/sakin saat) dayanıklılık testi
+- Gerçek trafik sayımlarıyla kalibre edilmiş, saatlik değişen talep
+- Farklı talep düzeylerini birlikte içeren eğitim (yüksek trafikte dayanıklılık için)
+- Yan yol beklemesini ve ışınlanmayı doğrudan cezalandıran ödül terimi
+- Daha fazla eğitim tohumu ve test tohumu
 - Yaya geçişleri ve toplu taşıma önceliğinin modele eklenmesi
 - Komşu bilgisinin graf dikkat ağı (tam CoLight) ile genişletilmesi
-- Saha pilotu öncesi donanım-içinde-döngü (hardware-in-the-loop) testi
+- Saha öncesi donanım-içinde-döngü testi (yalnızca yetkili kurumlarla)
 
 ---
 
@@ -670,6 +927,8 @@ Metinde Wei ve ark. iki ayrı çalışmadır: **2019a** (PressLight) ve **2019b*
 - Varaiya, P. (2013). *Transportation Research Part C*, 36, 177–195. doi:10.1016/j.trc.2013.08.014 (Max-Pressure)
 - Lopez, P. A. ve ark. (2018). Microscopic Traffic Simulation using SUMO. *IEEE ITSC*, 2575–2582. doi:10.1109/ITSC.2018.8569938 (SUMO)
 - SUMO belgeleri: sumo.dlr.de/docs; araç ekleme: sumo.dlr.de/userdoc/Simulation/VehicleInsertion.html
+- OpenStreetMap katkıcıları. Harita verisi, © OpenStreetMap katkıcıları, Open Database License (ODbL). openstreetmap.org/copyright (ağ geometrisi ve sergi görünümündeki bina şekilleri)
+- **Talep üretim yöntemi:** sentetik; eğitim talebi netedit ile tanımlanmış olasılıklı akışlar, final profiller `arac_talepleri/talep_profilleri.py` ile ana/yan yol çarpanları uygulanarak üretildi (Bölüm 10.6.1)
 
 ---
 
@@ -709,3 +968,35 @@ Metinde Wei ve ark. iki ayrı çalışmadır: **2019a** (PressLight) ve **2019b*
 | Tohum (seed) | Simülasyondaki rastgeleliği belirleyen sayı; farklı tohum = farklı trafik senaryosu |
 | Işınlanma | SUMO'nun uzun süre takılan aracı zorla ileri taşıması |
 | Ofset | Yeşil dalgada ardışık kavşakların yeşil başlangıçları arasındaki zaman kayması |
+| Giriş gecikmesi | Aracın planlanan kalkışı ile ağa girebildiği an arasındaki süre (`departDelay`) |
+| Müdahale oranı | Kalkanın ajanın kararını değiştirdiği sayı / toplam karar sayısı |
+| Holm düzeltmesi | Aynı tabloda birden çok karşılaştırma yapıldığında p değerlerini şansa karşı düzelten yöntem |
+
+### Ek C – İzleme paneli ve sergi görünümü
+
+Hocanın isteğe bağlı önerisi doğrultusunda iki görsel araç eklendi. Bunlar ölçüm sonuçlarını
+değiştirmez.
+
+**İzleme paneli** (`python panel\izleme_paneli.py`): Talep profili (düşük / orta / yüksek) ve
+kontrol yöntemi (Kalkanlı Koridor DQN, DQL + güvenlik katmanı, yalnız kural, Max-Pressure, sabit,
+yeşil dalga …) seçilip simülasyon canlı başlatılır. Her kavşak için mevcut faz, kuyruklar,
+ajanın önerdiği eylem ve kalkanın uyguladığı eylem tabloda; ana ve yan yol gecikmeleri
+grafikte canlı gösterilir. İstenirse sumo-gui penceresi de açılır.
+
+**Sergi görünümü** (`python gorsel\sergi_goster.py`): sumo-gui'de koridora gerçek yerler eklendi.
+Her kavşağın üstünde adı yazılı bir tabela var; yakındaki bilinen yerler (Yeşilyurt AVM, CityMall
+AVM, Atakum Kentpark, Medical Park Hastanesi, Turgut Özal Öğrenci Yurdu, okullar, camiler, parklar,
+OMÜ kampüs yön tabelası) **OpenStreetMap'teki gerçek bina şekilleriyle** ve türlerine göre
+simgelerle çizildi.
+
+- SUMO ağı gerçek haritadan ~1 km kaymış olduğu için yerler haritaya doğrudan konmadı. Her SUMO
+  kavşağı, Atatürk Bulvarı'nı iç taraftan kesen gerçek caddeyle eşleştirildi (10 kavşağın sırası
+  ve aralarındaki mesafe oranları tutuyor; ör. Yeşilyurt AVM kavşağının yanında AVM, Türkiş
+  kavşağının yanında CityMall, Yenimahalle'de gerçek göbek var).
+- Her yer, gerçek yola göre konumu (yol boyunca uzaklık ve yola dik uzaklık) korunarak SUMO
+  yoluna taşındı; hiçbir bina SUMO yollarının üstüne binmiyor (ekran görüntüleriyle kontrol edildi).
+- Kaynak kod: `gorsel/` (OSM indirme, eşleştirme, simge çizimi). Bina şekilleri © OpenStreetMap
+  katkıcıları, ODbL.
+
+🖼️ Fotoğraf: `gorsel/kontrol/` altına `python gorsel\sergi_goster.py --kontrol` ile üretilen
+kavşak görüntülerinden iki tanesi (ör. Yeşilyurt AVM göbeği ve Türkiş kavşağı) yan yana.

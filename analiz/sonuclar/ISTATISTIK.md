@@ -143,6 +143,44 @@ n = 5 ile Wilcoxon testinin ulasabilecegi en kucuk iki yonlu p degeri 0,0625'tir
 | Duzeltilmis talepte egitim (tohum 12) | 7 | +0.5 | [-3.4, +4.3] | 0.777 | 0.777 | 1.000 |
 | Duzeltilmis talepte egitim (tohum 13) | 7 | +8.5 | [+5.3, +11.8] | <0.001 | 0.003 | 0.016 |
 
+**Eslestirilmis fark: yontem − Sabit sureli (agda gecen sure)**, Holm ailesi = bu tablo
+
+| Yontem | n | Ort. fark | %95 GA | p (t) | p (Holm) | p (Wilcoxon) |
+|---|---|---|---|---|---|---|
+| Yesil dalga (ofset duzeltilmis) | 10 | +192.6 | [+146.4, +238.9] | <0.001 | <0.001 | 0.002 |
+| Max-Pressure | 10 | +524.7 | [+467.7, +581.7] | <0.001 | <0.001 | 0.002 |
+| Max-Pressure + kalkan | 10 | +1877.2 | [+1388.5, +2365.9] | <0.001 | <0.001 | 0.002 |
+| Yalniz kural | 10 | +1837.7 | [+1318.7, +2356.7] | <0.001 | <0.001 | 0.002 |
+| DQL (egitildigi haliyle) | 10 | -349.9 | [-420.0, -279.8] | <0.001 | <0.001 | 0.002 |
+| DQL + guvenlik katmani | 10 | +415.3 | [+318.8, +511.8] | <0.001 | <0.001 | 0.002 |
+| Kalkanli Koridor DQN (egitim tohumu 1) | 10 | -272.8 | [-372.7, -173.0] | <0.001 | 0.001 | 0.004 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | -227.9 | [-327.0, -128.9] | 0.001 | 0.005 | 0.016 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | -309.8 | [-402.7, -216.9] | <0.001 | 0.001 | 0.016 |
+| Duzeltilmis talepte egitim (tohum 11) | 7 | +142.8 | [+59.9, +225.8] | 0.006 | 0.017 | 0.016 |
+| Duzeltilmis talepte egitim (tohum 12) | 7 | -345.3 | [-483.1, -207.5] | <0.001 | 0.004 | 0.016 |
+| Duzeltilmis talepte egitim (tohum 13) | 7 | -48.7 | [-126.3, +29.0] | 0.176 | 0.176 | 0.297 |
+| Kalkanli Koridor DQN, 3 egitimin ortalamasi | 7 | -289.1 | [-359.7, -218.5] | <0.001 | <0.001 | 0.016 |
+| Duzeltilmis talepte egitim, 3 egitimin ortalamasi | 7 | -83.7 | [-159.1, -8.3] | 0.035 | 0.070 | 0.047 |
+
+**Eslestirilmis fark: yontem − Sabit sureli (tum araclarin ort. gecikmesi)**, Holm ailesi = bu tablo
+
+| Yontem | n | Ort. fark | %95 GA | p (t) | p (Holm) | p (Wilcoxon) |
+|---|---|---|---|---|---|---|
+| Yesil dalga (ofset duzeltilmis) | 10 | +7.9 | [+6.1, +9.7] | <0.001 | <0.001 | 0.002 |
+| Max-Pressure | 10 | +87.6 | [+67.0, +108.1] | <0.001 | <0.001 | 0.002 |
+| Max-Pressure + kalkan | 10 | +307.3 | [+260.8, +353.7] | <0.001 | <0.001 | 0.002 |
+| Yalniz kural | 10 | +126.5 | [+54.2, +198.8] | 0.003 | 0.003 | 0.002 |
+| DQL (egitildigi haliyle) | 10 | -90.2 | [-94.5, -85.8] | <0.001 | <0.001 | 0.002 |
+| DQL + guvenlik katmani | 10 | -47.8 | [-61.1, -34.4] | <0.001 | <0.001 | 0.002 |
+| Kalkanli Koridor DQN (egitim tohumu 1) | 10 | -85.2 | [-90.7, -79.7] | <0.001 | <0.001 | 0.002 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | -82.8 | [-90.6, -75.1] | <0.001 | <0.001 | 0.016 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | -93.0 | [-96.6, -89.4] | <0.001 | <0.001 | 0.016 |
+| Duzeltilmis talepte egitim (tohum 11) | 7 | -74.4 | [-79.8, -68.9] | <0.001 | <0.001 | 0.016 |
+| Duzeltilmis talepte egitim (tohum 12) | 7 | -87.7 | [-96.7, -78.8] | <0.001 | <0.001 | 0.016 |
+| Duzeltilmis talepte egitim (tohum 13) | 7 | -79.7 | [-85.2, -74.2] | <0.001 | <0.001 | 0.016 |
+| Kalkanli Koridor DQN, 3 egitimin ortalamasi | 7 | -88.0 | [-93.2, -82.8] | <0.001 | <0.001 | 0.016 |
+| Duzeltilmis talepte egitim, 3 egitimin ortalamasi | 7 | -80.6 | [-86.5, -74.7] | <0.001 | <0.001 | 0.016 |
+
 **Egitim tohumlari (eski egitim talebi)** (3 bagimsiz egitim, ortak 7 test tohumu): agda gecen sure dqlk_ana: 941.4 s, dqlk_ana_t2: 1043.0 s, dqlk_ana_t3: 961.1 s; egitimler arasi ort. 981.8 ± 53.9 s.
 
 **Duzeltilmis talepte egitim tohumlari** (3 bagimsiz egitim, ortak 7 test tohumu): agda gecen sure dqlk_duz_t1: 1413.7 s, dqlk_duz_t2: 925.6 s, dqlk_duz_t3: 1222.2 s; egitimler arasi ort. 1187.2 ± 245.9 s.
@@ -290,6 +328,56 @@ n = 5 ile Wilcoxon testinin ulasabilecegi en kucuk iki yonlu p degeri 0,0625'tir
 | Kalkansiz egitim + ortak test kalkani | 7 | +59.1 | [-19.1, +137.4] | 0.114 | 0.903 | 0.156 |
 | Kalkanli egitim, test kalkani kapali | 7 | +53.4 | [-59.7, +166.5] | 0.292 | 1.000 | 0.469 |
 
+**Eslestirilmis fark: yontem − Sabit sureli (agda gecen sure)**, Holm ailesi = bu tablo
+
+| Yontem | n | Ort. fark | %95 GA | p (t) | p (Holm) | p (Wilcoxon) |
+|---|---|---|---|---|---|---|
+| Yesil dalga (ofset duzeltilmis) | 10 | +73.5 | [-178.2, +325.3] | 0.525 | 1.000 | 0.770 |
+| Max-Pressure | 10 | +36.8 | [-209.1, +282.7] | 0.743 | 1.000 | 0.922 |
+| Max-Pressure + kalkan | 10 | +619.8 | [+369.9, +869.7] | <0.001 | 0.005 | 0.004 |
+| Yalniz kural | 10 | +1478.6 | [+971.4, +1985.7] | <0.001 | 0.002 | 0.002 |
+| DQL (egitildigi haliyle) | 10 | -803.2 | [-903.1, -703.2] | <0.001 | <0.001 | 0.002 |
+| DQL + guvenlik katmani | 10 | +751.7 | [-394.3, +1897.8] | 0.172 | 1.000 | 0.084 |
+| Kalkanli Koridor DQN (egitim tohumu 1) | 10 | -246.5 | [-787.3, +294.3] | 0.329 | 1.000 | 0.375 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | +343.5 | [-404.4, +1091.3] | 0.304 | 1.000 | 0.469 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | -139.2 | [-640.7, +362.3] | 0.522 | 1.000 | 0.297 |
+| Duzeltilmis talepte egitim (tohum 11) | 7 | -754.6 | [-1258.7, -250.5] | 0.011 | 0.127 | 0.031 |
+| Duzeltilmis talepte egitim (tohum 12) | 7 | -989.9 | [-1144.4, -835.5] | <0.001 | <0.001 | 0.016 |
+| Duzeltilmis talepte egitim (tohum 13) | 7 | -767.0 | [-1049.3, -484.7] | <0.001 | 0.008 | 0.016 |
+| Ablasyon: sade durum | 7 | +1145.0 | [+442.3, +1847.6] | 0.007 | 0.094 | 0.016 |
+| Ablasyon: yalniz bekleme odulu | 7 | +1979.8 | [+1219.4, +2740.1] | <0.001 | 0.010 | 0.016 |
+| Ablasyon: komsusuz | 7 | -19.6 | [-418.9, +379.7] | 0.908 | 1.000 | 0.938 |
+| Ablasyon: kalkansiz egitim, test kalkani kapali | 7 | +527.3 | [-203.2, +1257.8] | 0.128 | 1.000 | 0.156 |
+| Kalkansiz egitim + ortak test kalkani | 7 | +226.7 | [-316.0, +769.5] | 0.346 | 1.000 | 0.297 |
+| Kalkanli egitim, test kalkani kapali | 7 | +346.3 | [-729.6, +1422.2] | 0.461 | 1.000 | 0.812 |
+| Kalkanli Koridor DQN, 3 egitimin ortalamasi | 7 | -61.8 | [-428.6, +304.9] | 0.694 | 1.000 | 0.938 |
+| Duzeltilmis talepte egitim, 3 egitimin ortalamasi | 7 | -837.2 | [-1072.8, -601.5] | <0.001 | 0.002 | 0.016 |
+
+**Eslestirilmis fark: yontem − Sabit sureli (tum araclarin ort. gecikmesi)**, Holm ailesi = bu tablo
+
+| Yontem | n | Ort. fark | %95 GA | p (t) | p (Holm) | p (Wilcoxon) |
+|---|---|---|---|---|---|---|
+| Yesil dalga (ofset duzeltilmis) | 10 | +10.4 | [-26.0, +46.8] | 0.534 | 1.000 | 0.105 |
+| Max-Pressure | 10 | +58.0 | [+26.7, +89.4] | 0.002 | 0.033 | 0.002 |
+| Max-Pressure + kalkan | 10 | +181.3 | [+171.9, +190.8] | <0.001 | <0.001 | 0.002 |
+| Yalniz kural | 10 | +82.2 | [+48.2, +116.1] | <0.001 | 0.007 | 0.002 |
+| DQL (egitildigi haliyle) | 10 | -110.4 | [-116.8, -103.9] | <0.001 | <0.001 | 0.002 |
+| DQL + guvenlik katmani | 10 | +25.9 | [-9.3, +61.2] | 0.131 | 0.784 | 0.275 |
+| Kalkanli Koridor DQN (egitim tohumu 1) | 10 | -6.2 | [-79.8, +67.3] | 0.852 | 1.000 | 0.557 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | -33.7 | [-70.7, +3.3] | 0.068 | 0.473 | 0.078 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | +64.0 | [+21.1, +106.9] | 0.011 | 0.107 | 0.016 |
+| Duzeltilmis talepte egitim (tohum 11) | 7 | -91.2 | [-156.7, -25.7] | 0.014 | 0.130 | 0.031 |
+| Duzeltilmis talepte egitim (tohum 12) | 7 | -107.1 | [-147.4, -66.8] | <0.001 | 0.011 | 0.016 |
+| Duzeltilmis talepte egitim (tohum 13) | 7 | -88.4 | [-144.4, -32.3] | 0.008 | 0.092 | 0.047 |
+| Ablasyon: sade durum | 7 | +75.2 | [+41.6, +108.9] | 0.002 | 0.025 | 0.016 |
+| Ablasyon: yalniz bekleme odulu | 7 | +96.0 | [+41.3, +150.6] | 0.005 | 0.063 | 0.016 |
+| Ablasyon: komsusuz | 7 | +58.4 | [+25.5, +91.3] | 0.005 | 0.063 | 0.016 |
+| Ablasyon: kalkansiz egitim, test kalkani kapali | 7 | +86.9 | [-3.8, +177.6] | 0.057 | 0.460 | 0.109 |
+| Kalkansiz egitim + ortak test kalkani | 7 | +43.4 | [-36.0, +122.7] | 0.230 | 0.997 | 0.297 |
+| Kalkanli egitim, test kalkani kapali | 7 | +37.6 | [-26.2, +101.4] | 0.199 | 0.997 | 0.219 |
+| Kalkanli Koridor DQN, 3 egitimin ortalamasi | 7 | +4.9 | [-34.5, +44.2] | 0.773 | 1.000 | 0.859 |
+| Duzeltilmis talepte egitim, 3 egitimin ortalamasi | 7 | -95.5 | [-139.4, -51.6] | 0.002 | 0.027 | 0.016 |
+
 **Egitim tohumlari (eski egitim talebi)** (3 bagimsiz egitim, ortak 7 test tohumu): agda gecen sure dqlk_ana: 2192.1 s, dqlk_ana_t2: 2925.3 s, dqlk_ana_t3: 2442.7 s; egitimler arasi ort. 2520.1 ± 372.7 s.
 
 **Duzeltilmis talepte egitim tohumlari** (3 bagimsiz egitim, ortak 7 test tohumu): agda gecen sure dqlk_duz_t1: 1827.3 s, dqlk_duz_t2: 1592.0 s, dqlk_duz_t3: 1814.9 s; egitimler arasi ort. 1744.7 ± 132.4 s.
@@ -400,6 +488,44 @@ n = 5 ile Wilcoxon testinin ulasabilecegi en kucuk iki yonlu p degeri 0,0625'tir
 | Duzeltilmis talepte egitim (tohum 11) | 7 | -82.1 | [-126.6, -37.6] | 0.004 | 0.036 | 0.031 |
 | Duzeltilmis talepte egitim (tohum 12) | 7 | -2.5 | [-31.2, +26.2] | 0.841 | 1.000 | 1.000 |
 | Duzeltilmis talepte egitim (tohum 13) | 7 | +22.0 | [-5.5, +49.6] | 0.098 | 0.590 | 0.109 |
+
+**Eslestirilmis fark: yontem − Sabit sureli (agda gecen sure)**, Holm ailesi = bu tablo
+
+| Yontem | n | Ort. fark | %95 GA | p (t) | p (Holm) | p (Wilcoxon) |
+|---|---|---|---|---|---|---|
+| Yesil dalga (ofset duzeltilmis) | 10 | +8.0 | [-215.6, +231.6] | 0.937 | 1.000 | 0.375 |
+| Max-Pressure | 10 | +697.1 | [+134.2, +1260.0] | 0.021 | 0.186 | 0.084 |
+| Max-Pressure + kalkan | 10 | +462.8 | [+8.9, +916.6] | 0.046 | 0.279 | 0.049 |
+| Yalniz kural | 10 | +1596.0 | [+1330.4, +1861.6] | <0.001 | <0.001 | 0.002 |
+| DQL (egitildigi haliyle) | 10 | -430.9 | [-579.6, -282.2] | <0.001 | 0.001 | 0.002 |
+| DQL + guvenlik katmani | 10 | +34.0 | [-283.7, +351.7] | 0.814 | 1.000 | 0.922 |
+| Kalkanli Koridor DQN (egitim tohumu 1) | 10 | -332.6 | [-571.4, -93.7] | 0.012 | 0.117 | 0.027 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | +1062.7 | [+210.8, +1914.6] | 0.022 | 0.186 | 0.031 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | +512.8 | [-81.9, +1107.4] | 0.079 | 0.381 | 0.078 |
+| Duzeltilmis talepte egitim (tohum 11) | 7 | -821.0 | [-928.4, -713.7] | <0.001 | <0.001 | 0.016 |
+| Duzeltilmis talepte egitim (tohum 12) | 7 | -238.3 | [-554.5, +77.9] | 0.115 | 0.381 | 0.156 |
+| Duzeltilmis talepte egitim (tohum 13) | 7 | +221.0 | [-31.7, +473.8] | 0.076 | 0.381 | 0.156 |
+| Kalkanli Koridor DQN, 3 egitimin ortalamasi | 7 | +363.4 | [+39.1, +687.8] | 0.034 | 0.236 | 0.031 |
+| Duzeltilmis talepte egitim, 3 egitimin ortalamasi | 7 | -279.4 | [-419.4, -139.5] | 0.003 | 0.030 | 0.016 |
+
+**Eslestirilmis fark: yontem − Sabit sureli (tum araclarin ort. gecikmesi)**, Holm ailesi = bu tablo
+
+| Yontem | n | Ort. fark | %95 GA | p (t) | p (Holm) | p (Wilcoxon) |
+|---|---|---|---|---|---|---|
+| Yesil dalga (ofset duzeltilmis) | 10 | -2.1 | [-28.0, +23.8] | 0.859 | 1.000 | 0.084 |
+| Max-Pressure | 10 | -1.5 | [-18.8, +15.9] | 0.852 | 1.000 | 0.695 |
+| Max-Pressure + kalkan | 10 | +138.0 | [+116.6, +159.4] | <0.001 | <0.001 | 0.002 |
+| Yalniz kural | 10 | +104.6 | [+52.3, +157.0] | 0.001 | 0.016 | 0.004 |
+| DQL (egitildigi haliyle) | 10 | -49.7 | [-63.3, -36.0] | <0.001 | <0.001 | 0.002 |
+| DQL + guvenlik katmani | 10 | +38.8 | [+17.7, +59.8] | 0.002 | 0.024 | 0.010 |
+| Kalkanli Koridor DQN (egitim tohumu 1) | 10 | +6.2 | [-20.5, +32.8] | 0.614 | 1.000 | 0.322 |
+| Kalkanli Koridor DQN (egitim tohumu 2) | 7 | +15.1 | [-51.3, +81.6] | 0.598 | 1.000 | 1.000 |
+| Kalkanli Koridor DQN (egitim tohumu 3) | 7 | +65.0 | [+27.1, +102.9] | 0.006 | 0.052 | 0.016 |
+| Duzeltilmis talepte egitim (tohum 11) | 7 | -76.4 | [-102.9, -49.8] | <0.001 | 0.005 | 0.016 |
+| Duzeltilmis talepte egitim (tohum 12) | 7 | +3.3 | [-30.7, +37.3] | 0.821 | 1.000 | 1.000 |
+| Duzeltilmis talepte egitim (tohum 13) | 7 | +27.8 | [+0.1, +55.4] | 0.049 | 0.295 | 0.047 |
+| Kalkanli Koridor DQN, 3 egitimin ortalamasi | 7 | +28.6 | [+6.4, +50.9] | 0.020 | 0.139 | 0.031 |
+| Duzeltilmis talepte egitim, 3 egitimin ortalamasi | 7 | -15.1 | [-25.4, -4.8] | 0.012 | 0.092 | 0.016 |
 
 **Egitim tohumlari (eski egitim talebi)** (3 bagimsiz egitim, ortak 7 test tohumu): agda gecen sure dqlk_ana: 2573.2 s, dqlk_ana_t2: 4121.2 s, dqlk_ana_t3: 3571.2 s; egitimler arasi ort. 3421.9 ± 784.7 s.
 

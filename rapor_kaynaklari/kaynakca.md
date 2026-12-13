@@ -44,13 +44,16 @@ Raporda metin içi atıflar yazar-yıl biçiminde verilir. Wei ve ark. (2019) ik
 11. SUMO – TraCI (Traffic Control Interface). https://sumo.dlr.de/docs/TraCI.html
 12. SUMO – Çıktılar: TripInfo, Summary, Statistic. https://sumo.dlr.de/docs/Simulation/Output/index.html
 13. PyTorch 2.11. https://pytorch.org
+14. OpenStreetMap katkıcıları. OpenStreetMap harita verisi (ODbL). https://www.openstreetmap.org
+    — ağ geometrisi ve sergi görünümündeki bina şekilleri (`gorsel/`).
 
 ## Ağ geometrisi ve talep (raporda belirtilecek)
 
-- **Ağ geometrisi:** Ağ dosyası (`yeni_normal_sure.net.xml`) coğrafi bir kaynaktan içe aktarılmıştır
-  (dosyada `origBoundary` 35,98–36,27° D / 41,34–41,54° K ve UTM 37N projeksiyonu kayıtlı) ve SUMO netedit
-  1.26 ile düzenlenmiştir (kavşak fazları, detektörler). **[Kullanıcı doğrulamalı: kaynak OpenStreetMap ise
-  "© OpenStreetMap katkıcıları, ODbL" atfı eklenmelidir.]**
+- **Ağ geometrisi:** Ağ dosyası (`yeni_normal_sure.net.xml`) **OpenStreetMap** verisinden türetilmiş
+  (dosyada `origBoundary` 35,98–36,27° D / 41,34–41,54° K ve UTM 37N projeksiyonu kayıtlı; yol tipleri
+  OSM etiketleri, ör. `highway.trunk`; koridor biçimi OSM'deki Atatürk Bulvarı / D010 ile örtüşüyor) ve
+  SUMO netedit 1.26 ile düzenlenmiştir (kavşak fazları, detektörler). Atıf: "© OpenStreetMap katkıcıları,
+  ODbL" — https://www.openstreetmap.org/copyright
 - **Talep:** Talep gerçek trafik sayımına dayanmaz, **sentetiktir.** Eğitim talebi
   (`arac_talepleri/deneme_1.rou.xml`) netedit ile elle tanımlanmış olasılıklı akışlardır (3 dönem:
   0–3000 s düşük, 3000–7000 s zirve, 7000–12000 s normal). Final test profilleri

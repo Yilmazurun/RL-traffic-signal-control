@@ -24,6 +24,8 @@ karsilastirilir.
 | `koridor_olcumleri/final_test.py`, `deney_ayarlari.json` | Final test protokolu (3 profil x 10 test tohumu, ag geneli metrikler) |
 | `analiz/istatistik.py` | Sonuc tablolari, eslestirilmis farklar, %95 guven araligi, Holm duzeltmesi |
 | `testler/` | Kalkan, sari gecis, Max-Pressure birim testleri; SUMO senaryo guvenlik testleri; hata durumlari |
+| `analiz/isinlanma_analizi.py` | Isinlanmalari test araclari / diger araclar olarak ayirir (`analiz/sonuclar/ISINLANMA.md`) |
+| `gorsel/` | Sergi gorunumu: OSM'den bilinen yerler, kavsak tabelalari, simgeler; `sergi_goster.py` |
 | `panel/izleme_paneli.py` | Canli trafik izleme paneli (istege bagli) |
 | `rapor_kaynaklari/` | Rapor belgeleri, `kaynakca.md` |
 
@@ -83,22 +85,37 @@ python -m pytest testler -q                                       # 2) testler (
 # 3) ek egitim tohumlari (her biri ~10-15 saat; modeller depoda hazir)
 python DQL_koridor\train_koridor.py --run ana_t2 --train-seed 2 --episodes 30
 python DQL_koridor\train_koridor.py --run ana_t3 --train-seed 3 --episodes 30
+#    duzeltilmis talepte yeniden egitim (tohum 11-13)
+python DQL_koridor\train_koridor.py --run duz_t1 --train-seed 11 --route arac_talepleri/profil_orta.rou.xml --episodes 30
+python DQL_koridor\train_koridor.py --run duz_t2 --train-seed 12 --route arac_talepleri/profil_orta.rou.xml --episodes 30
+python DQL_koridor\train_koridor.py --run duz_t3 --train-seed 13 --route arac_talepleri/profil_orta.rou.xml --episodes 30
 # 4) olcumler (kaldigi yerden devam eder)
-python koridor_olcumleri\final_test.py --plan ana ablasyon egitim_tohumlari --jobs 5
-# 5) tablolar ve istatistik -> analiz\sonuclar\ISTATISTIK.md
+python koridor_olcumleri\final_test.py --plan ana ablasyon egitim_tohumlari duzeltilmis_egitim --jobs 5
+# 5) tablolar ve istatistik -> analiz\sonuclar\ISTATISTIK.md, ISINLANMA.md
 python analiz\istatistik.py
+python analiz\isinlanma_analizi.py
 ```
+
+Surumler: Windows 10, Python 3.13, Eclipse SUMO 1.26.0; Python paketleri `requirements.txt` icinde
+sabit surumlerle verilmistir. Test kapsamı: kalkan ve faz kurallari, sari gecis, Max-Pressure basinc
+hesabi ve faz secimi (birim), gercek agda inatci ajan senaryosu (SUMO), hata durumlari.
 
 Deney yapilandirmasi `koridor_olcumleri/deney_ayarlari.json` dosyasinda sabittir.
 Egitilmis agirliklar: `DQL_koridor/egitimler/<kosu>/modeller.pt` (Koridor DQN) ve
 `DQL_bekleme_suresi/kavsaklar/<kavsak>/dql_bekleme_suresi_model.pth` (DQL).
 Ham sonuc CSV'leri: `koridor_olcumleri/final_sonuclar/<profil>/{ozetler,araclar}/`.
 
-Izleme paneli:
+Izleme paneli ve sergi gorunumu:
 
 ```powershell
-python panel\izleme_paneli.py
+python panel\izleme_paneli.py          # profil + yontem secip canli izleme
+python gorsel\sergi_goster.py          # sumo-gui: kavsak tabelalari, bilinen yerler (OSM bina sekilleri)
+python gorsel\sergi_goster.py --kontrol  # her kavsagin ekran goruntusu -> gorsel\kontrol\ (pencere kendisi kapanir)
 ```
+
+Sergi gorunumu dosyalari `gorsel/` altindadir ve olcumleri etkilemez. Yeniden uretmek icin:
+`python gorsel\osm_indir.py`, `python gorsel\simge_ciz.py`, `python gorsel\turgut_ozal_olustur.py`,
+`python gorsel\koridor_yerleri_olustur.py`. Harita verisi (c) OpenStreetMap katkicilari, ODbL.
 
 Talep sentetiktir; gercek trafik sayimina dayanmaz. Sonuclar yalnizca SUMO simulasyonudur.
 
