@@ -1066,15 +1066,9 @@ M(["**RL tabanlı kontrol koridor süresini ne kadar kısaltır?** Düşük traf
    "eski talepte eğitilen model yan yolları sabitten uzun bekletmekte, yüksek trafikte yan yollarda sıkışma "
    "görülmektedir. Düzeltilmiş talepte eğitilen modeller orta trafikte ağ geneli gecikmeyi 96 s azaltmıştır."],
   numarali=True)
-P("Tüm sonuçlar sentetik talep altında SUMO simülasyonudur ve gerçek sahada denenmemiştir. Gelecek çalışmalar için "
-  "şu öneriler yapılmaktadır:")
-M(["Gerçek trafik sayımlarıyla kalibre edilmiş, saatlik değişen talep",
-   "Farklı talep düzeylerini birlikte içeren eğitim (yüksek trafikte dayanıklılık için)",
-   "Yan yol beklemesini ve ışınlanmayı doğrudan cezalandıran ödül terimi",
-   "Daha fazla eğitim tohumu ve test tohumu",
-   "Yaya geçişleri ve toplu taşıma önceliğinin modele eklenmesi",
-   "Komşu bilgisinin graf dikkat ağı (tam CoLight) ile genişletilmesi",
-   "Saha öncesi donanım-içinde-döngü testi (yalnızca yetkili kurumlarla)"])
+P("Tüm sonuçlar sentetik talep altında SUMO simülasyonudur. Gelecek çalışma olarak sergi görünümüne her kavşakta "
+  "o anda bekleyen araç sayısının canlı olarak gösterilmesi planlanmaktadır; böylece izleyici, yapay zekânın hangi "
+  "yönde kuyruğu erittiğini doğrudan görebilecektir.")
 
 # --- Kaynakca
 icindekiler_basligi("Kaynakça")

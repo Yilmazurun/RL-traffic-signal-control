@@ -62,7 +62,7 @@ def koridor():
     ax.text(11.4, 0, "Engiz", ha="left", va="center", fontsize=10, color=YAZI, weight="bold")
     for i, (ad, tip) in enumerate(kav):
         x = i + 1
-        renk = TURUNCU if ad == "Turgut Özal" else MAVI
+        renk = MAVI
         if tip == "g":
             ax.add_patch(Circle((x, 0), 0.2, fc="white", ec=renk, lw=2, zorder=3))
         else:
@@ -70,13 +70,12 @@ def koridor():
         yukari = i % 2 == 0
         ax.text(x, 0.42 if yukari else -0.42, f"{i + 1}. {ad}", ha="center",
                 va="bottom" if yukari else "top", fontsize=8.5, color=YAZI)
-    ax.add_patch(Circle((1.2, -1.15), 0.12, fc="white", ec=MAVI, lw=1.6))
-    ax.text(1.45, -1.15, "Göbek (dönel) kavşak", va="center", fontsize=8, color=YAZI2)
-    ax.add_patch(RegularPolygon((4.6, -1.15), 3, radius=0.15, fc="white", ec=MAVI, lw=1.6))
-    ax.text(4.85, -1.15, "Üç yollu kavşak", va="center", fontsize=8, color=YAZI2)
-    ax.add_patch(Circle((7.4, -1.15), 0.12, fc="white", ec=TURUNCU, lw=1.6))
-    ax.text(7.65, -1.15, "DQL'de kilitlenme görülen kavşak", va="center", fontsize=8, color=YAZI2)
+    ax.add_patch(Circle((3.2, -1.15), 0.12, fc="white", ec=MAVI, lw=1.6))
+    ax.text(3.45, -1.15, "Göbek (dönel) kavşak", va="center", fontsize=8, color=YAZI2)
+    ax.add_patch(RegularPolygon((6.8, -1.15), 3, radius=0.15, fc="white", ec=MAVI, lw=1.6))
+    ax.text(7.05, -1.15, "Üç yollu kavşak", va="center", fontsize=8, color=YAZI2)
     ax.set_xlim(-1.3, 12.2); ax.set_ylim(-1.4, 0.9)
+    ax.set_aspect("equal", adjustable="datalim")
     fig.savefig(CIKTI / "sekil_koridor.png"); plt.close(fig)
 
 

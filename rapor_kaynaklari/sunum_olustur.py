@@ -403,13 +403,9 @@ metin(s, 0.6, 1.4, 6.1, 5.4, [
     "• Orta ve yüksek trafikte sonuç eğitime bağlı; üç bağımsız eğitim raporlandı",
     "• Tüm sonuçlar sentetik talep altında SUMO simülasyonu"], boyut=18, renk=BEYAZ, aralik=14)
 metin(s, 7.0, 1.4, 5.75, 5.4, [
-    ("Gelecek çalışmalar", {"kalin": True, "renk": AMBER, "boyut": 22}),
-    "• Gerçek trafik sayımıyla kalibrasyon",
-    "• Farklı talep düzeylerini birlikte içeren eğitim",
-    "• Yan yol beklemesi ve ışınlanmayı cezalandıran ödül terimi",
-    "• Daha fazla eğitim ve test tohumu",
-    "• Yaya geçişi, toplu taşıma önceliği; tam CoLight",
-    "• Saha öncesi donanım-içinde-döngü testi (yalnızca yetkili kurumlarla)"], boyut=18, renk=BEYAZ, aralik=14)
+    ("Gelecek çalışma", {"kalin": True, "renk": AMBER, "boyut": 22}),
+    "• Sergi görünümünde her kavşakta o anda bekleyen araç sayısının canlı gösterilmesi",
+    "• Böylece izleyici, yapay zekânın hangi yönde kuyruğu erittiğini doğrudan görebilecek"], boyut=18, renk=BEYAZ, aralik=14)
 kaynak(s, "Ayrıntılı rapor: rapor_kaynaklari/final_rapor.pdf (SAMÜ bitirme projesi yazım kılavuzuna göre)", koyu=True)
 
 prs.core_properties.title = "Samsun Batıpark–Engiz Koridorunda Pekiştirmeli Öğrenme ile Trafik Işığı Kontrolü – Final Özeti"
