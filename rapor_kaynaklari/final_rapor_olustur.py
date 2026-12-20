@@ -30,13 +30,22 @@ CIKTI = BURASI / "final_rapor.docx"
 BASLIK = "Samsun Batıpark–Engiz Koridorunda Pekiştirmeli Öğrenme ile Trafik Işığı Kontrolü"
 BASLIK_EN = "Reinforcement Learning Based Traffic Signal Control on the Batıpark–Engiz Corridor in Samsun"
 OGRENCI = "Yılmaz Berat ÜRÜN"
-BOLUM = "[Bölüm Adı]"
-BOLUM_EN = "[Department Name]"
-DANISMAN = "[Unvanı Adı SOYADI]"
+BOLUM = "Yazılım Mühendisliği"
+BOLUM_EN = "Software Engineering"
+DANISMAN = "Dr. Öğr. Üyesi Alper Talha KARADENİZ"
+DANISMAN_EN = "Asst. Prof. Dr. Alper Talha KARADENİZ"
+FAKULTE = "Mühendislik ve Doğa Bilimleri Fakültesi"
+FAKULTE_EN = "Faculty of Engineering and Natural Sciences"
+NOKTA = "......................................................"
 TARIH = "Aralık 2026"
 FONT = "Times New Roman"
 
 doc = Document()
+
+
+def tr_buyuk(metin):
+    """Turkce buyuk harf (i -> İ, ı -> I)."""
+    return metin.replace("i", "İ").replace("ı", "I").upper()
 
 
 # ----------------------------------------------------------------------------- stil
@@ -342,50 +351,69 @@ stil_ayarla()
 s1 = doc.sections[0]
 kenar(s1, sol=2.5)  # dis kapak
 
-# --- Dis kapak
-def kapak(ic=False):
-    for satir in ("SAMSUN ÜNİVERSİTESİ", "MÜHENDİSLİK FAKÜLTESİ"):
-        ortali_baslik(satir, yeni_sayfa=False, boyut=14)
-    if not ic:
-        ortali_baslik(BOLUM.upper() + " BÖLÜMÜ", yeni_sayfa=False, boyut=14)
-    bos(5)
-    ortali_baslik(BASLIK.upper(), yeni_sayfa=False, boyut=16)
-    bos(4)
-    ortali_baslik(OGRENCI, yeni_sayfa=False, boyut=14)
-    bos(2)
-    ortali_baslik("BİTİRME PROJESİ", yeni_sayfa=False, boyut=14)
-    if ic:
-        bos(1)
-        ortali_baslik(BOLUM + " Bölümü", yeni_sayfa=False)
-        ortali_baslik("Danışman: " + DANISMAN, yeni_sayfa=False)
-    bos(6 if not ic else 4)
-    ortali_baslik("SAMSUN" if not ic else "", yeni_sayfa=False, boyut=14)
-    ortali_baslik(TARIH.upper() if not ic else TARIH, yeni_sayfa=False, boyut=14 if not ic else 12)
+# --- Dis kapak (EK-1): tum satirlar 12 punto kalin, ortali, sayfanin alt kisminda
+def kapak_satiri(metin, once=0, sonra=0, kalin=True):
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    pf = p.paragraph_format
+    pf.first_line_indent = Cm(0); pf.line_spacing = 1.0
+    pf.space_before = Pt(once); pf.space_after = Pt(sonra)
+    r = p.add_run(metin); r.bold = kalin; r.font.size = Pt(12)
+    return p
 
 
-kapak()
+kapak_satiri(tr_buyuk(BASLIK), once=440, sonra=2)
+kapak_satiri("Bitirme Projesi", sonra=8)
+kapak_satiri(OGRENCI, sonra=8)
+kapak_satiri("SAMSUN ÜNİVERSİTESİ", sonra=8)
+kapak_satiri(tr_buyuk(FAKULTE), sonra=8)
+kapak_satiri("Samsun " + TARIH.split()[-1])
 
-# --- Ic kapak, onay, bildirim (Roma, numara gizli)
+# --- Ic kapak (EK-2), onay (EK-3), bildirim (EK-4): Roma, numara gizli
 s2 = yeni_bolum("upperRoman", 1)
 altbilgi_bos(s2.footer)
-kapak(ic=True)
+p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+p.paragraph_format.first_line_indent = Cm(0); p.paragraph_format.space_before = Pt(0)
+p.add_run().add_picture(str(GORSEL / "samu_logo.png"), width=Cm(2.6))
+kapak_satiri("SAMSUN ÜNİVERSİTESİ", once=36, sonra=6)
+kapak_satiri(tr_buyuk(FAKULTE))
+kapak_satiri(tr_buyuk(BASLIK), once=60)
+kapak_satiri(OGRENCI, once=60)
+kapak_satiri("BİTİRME PROJESİ", once=60)
+kapak_satiri(BOLUM + " Bölümü", once=20, sonra=6)
+kapak_satiri("Danışman: " + DANISMAN)
+kapak_satiri(TARIH, once=96)
 
 ortali_baslik("BİTİRME PROJESİ ONAYI", yeni_sayfa=True)
 bos(1)
-P(f"{OGRENCI}’nın “{BASLIK}” başlıklı bitirme projesi .../.../20.. tarihinde aşağıdaki jüri "
+P(f"{OGRENCI}’ün “{BASLIK}” başlıklı bitirme projesi .../.../20.. tarihinde aşağıdaki jüri "
   "tarafından değerlendirilerek “Samsun Üniversitesi Mühendislik Fakültesi Eğitim-Öğretim ve Sınav "
   f"Yönetmeliği’nin ilgili maddeleri uyarınca, {BOLUM} Bölümünde Bitirme Projesi olarak kabul edilmiştir.")
-bos(1)
-T(None, [["Jüri Üyeleri", "Unvanı Adı Soyadı", "İmza"],
-                   ["Üye (Danışman)", DANISMAN, ""],
-                   ["Üye", "[Unvanı Adı SOYADI]", ""],
-                   ["Üye", "[Unvanı Adı SOYADI]", ""]], [4, 7.5, 4])
-bos(2)
-P("......................................................", girinti=False, hiza=WD_ALIGN_PARAGRAPH.RIGHT)
-P("(Unvanı, Adı ve SOYADI) Bölüm Başkanı", girinti=False, hiza=WD_ALIGN_PARAGRAPH.RIGHT)
+bos(4)
+juri = doc.add_table(rows=4, cols=3)
+juri.alignment = WD_TABLE_ALIGNMENT.CENTER
+for i, (uye, ad, imza) in enumerate((("Jüri Üyeleri", "Unvanı Adı Soyadı", "İmza"),
+                                     ("Üye (Danışman)", ": " + DANISMAN, "......................."),
+                                     ("Üye", ":" + NOKTA, "......................."),
+                                     ("Üye", ":" + NOKTA, "......................."))):
+    for j, (deger, gen) in enumerate(zip((uye, ad, imza), (3.9, 8.6, 3.5))):
+        h = juri.cell(i, j); h.width = Cm(gen)
+        q = h.paragraphs[0]; qf = q.paragraph_format
+        qf.first_line_indent = Cm(0); qf.line_spacing = 1.0; qf.space_before = Pt(4); qf.space_after = Pt(4)
+        q.alignment = WD_ALIGN_PARAGRAPH.RIGHT if j == 2 else WD_ALIGN_PARAGRAPH.LEFT
+        r = q.add_run(deger)
+        if i == 0:
+            r.bold = True; r.underline = True
+bos(3)
+for satir in (NOKTA, "(Unvanı, Adı ve SOYADI)", "Bölüm Başkanı"):
+    q = P(satir, girinti=False, hiza=WD_ALIGN_PARAGRAPH.RIGHT, tek=True)
+    q.paragraph_format.space_before = Pt(2); q.paragraph_format.space_after = Pt(2)
 
-ortali_baslik("ETİK İLKE VE KURALLARA UYGUNLUK BEYANNAMESİ", yeni_sayfa=True)
-P("..../..../20....", girinti=False, hiza=WD_ALIGN_PARAGRAPH.RIGHT)
+q = P("..../..../20....", girinti=False, hiza=WD_ALIGN_PARAGRAPH.RIGHT)
+q.paragraph_format.page_break_before = True
+bos(1)
+ortali_baslik("ETİK İLKE VE KURALLARA UYGUNLUK BEYANNAMESİ", yeni_sayfa=False)
+bos(1)
 P("Bu bitirme projesinin bana ait, özgün bir çalışma olduğunu; çalışmamın hazırlık, veri toplama, analiz ve "
   "bilgilerin sunumu olmak üzere tüm aşamalarında bilimsel etik ilke ve kurallara uygun davrandığımı; bu "
   "çalışma kapsamında elde edilen tüm veri ve bilgiler için kaynak gösterdiğimi ve bu kaynaklara kaynakçada "
@@ -394,8 +422,9 @@ P("Bu bitirme projesinin bana ait, özgün bir çalışma olduğunu; çalışmam
   "çalışmamla ilgili yaptığım bu beyana aykırı bir durumun saptanması durumunda, ortaya çıkacak tüm ahlaki "
   "ve hukuki sonuçları kabul ettiğimi bildiririm.")
 bos(2)
-P("(İmza)", girinti=False, hiza=WD_ALIGN_PARAGRAPH.RIGHT)
-P(OGRENCI, girinti=False, hiza=WD_ALIGN_PARAGRAPH.RIGHT)
+for satir in ("...........................", "(İmza)", OGRENCI):
+    q = P(satir, girinti=False, hiza=WD_ALIGN_PARAGRAPH.CENTER, tek=True)
+    q.paragraph_format.left_indent = Cm(8)
 
 # --- Onsoz ve sonrasi (Roma, gorunur)
 s3 = yeni_bolum("upperRoman")
@@ -408,7 +437,7 @@ P("Bu çalışmada Samsun’daki Batıpark–Engiz koridorunda yer alan on sinya
   "geliştirilmiştir. Ara rapor değerlendirmesinde yapılan öneriler doğrultusunda talep düzeltilmiş, "
   "üç trafik profilinde bağımsız test senaryolarıyla final değerlendirmesi yapılmış, ağ geneli etkiler ve "
   "güvenlik kuralları otomatik testlerle incelenmiştir.")
-P(f"Çalışmanın her aşamasında bilgi, eleştiri ve önerileriyle yol gösteren danışmanım {DANISMAN}’na; "
+P(f"Çalışmanın her aşamasında bilgi, eleştiri ve önerileriyle yol gösteren danışmanım {DANISMAN}’e; "
   "SUMO simülatörünü ve OpenStreetMap harita verisini açık olarak sunan topluluklara teşekkür ederim.")
 bos(1)
 P(OGRENCI, girinti=False, hiza=WD_ALIGN_PARAGRAPH.RIGHT)
@@ -453,11 +482,11 @@ abstract_metni = (
     "All results are SUMO simulations with synthetic demand and were not tested in the field.")
 
 for baslik, kafa, metin, anahtar in (
-    ("Özet", ["ÖZET", BASLIK.upper(), OGRENCI, BOLUM + " Bölümü",
-              f"Samsun Üniversitesi, Mühendislik Fakültesi, {TARIH}", f"Danışman: {DANISMAN}"], ozet_metni,
+    ("Özet", ["ÖZET", tr_buyuk(BASLIK), OGRENCI, BOLUM + " Bölümü",
+              f"Samsun Üniversitesi, {FAKULTE}, {TARIH}", f"Danışman: {DANISMAN}"], ozet_metni,
      "**Anahtar Sözcükler:** Pekiştirmeli Öğrenme, Trafik Sinyal Kontrolü, Derin Q-Ağı, Güvenlik Kalkanı, SUMO."),
     ("Abstract", ["ABSTRACT", BASLIK_EN.upper(), "Yılmaz Berat ÜRÜN", "Department of " + BOLUM_EN,
-                  "Samsun University, Faculty of Engineering, December 2026", "Supervisor: [Title Name SURNAME]"],
+                  f"Samsun University, {FAKULTE_EN}, December 2026", f"Supervisor: {DANISMAN_EN}"],
      abstract_metni,
      "**Keywords:** Reinforcement Learning, Traffic Signal Control, Deep Q-Network, Safety Shield, SUMO.")):
     h = H(baslik, 1)
@@ -1204,15 +1233,15 @@ T("Sonuçları yeniden üreten komutlar", [["Adım", "Komut"],
 
 # --- Ozgecmis
 icindekiler_basligi("Özgeçmiş")
-for satir in (f"Adı Soyadı\t: {OGRENCI}", "Yabancı Dil\t: [...]", "Doğum Yeri ve Yılı\t: [...] / [...]",
-              "E-Posta\t: [...]"):
+for satir in (f"Adı Soyadı\t: {OGRENCI}", "Yabancı Dil\t: ....................................", "Doğum Yeri ve Yılı\t: ............................../.................",
+              "E-Posta\t: ................................................................"):
     p = doc.add_paragraph(); p.paragraph_format.line_spacing = 1.0
     p.paragraph_format.tab_stops.add_tab_stop(Cm(4.5))
     p.add_run(satir)
 p = doc.add_paragraph(); p.paragraph_format.line_spacing = 1.0
 p.add_run("Eğitim ve Mesleki Geçmişi:").bold = True
-for satir in ("[Yıl], Samsun Üniversitesi, Mühendislik Fakültesi, " + BOLUM + " Bölümü (lisans)",
-              "[Yıl], [Lise adı]"):
+for satir in ("2023–2027, Samsun Üniversitesi, " + FAKULTE + ", " + BOLUM + " Bölümü (lisans)",
+              "......, .............................."):
     p = doc.add_paragraph(style="List Bullet"); p.paragraph_format.line_spacing = 1.0
     p.add_run(satir)
 
