@@ -977,7 +977,474 @@ def poster_4(ek=0.0, kaydet_=True):
     return kaydet_veya_olc(prs, "poster_4_once_sonra.pptx", max(a1, a2), kaydet_), 5.5
 
 
+# ================================================================ ek veriler (posterler 5-9)
+# egitim gunlugu (DQL_koridor/egitimler/ana/egitim_log.csv, 30 bolum)
+EGITIM_SURE = [295.8, 230.1, 182.4, 167.1, 161.3, 147.4, 147.2, 143.0, 132.4, 141.5, 128.0, 135.0, 126.0, 111.9,
+               114.5, 117.7, 100.5, 106.6, 107.7, 104.5, 104.2, 103.7, 104.3, 102.2, 104.1, 107.5, 100.8, 101.2,
+               105.3, 98.6]
+EGITIM_MUDAHALE = [984, 942, 760, 593, 437, 319, 277, 274, 256, 202, 152, 163, 97, 116, 107, 131, 89, 85, 121, 98,
+                   100, 86, 52, 77, 86, 95, 101, 82, 58, 59]
+# orta trafik, 7 test senaryosu: fark = kosu - Kalkanli Koridor DQN (s), Holm p
+ABLASYON = [("Yalnız bekleme ödülü", 2369.5, "0,029"),
+            ("Sade durum (ayrım ve kırmızı yaşı yok)", 1534.7, "0,165"),
+            ("Kalkansız eğitim, test kalkanı kapalı", 917.1, "0,077"),
+            ("Kalkanlı eğitim, test kalkanı kapalı", 736.0, "1,000"),
+            ("Kalkansız eğitim + ortak test kalkanı", 616.5, "0,862"),
+            ("Komşu kavşak bilgisi yok", 370.2, "1,000")]
+
+
+# ================================================================ ek cizim yardimcilari
+def cizgi_grafik(s, x, y, w, h, kategoriler, seriler, renkler, baslik=None, bicim="0", eksen_min=None,
+                 eksen_max=None, etiket=False, gosterge=True, kalinlik=4.5, isaret=9):
+    cd = CategoryChartData()
+    cd.categories = kategoriler
+    for ad, deger in seriler.items():
+        cd.add_series(ad, deger)
+    ch = s.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Cm(x), Cm(y), Cm(w), Cm(h), cd).chart
+    ch.font.size = Pt(18)
+    ch.font.name = FONT
+    ch.font.color.rgb = YAZI
+    ch.has_title = bool(baslik)
+    if baslik:
+        ch.chart_title.text_frame.text = baslik
+        r = ch.chart_title.text_frame.paragraphs[0].runs[0]
+        r.font.size = Pt(22)
+        r.font.bold = True
+    ch.has_legend = gosterge
+    if gosterge:
+        ch.legend.position = XL_LEGEND_POSITION.TOP
+        ch.legend.include_in_layout = False
+        ch.legend.font.size = Pt(18)
+    from pptx.enum.chart import XL_MARKER_STYLE
+    for seri, renk in zip(ch.plots[0].series, renkler):
+        seri.smooth = False
+        seri.format.line.color.rgb = renk
+        seri.format.line.width = Pt(kalinlik)
+        seri.marker.style = XL_MARKER_STYLE.CIRCLE
+        seri.marker.size = isaret
+        seri.marker.format.fill.solid()
+        seri.marker.format.fill.fore_color.rgb = renk
+        seri.marker.format.line.color.rgb = BEYAZ
+    if etiket:
+        p = ch.plots[0]
+        p.has_data_labels = True
+        p.data_labels.number_format = bicim
+        p.data_labels.number_format_is_linked = False
+        p.data_labels.font.size = Pt(16)
+        p.data_labels.position = XL_LABEL_POSITION.ABOVE
+    va = ch.value_axis
+    va.major_gridlines.format.line.color.rgb = RGBColor(0xE3, 0xE3, 0xE3)
+    va.format.line.fill.background()
+    va.tick_labels.font.size = Pt(17)
+    va.tick_labels.font.color.rgb = YAZI2
+    va.tick_labels.number_format = bicim
+    va.tick_labels.number_format_is_linked = False
+    if eksen_min is not None:
+        va.minimum_scale = eksen_min
+    if eksen_max is not None:
+        va.maximum_scale = eksen_max
+    ca = ch.category_axis
+    ca.tick_labels.font.size = Pt(18)
+    ca.format.line.color.rgb = ACIK_GRI
+    return ch
+
+
+def halka(s, x, y, cap, oran, renk, merkez, alt_yazi):
+    """Halka grafik: ajanin kendi karari / kalkan duzeltmesi."""
+    cd = CategoryChartData()
+    cd.categories = ["Ajanın kararı", "Kalkan düzeltmesi"]
+    cd.add_series("Karar", [100 - oran, oran])
+    ch = s.shapes.add_chart(XL_CHART_TYPE.DOUGHNUT, Cm(x), Cm(y), Cm(cap), Cm(cap), cd).chart
+    ch.has_legend = False
+    ch.has_title = False
+    plot = ch.plots[0]
+    for i, r in enumerate([renk, TURUNCU]):
+        pt = plot.series[0].points[i]
+        pt.format.fill.solid()
+        pt.format.fill.fore_color.rgb = r
+        pt.format.line.color.rgb = BEYAZ
+    hs = plot._element.find(qn("c:holeSize"))
+    if hs is not None:
+        hs.set("val", "62")
+    yazi(s, x, y + cap / 2 - 1.6, cap, 3.2, [(merkez, {"hiza": PP_ALIGN.CENTER})], boyut=36, kalin=True,
+         renk=renk, dikey=MSO_ANCHOR.MIDDLE)
+    return yazi(s, x - 1.0, y + cap + 0.2, cap + 2.0, None, [(alt_yazi, {"hiza": PP_ALIGN.CENTER})], boyut=20,
+                kalin=True).alt
+
+
+def dikey_koridor(s, x, y, h, boyut=20):
+    """Koridoru yukaridan asagi cizer: Batipark (ust) -> Engiz (alt)."""
+    yazi(s, x, y, 12, 1.2, "Batıpark", boyut=boyut + 2, kalin=True)
+    bas, son = y + 2.0, y + h - 2.0
+    ok(s, x + 1.1, bas - 0.5, x + 1.1, son + 1.0, renk=GRI, kalinlik=10)
+    adim = (son - bas) / 9
+    for i, (ad, tip) in enumerate(KAVSAK):
+        cy = bas + i * adim
+        r = 0.75
+        sek = MSO_SHAPE.OVAL if tip == "g" else MSO_SHAPE.ISOSCELES_TRIANGLE
+        kutu(s, x + 1.1 - r, cy - r, 2 * r, 2 * r, dolgu=BEYAZ, cizgi=ORTA, kalinlik=5, sekil=sek)
+        yazi(s, x + 2.4, cy - 0.7, 10.5, 1.4, f"{i + 1}. {ad}", boyut=boyut, dikey=MSO_ANCHOR.MIDDLE)
+    yazi(s, x, son + 1.2, 12, 1.2, "Engiz", boyut=boyut + 2, kalin=True)
+    return son + 2.4
+
+
+# ================================================================ POSTER 5 — iki sutun, dikey koridor
+def poster_5(ek=0.0, kaydet_=True):
+    prs, s = yeni_sunum()
+    y0 = ust_bolum(s) + ek * 0.5
+    cw = (IC_W - 2.0) / 2
+    sx = M + cw + 2.0
+    # sol sutun
+    y = bolum(s, M, y0, cw, "Özet")
+    y = yazi(s, M + 0.3, y, cw - 0.3, None, OZET, boyut=22, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt
+    y = bolum(s, M, y + KUTU_ARA + ek, cw, "Giriş")
+    y = yazi(s, M + 0.3, y, cw - 0.3, None, GIRIS, boyut=22, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt
+    y = bolum(s, M, y + KUTU_ARA + ek, cw, "Materyal ve Yöntem")
+    ky = y
+    yontem = [("Benzetim", "SUMO 1.26 + TraCI; ağ OpenStreetMap’ten"),
+              ("Ajan", "Her kavşakta Double DQN (2 × 128), 10 s’de bir faz seçimi, 5 s sarı"),
+              ("Durum", "Duran / hareketli araç, kırmızı yaşı, komşu kavşak kuyruğu"),
+              ("Ödül", "Bekleme + basınç + açlık + faz değiştirme cezası"),
+              ("Kalkan", "≥ 90 s kırmızı + bekleyen araç → o yöne yeşil"),
+              ("Test", "3 trafik profili × 10 senaryo; %95 GA, Holm")]
+    lx = M + 14.0
+    lw = M + cw - lx
+    yy = ky
+    for ad, ac in yontem:
+        yy = yazi(s, lx, yy, lw, None, [(ad, {"kalin": True, "renk": LACI, "boyut": 23}), ac], boyut=21,
+                  aralik=0, satir=1.02).alt + 1.3
+    dh = max(yy - ky, 29.0)
+    dikey_koridor(s, M + 0.3, ky, dh, boyut=19)
+    sol_alt = yazi(s, M + 0.3, ky + dh + 0.3, cw, None,
+                   "**Şekil 1.** Koridor (10,3 km): ○ göbek, △ üç yollu kavşak; her kavşakta bir ajan.",
+                   boyut=19, renk=YAZI2).alt
+    # sag sutun
+    y = bolum(s, sx, y0, cw, "Bulgular ve Tartışma")
+    y = yazi(s, sx + 0.3, y, cw - 0.3, None, BULGU, boyut=22, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt + 0.4
+    ch = grafik(s, sx, y, cw, 23.0 + ek, XL_CHART_TYPE.BAR_CLUSTERED, PROFIL,
+                {"Sabit süreli": SURE["Sabit süreli"], "Kalkanlı Koridor DQN": SURE["Kalkanlı Koridor DQN"],
+                 "Düzeltilmiş talepte eğitim": SURE["Düzeltilmiş talepte eğitim"]},
+                [ACIK_GRI, ORTA, LACI], baslik="Koridorda geçen süre (dk)", eksen_max=60, bosluk=45,
+                etiket_boyut=17, yazi_boyut=19)
+    ch.category_axis.reverse_order = True
+    y = yazi(s, sx + 0.3, y + 23.2 + ek, cw, None, "**Şekil 2.** 10 test senaryosu ortalaması; kısa çubuk daha iyi.",
+             boyut=19, renk=YAZI2).alt
+    y = yazi(s, sx + 0.3, y + 0.8, cw, None, "**Tablo 1.** Tüm araçların ortalama gecikmesi (s).", boyut=20).alt
+    tablo(s, sx, y + 0.3, cw, [["Trafik", "Sabit", "Önerilen", "Düzeltilmiş"],
+                               ["Düşük", "132,9", "47,8", "54,1"],
+                               ["Orta", "229,8", "223,5", "133,8"],
+                               ["Yüksek", "309,1", "315,3", "288,0"]], [6.0, 7.5, 9.0, cw - 22.5],
+          boyut=20, satir_h=1.6)
+    y = y + 0.3 + 6.4
+    y = bolum(s, sx, y + KUTU_ARA + ek, cw, "Sonuç ve Öneriler")
+    y = yazi(s, sx + 0.3, y, cw - 0.3, None, [
+        ("Düşük trafikte koridor %22, ağ geneli gecikme %64 azaldı.", {"madde": True}),
+        ("Doğru talep ile eğitim orta trafikte %32 kazanç sağladı.", {"madde": True}),
+        ("Sarısız geçiş ve acil duruş 0; kalkan müdahalesi %1,2–4,8.", {"madde": True}),
+        ("**Sınırlar:** " + SINIR, {"once": 10}),
+        ("**Öneri:** " + ONERI, {})], boyut=20, aralik=6, satir=1.04).alt
+    y = bolum(s, sx, y + KUTU_ARA + ek, cw, "Kaynakça")
+    sag_alt = kaynakca(s, sx + 0.3, y, cw - 0.3, None, boyut=15).alt
+    return kaydet_veya_olc(prs, "poster_5_iki_sutun.pptx", max(sol_alt, sag_alt), kaydet_), 3.5
+
+
+# ================================================================ POSTER 6 — kavsak galerisi
+def poster_6(ek=0.0, kaydet_=True):
+    prs, s = yeni_sunum()
+    y0 = ust_bolum(s) + ek * 0.5
+    cw = (IC_W - 2.0) / 2
+    sx = M + cw + 2.0
+    y = bolum(s, M, y0, cw, "Özet")
+    a1 = yazi(s, M + 0.3, y, cw - 0.3, None, OZET, boyut=21, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt
+    y = bolum(s, sx, y0, cw, "Giriş")
+    a2 = yazi(s, sx + 0.3, y, cw - 0.3, None, GIRIS, boyut=21, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt
+    # yontem: galeri
+    y = bolum(s, M, max(a1, a2) + KUTU_ARA + ek, IC_W, "Materyal ve Yöntem")
+    y = yazi(s, M + 0.3, y, IC_W - 0.3, None, YONTEM + " Ajan; duran / hareketli araçları, kırmızı süresini ve komşu "
+             "kavşak kuyruğunu görür, bekleme + basınç + açlık cezalarını en aza indirmeye çalışır; 90 s’den uzun "
+             "kırmızıyı kalkan önler.", boyut=21, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt + 0.6
+    galeri = [("Atakum Lisesi", "atakum_lisesi", "1"), ("Yeşilyurt AVM", "yesilyurt_avm", "2"),
+              ("Türkiş", "turkis", "4"), ("Yenimahalle", "yenimahalle", "7"), ("Pelitköy", "pelitkoy", "8"),
+              ("Turgut Özal", "turgut_ozal", "10")]
+    gw = (IC_W - 2 * 1.0) / 3
+    gh = gw * 450 / 800
+    for i, (ad, dosya, no) in enumerate(galeri):
+        gx = M + (i % 3) * (gw + 1.0)
+        gy = y + (i // 3) * (gh + 1.0)
+        resim(s, kirp(f"{dosya}_kavsak.png", (295, 45, 1095, 495), f"p6_{dosya}.png"), gx, gy, w=gw, h=gh)
+        kutu(s, gx, gy, gw, gh, cizgi=ACIK_GRI, kalinlik=1.5)
+        kutu(s, gx, gy + gh - 2.0, gw, 2.0, dolgu=LACI)
+        yazi(s, gx + 0.6, gy + gh - 2.0, gw - 1.2, 2.0, f"{no}. {ad}", boyut=21, kalin=True, renk=BEYAZ,
+             dikey=MSO_ANCHOR.MIDDLE)
+    y = yazi(s, M + 0.3, y + 2 * gh + 1.3, IC_W, None,
+             "**Şekil 1.** Koridordaki 10 kavşaktan altısı SUMO’da (sergi görünümü; bina şekilleri © OpenStreetMap). "
+             "Her kavşakta ayrı bir yapay zekâ ajanı ışığı yönetir.", boyut=19, renk=YAZI2).alt
+    # bulgular: cizgi grafik
+    y = bolum(s, M, y + KUTU_ARA + ek, IC_W, "Bulgular ve Tartışma")
+    lw = 40.0
+    tx = M + lw + 1.5
+    ta = yazi(s, tx, y, W - M - tx, None, [
+        ("Trafik arttıkça tüm yöntemlerde süre uzuyor; önerilen yöntem eğrisi her profilde sabit süreli ışıkların "
+         "altında kalıyor.", {}),
+        ("**Düşük:** 20,5 → 15,9 dk (Holm p = 0,001)", {"madde": True}),
+        ("**Orta:** düzeltilmiş talepte eğitim 42,8 → 29,1 dk (p = 0,002)", {"madde": True}),
+        ("**Yüksek:** 51,5 → 46,3 dk (p = 0,030)", {"madde": True}),
+        ("Yeşil dalga sabit programdan hızlı değil.", {"once": 10})], boyut=21, aralik=6, satir=1.04).alt
+    lh = max(ta - y, 15.0) + ek
+    cizgi_grafik(s, M, y - 0.4, lw, lh, [p + " trafik" for p in PROFIL],
+                 {k: SURE[k] for k in ["Sabit süreli", "Yeşil dalga", "Kalkanlı Koridor DQN",
+                                       "Düzeltilmiş talepte eğitim"]},
+                 [ACIK_GRI, GRI, ORTA, LACI], baslik="Koridorda geçen süre (dk)", bicim="0", eksen_min=10,
+                 eksen_max=55, etiket=False, isaret=13, kalinlik=6)
+    y = yazi(s, M + 0.3, y + lh - 0.2, lw, None, "**Şekil 2.** Trafik yoğunluğuna göre koridor süresi.", boyut=19,
+             renk=YAZI2).alt
+    # sonuc + kaynakca
+    y = max(y, ta) + KUTU_ARA + ek
+    sw = 33.5
+    y2 = bolum(s, M, y, sw, "Sonuç ve Öneriler")
+    b1 = yazi(s, M + 0.3, y2, sw - 0.3, None, [
+        ("Kalkanlı Koridor DQN koridoru hızlandırdı ve güvenliği korudu; başarı öğrenmeden geliyor.", {}),
+        ("**Sınırlar:** " + SINIR, {}),
+        ("**Öneri:** " + ONERI, {})], boyut=20, aralik=8, satir=1.04).alt
+    kx = M + sw + 1.5
+    y2 = bolum(s, kx, y, W - M - kx, "Kaynakça")
+    b2 = kaynakca(s, kx + 0.3, y2, W - M - kx - 0.3, None, boyut=15).alt
+    return kaydet_veya_olc(prs, "poster_6_galeri.pptx", max(b1, b2), kaydet_), 4.5
+
+
+# ================================================================ POSTER 7 — guvenlik ve bilesenler
+def poster_7(ek=0.0, kaydet_=True):
+    prs, s = yeni_sunum()
+    y0 = ust_bolum(s) + ek * 0.5
+    y = bolum(s, M, y0, IC_W, "Özet")
+    y = yazi(s, M + 0.3, y, IC_W - 0.3, None, OZET, boyut=B, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt
+    cw = (IC_W - 2.0) / 2
+    sx = M + cw + 2.0
+    yb = y + KUTU_ARA + ek
+    y = bolum(s, M, yb, cw, "Giriş")
+    a1 = yazi(s, M + 0.3, y, cw - 0.3, None, GIRIS, boyut=21, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt
+    y = bolum(s, sx, yb, cw, "Materyal ve Yöntem")
+    y = yazi(s, sx + 0.3, y, cw - 0.3, None, YONTEM, boyut=21, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt + 0.5
+    y = yazi(s, sx + 0.3, y, cw, None, "Kuralların öncelik sırası", boyut=23, kalin=True, renk=LACI).alt + 0.3
+    kurallar = ["Sarı kesilmez; sarı bitince hedef yeşile geçilir",
+                "Asgari yeşil (20 s) kalkandan önce gelir",
+                "Kararlar 10 s’lik anlarda verilir",
+                "Kalkan: ≥ 90 s kırmızı + bekleyen araç → en uzun kırmızıya yeşil"]
+    for i, k in enumerate(kurallar):
+        d = kutu(s, sx + 0.3, y, 1.7, 1.7, dolgu=LACI, sekil=MSO_SHAPE.OVAL)
+        tf = d.text_frame
+        tf.margin_left = tf.margin_right = 0
+        tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        tf.paragraphs[0].alignment = PP_ALIGN.CENTER
+        _runlar(tf.paragraphs[0], str(i + 1), 22, BEYAZ, True, FONT)
+        h = olc(k, cw - 3.0, 20, 1.03)
+        yazi(s, sx + 2.5, y + max(0, (1.7 - h) / 2), cw - 2.8, h, k, boyut=20, satir=1.03)
+        y += max(1.7, h) + 0.5
+    a2 = y - 0.5
+    # kontrol dongusu tam genislik
+    y = max(a1, a2) + 1.0
+    y = dongu_semasi(s, M + 0.5, y + 1.9, IC_W - 1.0, kutu_h=3.6)
+    y = yazi(s, M + 0.3, y - 0.3, IC_W, None, "**Şekil 1.** Kalkan, ajanın önerdiği eylemi denetler; ajan "
+             "uygulanan eylemden öğrenir.", boyut=19, renk=YAZI2).alt
+    # bulgular
+    y = bolum(s, M, y + KUTU_ARA + ek, IC_W, "Bulgular ve Tartışma")
+    kartlar = [("36/36", "otomatik güvenlik testi geçti", YESIL), ("524", "kalkan tetiklenmesi; çatışma ve temas 0", LACI),
+               ("35 s", "tetikten yeşile en uzun süre", ORTA), ("%1,2–4,8", "önerilen yöntemde kalkan müdahalesi", LACI)]
+    kw = (IC_W - 3 * 1.0) / 4
+    for i, (sayi, ac, renk) in enumerate(kartlar):
+        sayi_kart(s, M + i * (kw + 1.0), y, kw, 7.0, sayi, ac, renk=renk, sayi_boyut=64 if len(sayi) < 6 else 50,
+                  acik_boyut=20)
+    y += 7.8
+    bw = 40.0
+    tx = M + bw + 1.5
+    ta = yazi(s, tx, y, W - M - tx, None, [
+        ("Her satırda önerilen yöntemden tek bir parça çıkarılıp yeniden eğitildi (orta trafik).", {}),
+        ("Holm düzeltmesinden sonra anlamlı kalan tek fark **yalnız bekleme ödülü**: basınç ve açlık cezaları "
+         "belirgin katkı sağlıyor.", {}),
+        ("Ortak test kalkanıyla kalkanlı / kalkansız eğitim farkı gösterilemedi.", {})],
+        boyut=21, aralik=10, satir=1.04).alt
+    bh = max(ta - y, 14.0) + ek
+    ch = grafik(s, M, y - 0.3, bw, bh, XL_CHART_TYPE.BAR_CLUSTERED, [a for a, _, _ in ABLASYON],
+                {"Fark (s)": [d for _, d, _ in ABLASYON]}, [ACIKM], baslik="Parça çıkarılınca süre ne kadar uzuyor? (s)",
+                bicim="+#,##0", eksen_max=2800, bosluk=40, etiket_boyut=18, yazi_boyut=18, gosterge=False)
+    ch.category_axis.reverse_order = True
+    nokta = ch.plots[0].series[0].points[0]
+    nokta.format.fill.solid()
+    nokta.format.fill.fore_color.rgb = LACI
+    y = yazi(s, M + 0.3, y + bh, bw, None, "**Şekil 2.** Ablasyon: önerilen yönteme göre fark, 7 test senaryosu.",
+             boyut=19, renk=YAZI2).alt
+    # sonuc + kaynakca
+    y = max(y, ta) + KUTU_ARA + ek
+    sw = 33.5
+    y2 = bolum(s, M, y, sw, "Sonuç ve Öneriler")
+    b1 = yazi(s, M + 0.3, y2, sw - 0.3, None, [
+        ("Güvenlik kuralları hiç ihlal edilmedi; kalkana bağımlılık düşük.", {"madde": True}),
+        ("Birleşik ödül, başarının en önemli parçası.", {"madde": True}),
+        ("**Sınırlar:** Testler kuralın simülasyondaki davranışını doğrular; gerçek trafik güvenliği garantisi "
+         "değildir. " + SINIR, {"once": 8}),
+        ("**Öneri:** " + ONERI, {})], boyut=20, aralik=6, satir=1.04).alt
+    kx = M + sw + 1.5
+    y2 = bolum(s, kx, y, W - M - kx, "Kaynakça")
+    b2 = kaynakca(s, kx + 0.3, y2, W - M - kx - 0.3, None, boyut=15).alt
+    return kaydet_veya_olc(prs, "poster_7_guvenlik.pptx", max(b1, b2), kaydet_), 4.5
+
+
+# ================================================================ POSTER 8 — ogrenme sureci
+def poster_8(ek=0.0, kaydet_=True):
+    prs, s = yeni_sunum()
+    y0 = ust_bolum(s) + ek * 0.5
+    cw = (IC_W - 2.0) / 2
+    sx = M + cw + 2.0
+    y = bolum(s, M, y0, cw, "Özet")
+    a1 = yazi(s, M + 0.3, y, cw - 0.3, None, OZET, boyut=21, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt
+    y = bolum(s, sx, y0, cw, "Giriş")
+    a2 = yazi(s, sx + 0.3, y, cw - 0.3, None, GIRIS, boyut=21, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt
+    # yontem: ok zinciri
+    y = bolum(s, M, max(a1, a2) + KUTU_ARA + ek, IC_W, "Materyal ve Yöntem")
+    y = yazi(s, M + 0.3, y, IC_W - 0.3, None, YONTEM, boyut=21, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt + 0.8
+    adimlar = [("Ağ", "OSM → SUMO"), ("Talep", "3 profil"), ("Durum", "duran / hareketli, kırmızı yaşı, komşu"),
+               ("Ödül", "bekleme + basınç + açlık"), ("Kalkanlı eğitim", "10 ajan, 30 bölüm"),
+               ("Final test", "10 senaryo, %95 GA")]
+    renk = [RGBColor(0x9C, 0xCB, 0xEA), RGBColor(0x7A, 0xB6, 0xDF), ACIKM, ORTA, RGBColor(0x2C, 0x70, 0xA8), LACI]
+    n = len(adimlar)
+    aw = (IC_W + 1.2 * (n - 1)) / n
+    for i, (ad, ac) in enumerate(adimlar):
+        ax = M + i * (aw - 1.2)
+        sek = MSO_SHAPE.PENTAGON if i == 0 else MSO_SHAPE.CHEVRON
+        k = kutu(s, ax, y, aw, 3.4, dolgu=renk[i], sekil=sek)
+        k.adjustments[0] = 0.35
+        yazi(s, ax + (1.3 if i else 0.5), y, aw - 2.6, 3.4, [(ad, {"hiza": PP_ALIGN.CENTER})], boyut=21, kalin=True,
+             renk=YAZI if i < 2 else BEYAZ, dikey=MSO_ANCHOR.MIDDLE)
+        yazi(s, ax + 0.6, y + 3.7, aw - 1.8, 2.6, [(ac, {"hiza": PP_ALIGN.CENTER})], boyut=19, renk=YAZI2, satir=1.0)
+    y = yazi(s, M + 0.3, y + 6.3, IC_W, None, "**Şekil 1.** Çalışmanın adımları.", boyut=19, renk=YAZI2).alt
+    # bulgular: ogrenme egrileri
+    y = bolum(s, M, y + KUTU_ARA + ek, IC_W, "Bulgular ve Tartışma")
+    y = yazi(s, M + 0.3, y, IC_W - 0.3, None,
+             "Eğitim boyunca ajanlar hem trafiği hızlandırmayı hem de kurala gerek bırakmamayı öğrendi: 30 bölümde "
+             "ortalama seyahat süresi **296 s’den 99 s’ye**, kalkanın düzeltmesi **984’ten 59’a** indi.",
+             boyut=B, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt + 0.4
+    gw2 = (IC_W - 1.5) / 2
+    gh = 14.0 + ek
+    kat = [str(i) if i in (1, 5, 10, 15, 20, 25, 30) else " " * (i % 7 + 1) for i in range(1, 31)]
+    cizgi_grafik(s, M, y, gw2, gh, kat, {"Seyahat süresi (s)": EGITIM_SURE}, [ORTA],
+                 baslik="Ortalama seyahat süresi (s)", eksen_min=0, eksen_max=320, gosterge=False, kalinlik=4,
+                 isaret=7)
+    cizgi_grafik(s, M + gw2 + 1.5, y, gw2, gh, kat, {"Kalkan düzeltmesi": EGITIM_MUDAHALE}, [TURUNCU],
+                 baslik="Kalkan düzeltmesi (bölüm başına)", eksen_min=0, eksen_max=1000, gosterge=False,
+                 kalinlik=4, isaret=7)
+    y = yazi(s, M + 0.3, y + gh + 0.2, IC_W, None, "**Şekil 2.** Öğrenme eğrileri; yatay eksen: eğitim bölümü "
+             "(19.000 s’lik simülasyon).", boyut=19, renk=YAZI2).alt
+    y = yazi(s, M + 0.3, y + 0.9, IC_W, None, "**Tablo 1.** Final test: koridorda geçen süre (dk), eğitimden ayrı "
+             "10 senaryo.", boyut=20).alt
+    tablo(s, M, y + 0.3, IC_W, [["Trafik", "Sabit süreli", "Yeşil dalga", "Kalkanlı Koridor DQN",
+                                 "Düzeltilmiş talepte eğitim"],
+                                ["Düşük", "20,5", "23,7", "**15,9**", "19,8"],
+                                ["Orta", "42,8", "44,1", "38,7", "**29,1**"],
+                                ["Yüksek", "51,5", "51,7", "**46,0**", "46,3"]],
+          [9.0, 11.0, 11.0, 17.0, IC_W - 48.0], boyut=20, satir_h=1.45)
+    y = y + 0.3 + 5.8
+    # sonuc + kaynakca
+    y = y + KUTU_ARA + ek
+    sw = 33.5
+    y2 = bolum(s, M, y, sw, "Sonuç ve Öneriler")
+    b1 = yazi(s, M + 0.3, y2, sw - 0.3, None, [
+        ("Ajanlar güvenliği kuralla birlikte öğrendi; eğitim sonunda kalkana neredeyse gerek kalmadı.",
+         {"madde": True}),
+        ("Düşük trafikte %22, doğru talep ile eğitimde orta trafikte %32 kazanç.", {"madde": True}),
+        ("**Sınırlar:** " + SINIR, {"once": 8}),
+        ("**Öneri:** " + ONERI, {})], boyut=20, aralik=6, satir=1.04).alt
+    kx = M + sw + 1.5
+    y2 = bolum(s, kx, y, W - M - kx, "Kaynakça")
+    b2 = kaynakca(s, kx + 0.3, y2, W - M - kx - 0.3, None, boyut=15).alt
+    return kaydet_veya_olc(prs, "poster_8_ogrenme.pptx", max(b1, b2), kaydet_), 4.5
+
+
+# ================================================================ POSTER 9 — buyuk mesaj
+def poster_9(ek=0.0, kaydet_=True):
+    prs, s = yeni_sunum()
+    y0 = ust_bolum(s) + ek * 0.3
+    # ana mesaj seridi
+    hh = 14.8
+    kutu(s, M, y0, IC_W, hh, dolgu=BUZ, sekil=MSO_SHAPE.ROUNDED_RECTANGLE, yuvarlak=0.05)
+    rw = 27.0
+    rh = hh - 2.6
+    resim(s, kirp("turgut_ozal_kavsak.png", (395, 60, 1195, 60 + int(800 * rh / rw)), "p9_turgut.png"),
+          W - M - rw - 1.0, y0 + 1.0, w=rw, h=rh)
+    yazi(s, M + 1.2, y0 + 1.0, 30, 4.2, "%22", boyut=80, kalin=True, renk=LACI)
+    yazi(s, M + 1.2, y0 + 5.3, 30, None, [
+        ("daha kısa koridor süresi", {"boyut": 30, "kalin": True, "renk": LACI}),
+        ("Düşük trafikte 20,5 → 15,9 dk (Holm p = 0,001)", {"boyut": 21})], aralik=6, satir=1.05)
+    for i, (sayi, ac) in enumerate([("%32", "orta trafikte kazanç*"), ("0", "acil duruş"),
+                                    ("10", "kavşakta ajan")]):
+        mx = M + 1.2 + i * 10.6
+        kutu(s, mx, y0 + 8.6, 9.8, 4.4, dolgu=BEYAZ, sekil=MSO_SHAPE.ROUNDED_RECTANGLE, yuvarlak=0.12)
+        yazi(s, mx + 0.6, y0 + 8.8, 8.8, 2.4, sayi, boyut=48, kalin=True, renk=ORTA, dikey=MSO_ANCHOR.MIDDLE)
+        yazi(s, mx + 0.6, y0 + 11.3, 8.8, 1.4, ac, boyut=19)
+    yazi(s, W - M - rw - 1.0, y0 + hh - 0.95, rw, 0.9, "Sağda: Turgut Özal kavşağı (SUMO)   * düzeltilmiş talepte "
+         "eğitim", boyut=15, renk=YAZI2)
+    y = y0 + hh + KUTU_ARA + ek
+    y = bolum(s, M, y, IC_W, "Özet")
+    y = yazi(s, M + 0.3, y, IC_W - 0.3, None, OZET, boyut=B, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt
+    cw = (IC_W - 2.0) / 2
+    sx = M + cw + 2.0
+    yb = y + KUTU_ARA + ek
+    y = bolum(s, M, yb, cw, "Giriş")
+    a1 = yazi(s, M + 0.3, y, cw - 0.3, None, GIRIS, boyut=21, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt
+    y = bolum(s, sx, yb, cw, "Materyal ve Yöntem")
+    y = yazi(s, sx + 0.3, y, cw - 0.3, None, YONTEM, boyut=21, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt + 0.5
+    for ad, ac in [("Durum", "duran / hareketli araç, kırmızı yaşı, komşu kuyruk"),
+                   ("Ödül", "bekleme + basınç + açlık + faz değiştirme"),
+                   ("Kalkan", "≥ 90 s kırmızı + bekleyen araç → yeşil")]:
+        kutu(s, sx, y, cw, 2.2, dolgu=BUZ, sekil=MSO_SHAPE.ROUNDED_RECTANGLE, yuvarlak=0.3)
+        yazi(s, sx + 0.8, y, 6.0, 2.2, ad, boyut=22, kalin=True, renk=LACI, dikey=MSO_ANCHOR.MIDDLE)
+        yazi(s, sx + 6.8, y, cw - 7.4, 2.2, ac, boyut=20, dikey=MSO_ANCHOR.MIDDLE)
+        y += 2.6
+    a2 = y - 0.4
+    # bulgular: halkalar
+    y = bolum(s, M, max(a1, a2) + KUTU_ARA + ek, IC_W, "Bulgular ve Tartışma")
+    y = yazi(s, M + 0.3, y, IC_W - 0.3, None,
+             "Kararların büyük çoğunluğunu ajanın kendisi veriyor; kalkan yalnız küçük bir kısmını düzeltiyor. "
+             "Öğrenmesiz “yalnız kural” yöntemi ise kararların %14–15’ini düzeltmek zorunda kaldı ve en yavaş "
+             "yöntem oldu.", boyut=B, satir=1.05, hiza=PP_ALIGN.JUSTIFY).alt + 0.6
+    cap = 10.0
+    hw = 3 * cap + 2 * 3.0
+    alt = y
+    for i, (profil, oran) in enumerate(zip(PROFIL, MUDAHALE["Kalkanlı Koridor DQN"])):
+        hx = M + 1.0 + i * (cap + 3.0)
+        alt = halka(s, hx, y, cap, oran, LACI, f"%{100 - oran:.1f}".replace(".", ","), f"{profil} trafik")
+    lx = M + hw + 2.5
+    lw_ = W - M - lx
+    yazi(s, lx, y, lw_, None, "**Tablo 1.** Koridorda geçen süre (dk).", boyut=20)
+    tablo(s, lx, y + 1.3, lw_, [["Trafik", "Sabit", "Önerilen"],
+                               ["Düşük", "20,5", "15,9"],
+                               ["Orta*", "42,8", "29,1"],
+                               ["Yüksek*", "51,5", "46,3"]], [lw_ - 13.0, 6.0, 7.0], boyut=20, satir_h=1.45)
+    ta = yazi(s, lx, y + 1.3 + 5.8 + 0.3, lw_, None, "* düzeltilmiş talepte eğitim (3 model ort.)", boyut=18,
+              renk=YAZI2).alt
+    y = yazi(s, M + 0.3, max(alt, ta) + 0.3, IC_W, None,
+             "**Şekil 1.** Önerilen yöntemde ajanın kendi kararı (mavi) ve kalkan düzeltmesi (turuncu); 10 test "
+             "senaryosu.", boyut=19, renk=YAZI2).alt
+    # sonuc + kaynakca
+    y = y + KUTU_ARA + ek
+    sw = 33.5
+    y2 = bolum(s, M, y, sw, "Sonuç ve Öneriler")
+    b1 = yazi(s, M + 0.3, y2, sw - 0.3, None, [
+        ("Hız kazancı kurala değil, ajanın öğrendiği davranışa dayanıyor.", {"madde": True}),
+        ("Doğru talep ile eğitim orta trafikte %32 kazanç sağladı.", {"madde": True}),
+        ("**Sınırlar:** " + SINIR, {"once": 8}),
+        ("**Öneri:** " + ONERI, {})], boyut=20, aralik=6, satir=1.04).alt
+    kx = M + sw + 1.5
+    y2 = bolum(s, kx, y, W - M - kx, "Kaynakça")
+    b2 = kaynakca(s, kx + 0.3, y2, W - M - kx - 0.3, None, boyut=15).alt
+    return kaydet_veya_olc(prs, "poster_9_buyuk_mesaj.pptx", max(b1, b2), kaydet_), 4.3
+
+
+TUM = (poster_1, poster_2, poster_3, poster_4, poster_5, poster_6, poster_7, poster_8, poster_9)
+
 if __name__ == "__main__":
-    for f in (poster_1, poster_2, poster_3, poster_4):
+    import sys
+    secim = [int(a) for a in sys.argv[1:]] or range(1, len(TUM) + 1)
+    for i in secim:
+        f = TUM[i - 1]
         print(f.__name__, "olcum alti:", round(f(0.0, False)[0], 1))
         doldur(f)
