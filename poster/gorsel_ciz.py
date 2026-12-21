@@ -491,7 +491,7 @@ if __name__ == "__main__":
     hedef = sys.argv[1:] or ["gobek", "uc_yol", "koridor", "koridor_dikey"]
     if "gobek" in hedef:
         x, y = kv["yenimahalle_kavsak"]
-        yakin_cekim("gobek.png", x, y + 8, 150, 2000, 1500, 0, adalar=[(x - 1, y + 1, 13.6)])
+        yakin_cekim("gobek.png", x, y + 6, 185, 2400, 1800, 0, adalar=[(x - 1, y + 1, 13.6)])
     if "uc_yol" in hedef:
         x, y = kv["turkis_kavsak"]
         yakin_cekim("uc_yol.png", x + 3, y - 12, 165, 2000, 1500, 27)
