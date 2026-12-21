@@ -369,7 +369,7 @@ def poster_m2u():
 # ================================================================== M2e) ornek postere benzer esnek tasarim
 KPI = [("%22", "düşük trafikte daha kısa koridor süresi"),
        ("%32", "orta trafikte kazanç (düzeltilmiş eğitimle)"),
-       ("0", "sarısız geçiş ve acil duruş"),
+       ("%11", "yüksek trafikte daha kısa koridor süresi"),
        ("10", "ışıklı kavşakta 10 öğrenen ajan")]
 
 
@@ -436,14 +436,14 @@ class EsnekPoster(NumaraliPoster):
                 kk.line.color.rgb = RGBColor.from_string(s2.BANT)
                 kk.line.width = Pt(1.5)
                 kk.shadow.inherit = False
-                renk_s, renk_a = ("E07B1F" if i == 2 else s2.LACI), "333333"
+                renk_s, renk_a = s2.LACI, "333333"
             else:
                 if i:
                     c = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Emu(int(x * CM)), Emu(int((y + 0.5) * CM)),
                                                Emu(int(x * CM)), Emu(int((y + h - 0.5) * CM)))
                     c.line.color.rgb = RGBColor(0x5F, 0x8F, 0xBF)
                     c.line.width = Pt(1)
-                renk_s, renk_a = ("F28C28" if i == 2 else "FFFFFF"), "DCE8F4"
+                renk_s, renk_a = "FFFFFF", "DCE8F4"
             for yy, hh, metin, pt, kalin, renk in ((y + 0.15, 1.75, sayi, 44, True, renk_s),
                                                     (y + 1.9, 1.65, ac, 18, False, renk_a)):
                 kt = s.shapes.add_textbox(Emu(int((x + 0.2) * CM)), Emu(int(yy * CM)), Emu(int((hw - 0.4) * CM)),
