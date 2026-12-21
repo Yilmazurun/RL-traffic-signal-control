@@ -74,7 +74,7 @@ def poster_l():
 
 
 # ================================================================== M) satir satir, egitim egrileri
-def poster_m(sinif=KucukPoster, ad="poster_M_satir_duzeni.pptx"):
+def poster_m(sinif=KucukPoster, ad="poster_M_satir_duzeni.pptx", cerceve=False):
     """Satirlar: Ozet | Giris; Yontem | koridor; Bulgular (metin + egitim egrileri | grafik + tablo);
     kavsak bandi (yazi sagda); Sonuc | Tesekkur/Kaynakca."""
     p = sinif()
@@ -85,7 +85,7 @@ def poster_m(sinif=KucukPoster, ad="poster_M_satir_duzeni.pptx"):
     lw = 16.0
     rx, rw = X0 + lw + 1.0, TW - lw - 1.0
     a = bolum(p, X0, y, lw, "Materyal ve Yöntem", YONTEM)
-    b = koridor(p, rx, y + 0.1, rw, cerceve=False)
+    b = koridor(p, rx, y if cerceve else y + 0.1, rw, cerceve=cerceve)
     y = p.baslik(X0, max(a, b), TW, "Bulgular ve Tartışma")
     a = p.metin(xs[0] + 0.3, y, cw - 0.3, BULGU)
     a = egitim_cifti(p, xs[0], a, cw, h=5.8)
@@ -192,7 +192,7 @@ class NumaraliPoster(KucukPoster):
 
 
 def poster_m2():
-    return poster_m(NumaraliPoster, "poster_M2_numarali_basliklar.pptx")
+    return poster_m(NumaraliPoster, "poster_M2_numarali_basliklar.pptx", cerceve=True)
 
 
 if __name__ == "__main__":
