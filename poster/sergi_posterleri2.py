@@ -94,6 +94,7 @@ class KucukPoster(sp.Poster):
         super().__init__()
         self.tablo_xml = copy.deepcopy(sd.sekil(self.s, "Table 51")._element)
         self.tablolar = 0
+        self.tesekkur = TESEKKUR
 
     # -------------------------------------------------------------- bolum basligi (25 pt, sekil oranli)
     def baslik(self, x, y, w, metin):
@@ -220,7 +221,7 @@ class KucukPoster(sp.Poster):
         for ser, rk in zip(pl.series, sd.GRAFIK_RENK):
             ser.format.fill.solid()
             ser.format.fill.fore_color.rgb = RGBColor.from_string(rk)
-        self._eksen(ch, 60, 20)
+        self._eksen(ch, 60, 30 if h < 7.9 else 20)
         return y + h
 
     def egitim_grafik(self, x, y, w, h, tur="seyahat"):
@@ -254,6 +255,10 @@ class KucukPoster(sp.Poster):
         ser.marker.format.fill.solid()
         ser.marker.format.fill.fore_color.rgb = RGBColor.from_string(renk)
         ser.marker.format.line.color.rgb = RGBColor.from_string(renk)
+        if h < 5.0:  # cok kisa grafikte yalniz 0 ve tepe
+            vb = vmax
+        elif h < 6.0:  # kisa grafikte eksen yazilari ust uste binmesin
+            vb *= 2
         self._eksen(ch, vmax, vb)
         ca = ch.category_axis
         ca.tick_label_position  # noqa
@@ -270,7 +275,7 @@ class KucukPoster(sp.Poster):
     # -------------------------------------------------------------- Tesekkur + Kaynakca (18 / 25 / 15 pt)
     def tesekkur_kaynakca(self, x, y, w, h=None, kaynak_pt=KPT):
         ic = w - 0.9
-        n_t = sd.satir_say(TESEKKUR, PT, ic)
+        n_t = sd.satir_say(self.tesekkur, PT, ic)
         n_k = sum(sd.satir_say(k, kaynak_pt, ic) for k in KAYNAKCA)
         gerek = 0.3 + 1.2 + n_t * SATIR + 0.25 + 1.2 + n_k * kaynak_pt * 1.15 / 72 * 2.54 + 0.4
         h = max(h or 0, gerek)
@@ -280,7 +285,7 @@ class KucukPoster(sp.Poster):
         sd.konum(tb, x=x + 0.45, y=y + 0.3)
         yy = y + 0.3 + 1.2
         tb = self._kopya("TextBox 100")
-        sd.yaz(tb, [TESEKKUR], hiza="l", boyut=PT, lnspc=LN)
+        sd.yaz(tb, [self.tesekkur], hiza="l", boyut=PT, lnspc=LN)
         sd.konum(tb, x=x + 0.45, y=yy, w=ic, h=n_t * SATIR)
         yy += n_t * SATIR + 0.25
         tb = self._kopya("TextBox 95")
@@ -295,7 +300,7 @@ class KucukPoster(sp.Poster):
     def tesekkur_kaynakca_yatay(self, x, y, w, kaynak_pt=KPT, tw=11.0):
         kx = x + tw + 1.0
         kw = x + w - kx - 0.45
-        n_t = sd.satir_say(TESEKKUR, PT, tw)
+        n_t = sd.satir_say(self.tesekkur, PT, tw)
         n_k = sum(sd.satir_say(k, kaynak_pt, kw) for k in KAYNAKCA)
         h = 0.3 + 1.2 + max(n_t * SATIR, n_k * kaynak_pt * 1.15 / 72 * 2.54) + 0.4
         self.kutu(x, y, w, h, dolgu="FFFFFF", cizgi=LACI, yuvarlak=0.06)
@@ -304,7 +309,7 @@ class KucukPoster(sp.Poster):
             sd.yaz(tb, [f"**{ad}**"], boyut=BPT, lnspc=BPT * 1.2)
             sd.konum(tb, x=bx, y=y + 0.3)
         tb = self._kopya("TextBox 100")
-        sd.yaz(tb, [TESEKKUR], hiza="l", boyut=PT, lnspc=LN)
+        sd.yaz(tb, [self.tesekkur], hiza="l", boyut=PT, lnspc=LN)
         sd.konum(tb, x=x + 0.45, y=y + 1.5, w=tw, h=n_t * SATIR)
         tb = self._kopya("TextBox 98")
         sd.yaz(tb, KAYNAKCA, boyut=kaynak_pt, lnspc=kaynak_pt * 1.15, hiza="l")
@@ -346,7 +351,7 @@ X0, X1, TW, UST = sp.X0, sp.X1, sp.TW, 10.6
 KOR_ORAN, DIK_ORAN = sp.KOR_ORAN, sp.DIK_ORAN
 
 
-def kavsak_bandi(p, x, y, w, oran=0.66, yazi_sag=None):
+def kavsak_bandi(p, x, y, w, oran=0.66, yazi_sag=None, yazi=KAVSAK_YAZI):
     if yazi_sag:
         iw = (w - 1.8 - yazi_sag) / 2
     else:
@@ -359,9 +364,9 @@ def kavsak_bandi(p, x, y, w, oran=0.66, yazi_sag=None):
     p.harf(x + 1.25 + iw, y + 0.75, "b")
     if yazi_sag:
         tx = x + 1.5 + 2 * iw + 0.3
-        p.sekil_yazi(tx, y + 0.6, x + w - tx - 0.5, KAVSAK_YAZI)
+        p.sekil_yazi(tx, y + 0.6, x + w - tx - 0.5, yazi)
         return y + ih + 1.0 + 0.35
-    return p.sekil_yazi(x + 0.2, y + ih + 1.25, w - 0.2, KAVSAK_YAZI)
+    return p.sekil_yazi(x + 0.2, y + ih + 1.25, w - 0.2, yazi)
 
 
 def kavsak_dikey(p, x, y, w, oran=0.66):

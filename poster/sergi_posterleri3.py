@@ -14,6 +14,19 @@ from sergi_posterleri2 import (KucukPoster, X0, X1, TW, UST, DIK_ORAN, OZET, GIR
 
 AKIS_W, AKIS_H = 21.42, 4.06
 
+# M'li posterler: OSM atfi (ODbL) ve uzun tesekkur
+OSM = " ©\u00a0OpenStreetMap katkıcıları."
+KORIDOR_OSM = s2.KORIDOR_YAZI + OSM
+KAVSAK_OSM = s2.KAVSAK_YAZI + OSM
+TESEKKUR_M = ("Projenin her aşamasında yol gösteren danışmanım Dr. Öğr. Üyesi Alper Talha KARADENİZ’e "
+              "teşekkür ederim.")
+
+
+def m_poster(sinif=KucukPoster, **k):
+    p = sinif(**k)
+    p.tesekkur = TESEKKUR_M
+    return p
+
 
 def akis_blok(p, x, y, w, olcek=1.0):
     """Sablon akisi + altinda sekil yazisi."""
@@ -74,10 +87,10 @@ def poster_l():
 
 
 # ================================================================== M) satir satir, egitim egrileri
-def poster_m(sinif=KucukPoster, ad="poster_M_satir_duzeni.pptx", cerceve=False):
+def poster_m():
     """Satirlar: Ozet | Giris; Yontem | koridor; Bulgular (metin + egitim egrileri | grafik + tablo);
     kavsak bandi (yazi sagda); Sonuc | Tesekkur/Kaynakca."""
-    p = sinif()
+    p = m_poster()
     xs, cw = s2.sutunlar(2, ara=1.0)
     a = bolum(p, xs[0], UST, cw, "Özet", OZET)
     b = bolum(p, xs[1], UST, cw, "Giriş", GIRIS)
@@ -85,19 +98,19 @@ def poster_m(sinif=KucukPoster, ad="poster_M_satir_duzeni.pptx", cerceve=False):
     lw = 16.0
     rx, rw = X0 + lw + 1.0, TW - lw - 1.0
     a = bolum(p, X0, y, lw, "Materyal ve Yöntem", YONTEM)
-    b = koridor(p, rx, y if cerceve else y + 0.1, rw, cerceve=cerceve)
+    b = koridor(p, rx, y + 0.1, rw, cerceve=False, yazi=KORIDOR_OSM)
     y = p.baslik(X0, max(a, b), TW, "Bulgular ve Tartışma")
     a = p.metin(xs[0] + 0.3, y, cw - 0.3, BULGU)
     a = egitim_cifti(p, xs[0], a, cw, h=5.8)
     b = p.grafik(xs[1], y - 0.2, cw, 8.0) + 0.2
     b = tablo1(p, xs[1], b, cw)
     y = max(a, b)
-    y = kavsak_bandi(p, X0, y, TW, oran=0.44, yazi_sag=11.0)
+    y = kavsak_bandi(p, X0, y, TW, oran=0.44, yazi_sag=11.0, yazi=KAVSAK_OSM)
     lw3 = 17.6
     a = bolum(p, X0, y, lw3, "Sonuç ve Öneriler", SONUC)
     b = p.tesekkur_kaynakca(X0 + lw3 + 0.8, y + 0.1, TW - lw3 - 0.8, kaynak_pt=14)
     p.kontrol("alt", max(a, b))
-    return son(p, ad)
+    return son(p, "poster_M_satir_duzeni.pptx")
 
 
 # ================================================================== N) sagda dikey koridor seridi
@@ -155,11 +168,23 @@ def poster_o():
 
 # ================================================================== M2) M, numarali kucuk basliklarla
 class NumaraliPoster(KucukPoster):
-    """Bolum basligi: lacivert dolu daire icinde numara + yaninda lacivert kalin baslik (25 pt), hap yok."""
+    """Bolum basligi: lacivert dolu daire icinde numara + yaninda lacivert kalin baslik (25 pt), hap yok.
+    cizgi=True ise numaradan sutun sonuna ince alt cizgi."""
 
-    def __init__(self):
+    def __init__(self, cizgi=False):
         super().__init__()
         self.bolum_no = 0
+        self.cizgi = cizgi
+
+    def ayrac(self, x, y, w, renk=None, kalinlik=1.5):
+        from pptx.dml.color import RGBColor
+        from pptx.enum.shapes import MSO_CONNECTOR
+        from pptx.util import Emu, Pt
+        CM = sp.CM
+        c = self.s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Emu(int(x * CM)), Emu(int(y * CM)),
+                                        Emu(int((x + w) * CM)), Emu(int(y * CM)))
+        c.line.color.rgb = RGBColor.from_string(renk or s2.LACI)
+        c.line.width = Pt(kalinlik)
 
     def baslik(self, x, y, w, metin):
         from pptx.dml.color import RGBColor
@@ -169,6 +194,8 @@ class NumaraliPoster(KucukPoster):
         CM = sp.CM
         self.bolum_no += 1
         d = 1.45
+        if self.cizgi:
+            self.ayrac(x + d / 2, y + d - 0.08, w - d / 2, renk=s2.BANT, kalinlik=2.25)
         k = self.s.shapes.add_shape(MSO_SHAPE.OVAL, Emu(int(x * CM)), Emu(int(y * CM)), Emu(int(d * CM)),
                                     Emu(int(d * CM)))
         k.fill.solid()
@@ -191,12 +218,130 @@ class NumaraliPoster(KucukPoster):
         return y + d + 0.3
 
 
+def _m2(p, ad, satir_ayrac=False, izgara=False, ust=UST, eh=None, gh=None, oran=None):
+    """M duzeni; Yontem basligi tam genislik, koridor bu basligin altinda (cerceveli)."""
+    xs, cw = s2.sutunlar(2, ara=1.0)
+
+    def ayir(y):
+        if satir_ayrac:
+            p.ayrac(X0, y - 0.05, TW, renk=s2.BANT, kalinlik=1.5)
+            return y + 0.15
+        return y
+
+    a = bolum(p, xs[0], ust, cw, "Özet", OZET)
+    b = bolum(p, xs[1], ust, cw, "Giriş", GIRIS)
+    y = ayir(max(a, b))
+    lw = 16.0
+    rx, rw = X0 + lw + 1.0, TW - lw - 1.0
+    if izgara:
+        # 2x2: Yontem Ozet sutununda, Sekil 1 Giris sutununda (ustu baslikla hizali)
+        a = bolum(p, xs[0], y, cw, "Materyal ve Yöntem", YONTEM)
+        b = koridor(p, xs[1], y + 0.15, cw, cerceve=False, yazi=KORIDOR_OSM)
+    else:
+        y = p.baslik(X0, y, TW, "Materyal ve Yöntem")
+        a = p.metin(X0 + 0.3, y, lw - 0.3, YONTEM)
+        b = koridor(p, rx, y + 0.15, rw, cerceve=False, yazi=KORIDOR_OSM)
+    y = ayir(max(a, b))
+    y = p.baslik(X0, y, TW, "Bulgular ve Tartışma")
+    a = p.metin(xs[0] + 0.3, y, cw - 0.3, BULGU)
+    a = egitim_cifti(p, xs[0], a, cw, h=eh or (5.8 if izgara else 4.8))
+    b = p.grafik(xs[1], y - 0.2, cw, gh or (8.0 if izgara else 7.2)) + 0.2
+    b = tablo1(p, xs[1], b, cw)
+    y = max(a, b)
+    y = kavsak_bandi(p, X0, y, TW, oran=oran or (0.44 if izgara else 0.40), yazi_sag=11.0, yazi=KAVSAK_OSM)
+    lw3 = 17.0
+    a = bolum(p, X0, y, lw3, "Sonuç ve Öneriler", SONUC)
+    b = p.tesekkur_kaynakca(X0 + lw3 + 0.8, y + 0.1, TW - lw3 - 0.8, kaynak_pt=14)
+    p.kontrol("alt", max(a, b))
+    return son(p, ad)
+
+
 def poster_m2():
-    return poster_m(NumaraliPoster, "poster_M2_numarali_basliklar.pptx", cerceve=True)
+    """2x2 izgara (Ozet | Giris, Yontem | Sekil 1), basliklar cizgisiz."""
+    return _m2(m_poster(NumaraliPoster, cizgi=False), "poster_M2_numarali_basliklar.pptx", izgara=True)
+
+
+def poster_m2s(eh=5.8, gh=9.0, oran=0.50, lw=17.0):
+    """M2'nin 2x2 ust kismi aynen; Bulgular basligi yalniz sol sutunda Yontem metninin hemen altindan baslar,
+    sagda grafik ve tablo dogrudan Sekil 1 yazisinin altina gelir (sutunlar arasinda bosluk kalmaz)."""
+    p = m_poster(NumaraliPoster, cizgi=False)
+    xs, cw = s2.sutunlar(2, ara=1.0)
+    a = bolum(p, xs[0], UST, cw, "Özet", OZET)
+    b = bolum(p, xs[1], UST, cw, "Giriş", GIRIS)
+    y = max(a, b)
+    # Yontem metni daralir, Sekil 1 sola dogru genisler (ustu 3. baslikla hizali)
+    fx = X0 + lw + 0.8
+    a = bolum(p, xs[0], y, lw, "Materyal ve Yöntem", YONTEM)
+    b = koridor(p, fx, y + 0.15, X1 - fx, cerceve=False, yazi=KORIDOR_OSM)
+    a = bolum(p, xs[0], a, cw, "Bulgular ve Tartışma", BULGU)
+    a = egitim_cifti(p, xs[0], a, cw, h=eh)
+    b = p.grafik(xs[1], b + 0.4, cw, gh) + 0.2
+    b = tablo1(p, xs[1], b, cw)
+    y = max(a, b)
+    y = kavsak_bandi(p, X0, y, TW, oran=oran, yazi_sag=11.0, yazi=KAVSAK_OSM)
+    lw3 = 17.0
+    a = bolum(p, X0, y, lw3, "Sonuç ve Öneriler", SONUC)
+    b = p.tesekkur_kaynakca(X0 + lw3 + 0.8, y + 0.1, TW - lw3 - 0.8, kaynak_pt=14)
+    p.kontrol("alt", max(a, b))
+    print(f"  sol={a:.2f} sag={b:.2f}")
+    return son(p, "poster_M2s_bosluksuz.pptx")
+
+
+def poster_m2b():
+    """Basliklar cizgisiz, satirlar arasinda ince ayrac."""
+    return _m2(m_poster(NumaraliPoster, cizgi=False), "poster_M2b_satir_ayracli.pptx", satir_ayrac=True)
+
+
+# ================================================================== M2t) M2 + 3 satirlik baslik, hizali Yazarlar bandi
+BASLIK_3 = ["BATIPARK–TURGUT ÖZAL HATTINDA", "PEKİŞTİRMELİ ÖĞRENME İLE", "TRAFİK IŞIĞI KONTROLÜ"]
+
+
+class UcSatirBaslikPoster(NumaraliPoster):
+    """Baslik 3 satir (48 pt); baslik ve universite satirlari logonun sagindaki alana ortalanir,
+    Yazarlar bandi asagi kayar; bant icindeki yazilar dikeyde ortalanir ve govde sol kenariyla hizalanir."""
+    BAS_X, BAS_W = 7.7, sp.X1 - 7.7
+
+    def __init__(self, **k):
+        super().__init__(**k)
+        from pptx.util import Pt
+        s = self.s
+        orta = self.BAS_X + self.BAS_W / 2
+        # universite / fakulte satirlari
+        u = sd.sekil(s, "TextBox 101")
+        sd.konum(u, x=orta - u.width / sp.CM / 2)
+        # baslik
+        tb = sd.sekil(s, "TextBox 73")
+        sd.yaz(tb, [f"**{b}**" for b in BASLIK_3], boyut=48, lnspc=52)
+        bh = 3 * 52 / 72 * 2.54
+        sd.konum(tb, x=self.BAS_X, y=4.75, w=self.BAS_W, h=bh)
+        # Yazarlar bandi
+        bant = sd.sekil(s, "Group 8")
+        eski = bant.top / sp.CM
+        yeni = 4.75 + bh + 0.1
+        bant.top = int(yeni * sp.CM)
+        bh_ = bant.height / sp.CM
+        self.ust = yeni + bh_ + 0.75
+        for ad, x, w in (("TextBox 78", sp.X0, 4.0), ("TextBox 79", sp.X0 + 3.25 + 1.2, sp.X1 - sp.X0 - 4.45)):
+            k = sd.sekil(s, ad)
+            bp = k._element.txBody.find(sp.A + "bodyPr")
+            for ch in list(bp):
+                bp.remove(ch)
+            bp.set("anchor", "ctr")
+            for ln in k._element.txBody.iter(sp.A + "lnSpc"):
+                ln.getparent().remove(ln)
+            sd.konum(k, x=x, y=yeni, w=w, h=bh_)
+        for r in sd.sekil(s, "TextBox 79")._element.txBody.iter(sp.A + "rPr"):
+            r.set("sz", "2400")
+
+
+def poster_m2t():
+    """M2 (2x2, numarali basliklar) + 3 satirlik baslik ve hizali Yazarlar bandi."""
+    p = m_poster(UcSatirBaslikPoster, cizgi=False)
+    return _m2(p, "poster_M2t_uc_satir_baslik.pptx", izgara=True, ust=p.ust, eh=5.4, gh=7.6, oran=0.42)
 
 
 if __name__ == "__main__":
-    fonk = {"k": poster_k, "l": poster_l, "m": poster_m, "m2": poster_m2, "n": poster_n, "o": poster_o}
+    fonk = {"k": poster_k, "l": poster_l, "m": poster_m, "m2": poster_m2, "m2b": poster_m2b, "m2s": poster_m2s, "m2t": poster_m2t, "n": poster_n, "o": poster_o}
     secim = [a.lower() for a in sys.argv[1:] if not a.startswith("-")] or list(fonk)
     yollar = [fonk[k]() for k in secim]
     if "--pdf-yok" not in sys.argv:
