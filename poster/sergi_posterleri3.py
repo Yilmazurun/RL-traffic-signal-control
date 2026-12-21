@@ -300,6 +300,8 @@ class UcSatirBaslikPoster(NumaraliPoster):
     """Baslik 3 satir (48 pt); baslik ve universite satirlari logonun sagindaki alana ortalanir,
     Yazarlar bandi asagi kayar; bant icindeki yazilar dikeyde ortalanir ve govde sol kenariyla hizalanir."""
     BAS_X, BAS_W = 7.7, sp.X1 - 7.7
+    SATIRLAR = BASLIK_3
+    BAS_Y = 4.75
 
     def __init__(self, **k):
         super().__init__(**k)
@@ -311,13 +313,13 @@ class UcSatirBaslikPoster(NumaraliPoster):
         sd.konum(u, x=orta - u.width / sp.CM / 2)
         # baslik
         tb = sd.sekil(s, "TextBox 73")
-        sd.yaz(tb, [f"**{b}**" for b in BASLIK_3], boyut=48, lnspc=52)
-        bh = 3 * 52 / 72 * 2.54
-        sd.konum(tb, x=self.BAS_X, y=4.75, w=self.BAS_W, h=bh)
+        sd.yaz(tb, [f"**{b}**" for b in self.SATIRLAR], boyut=48, lnspc=52)
+        bh = len(self.SATIRLAR) * 52 / 72 * 2.54
+        sd.konum(tb, x=self.BAS_X, y=self.BAS_Y, w=self.BAS_W, h=bh)
         # Yazarlar bandi
         bant = sd.sekil(s, "Group 8")
         eski = bant.top / sp.CM
-        yeni = 4.75 + bh + 0.1
+        yeni = self.BAS_Y + bh + 0.1
         bant.top = int(yeni * sp.CM)
         bh_ = bant.height / sp.CM
         self.ust = yeni + bh_ + 0.75
@@ -340,8 +342,151 @@ def poster_m2t():
     return _m2(p, "poster_M2t_uc_satir_baslik.pptx", izgara=True, ust=p.ust, eh=5.4, gh=7.6, oran=0.42)
 
 
+# ================================================================== M2u) M2 + raporun tam adi (sablon duzeni)
+TAM_AD = "SAMSUN BATIPARK–ENGİZ KORİDORUNDA PEKİŞTİRMELİ ÖĞRENME İLE TRAFİK IŞIĞI KONTROLÜ"
+
+
+class TamAdPoster(UcSatirBaslikPoster):
+    """Sablon duzeni korunur; tam ad 3 satir, sayfaya ortali. Ilk satir kisa (logonun yaninda),
+    uzun satir logonun altina denk gelir."""
+    SATIRLAR = ["SAMSUN BATIPARK–ENGİZ", "KORİDORUNDA PEKİŞTİRMELİ ÖĞRENME", "İLE TRAFİK IŞIĞI KONTROLÜ"]
+    BAS_X, BAS_W = sp.X0, sp.X1 - sp.X0
+    BAS_Y = 4.85
+
+
+def poster_m2u():
+    p = m_poster(TamAdPoster, cizgi=False)
+    return _m2(p, "poster_M2u_tam_ad.pptx", izgara=True, ust=p.ust, eh=5.4, gh=7.6, oran=0.42)
+
+
+# ================================================================== M2e) ornek postere benzer esnek tasarim
+KPI = [("%22", "düşük trafikte daha kısa koridor süresi"),
+       ("%32", "orta trafikte kazanç (düzeltilmiş eğitimle)"),
+       ("0", "sarısız geçiş ve acil duruş"),
+       ("10", "ışıklı kavşakta 10 öğrenen ajan")]
+
+
+class EsnekPoster(NumaraliPoster):
+    """Logo + universite satirlari sablondaki gibi; altinda tam genislik baslik, isim satiri (bant yok),
+    lacivert one cikan sayilar bandi."""
+    SATIRLAR = ["SAMSUN BATIPARK–ENGİZ KORİDORUNDA", "PEKİŞTİRMELİ ÖĞRENME İLE", "TRAFİK IŞIĞI KONTROLÜ"]
+
+    def __init__(self, **k):
+        super().__init__(**k)
+        from pptx.dml.color import RGBColor
+        from pptx.enum.shapes import MSO_SHAPE, MSO_CONNECTOR
+        from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+        from pptx.util import Emu, Pt
+        CM = sp.CM
+        s = self.s
+        for ad in ("Group 8", "TextBox 78"):
+            sh = sd.sekil(s, ad)
+            sh._element.getparent().remove(sh._element)
+        # bolum satiri
+        tb = self._kopya("TextBox 100")
+        sd.yaz(tb, ["Yazılım Mühendisliği Bölümü"], boyut=18, lnspc=22, renk="555555", hiza="ctr")
+        u = sd.sekil(s, "TextBox 101")
+        sd.konum(tb, x=u.left / CM, y=4.85, w=u.width / CM, h=0.8)
+        # baslik: logonun altinda tam genislik
+        y = 7.1
+        tb = sd.sekil(s, "TextBox 73")
+        sd.yaz(tb, [f"**{b}**" for b in self.SATIRLAR], boyut=48, lnspc=52)
+        bh = len(self.SATIRLAR) * 52 / 72 * 2.54
+        sd.konum(tb, x=sp.X0, y=y, w=sp.X1 - sp.X0, h=bh)
+        y += bh + 0.25
+        # isimler (bant yerine koyu yazi)
+        tb = sd.sekil(s, "TextBox 79")
+        sd.yaz(tb, [f"**{sp.YAZARLAR}**"], boyut=24, renk="1F2A37", hiza="ctr")
+        bp = tb._element.txBody.find(sp.A + "bodyPr")
+        for ch in list(bp):
+            bp.remove(ch)
+        sd.konum(tb, x=sp.X0, y=y, w=sp.X1 - sp.X0, h=1.1)
+        y += 1.1 + 0.45
+        # one cikan sayilar bandi
+        h = 3.8
+        bant = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Emu(int(sp.X0 * CM)), Emu(int(y * CM)),
+                                  Emu(int((sp.X1 - sp.X0) * CM)), Emu(int(h * CM)))
+        bant.adjustments[0] = 0.12
+        bant.fill.solid()
+        bant.fill.fore_color.rgb = RGBColor.from_string(s2.LACI)
+        bant.line.fill.background()
+        bant.shadow.inherit = False
+        hw = (sp.X1 - sp.X0) / len(KPI)
+        for i, (sayi, ac) in enumerate(KPI):
+            x = sp.X0 + i * hw
+            if i:
+                c = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Emu(int(x * CM)), Emu(int((y + 0.5) * CM)),
+                                           Emu(int(x * CM)), Emu(int((y + h - 0.5) * CM)))
+                c.line.color.rgb = RGBColor(0x5F, 0x8F, 0xBF)
+                c.line.width = Pt(1)
+            for yy, hh, metin, pt, kalin, renk in (
+                    (y + 0.15, 1.75, sayi, 44, True, "F28C28" if i == 2 else "FFFFFF"),
+                    (y + 1.9, 1.65, ac, 18, False, "DCE8F4")):
+                kt = s.shapes.add_textbox(Emu(int((x + 0.2) * CM)), Emu(int(yy * CM)), Emu(int((hw - 0.4) * CM)),
+                                          Emu(int(hh * CM)))
+                tf = kt.text_frame
+                tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+                tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+                tf.word_wrap = True
+                pa = tf.paragraphs[0]
+                pa.alignment = PP_ALIGN.CENTER
+                r = pa.add_run()
+                r.text = metin
+                r.font.size, r.font.bold, r.font.name = Pt(pt), kalin, "Arial"
+                r.font.color.rgb = RGBColor.from_string(renk)
+        self.ust = y + h + 0.7
+
+
+def kavsak_cifti(p, x, y, w, oran=0.75, yazi=KAVSAK_OSM):
+    """(a) gobek ve (b) uc yol yan yana, cercevesiz; altinda sekil yazisi."""
+    iw = (w - 0.4) / 2
+    ih = iw * oran
+    p.resim("gobek.png", x, y, iw, ih)
+    p.harf(x + 0.25, y + 0.25, "a")
+    p.resim("uc_yol.png", x + iw + 0.4, y, iw, ih)
+    p.harf(x + iw + 0.65, y + 0.25, "b")
+    return p.sekil_yazi(x + 0.1, y + ih + 0.3, w - 0.1, yazi)
+
+
+def kaynakca_bolum(p, x, y, w, kaynak_pt=15):
+    """Numarali 'Kaynakca' bolumu; altinda tesekkur cumlesi (ornek posterdeki gibi)."""
+    y = p.baslik(x, y, w, "Kaynakça")
+    satirlar = [f"{i}. {k}" for i, k in enumerate(s2.KAYNAKCA, 1)]
+    n = sum(sd.satir_say(k, kaynak_pt, w - 0.3) for k in satirlar)
+    tb = p._kopya("TextBox 98")
+    sd.yaz(tb, satirlar, boyut=kaynak_pt, lnspc=kaynak_pt * 1.2, hiza="l")
+    hh = n * kaynak_pt * 1.2 / 72 * 2.54
+    sd.konum(tb, x=x + 0.3, y=y, w=w - 0.3, h=hh)
+    y += hh + 0.5
+    return p.metin(x + 0.3, y, w - 0.3, p.tesekkur, hiza="l")
+
+
+def poster_m2e(gh=8.4, oran=0.70):
+    """Ornek postere benzer: tam genislik baslik, isim satiri, sayilar bandi; 2x2 ust duzen (M2);
+    Bulgular basligi sol sutunda, sagda iki kavsak + tablo; Sonuc | 6 Kaynakca."""
+    p = m_poster(EsnekPoster, cizgi=False)
+    xs, cw = s2.sutunlar(2, ara=1.0)
+    ust = p.ust
+    a = bolum(p, xs[0], ust, cw, "Özet", OZET)
+    b = bolum(p, xs[1], ust, cw, "Giriş", GIRIS)
+    y = max(a, b)
+    a = bolum(p, xs[0], y, cw, "Materyal ve Yöntem", YONTEM)
+    b = koridor(p, xs[1], y + 0.15, cw, cerceve=False, yazi=KORIDOR_OSM)
+    y = max(a, b)
+    a = bolum(p, xs[0], y, cw, "Bulgular ve Tartışma", BULGU)
+    a = p.grafik(xs[0], a - 0.2, cw, gh) + 0.2
+    b = kavsak_cifti(p, xs[1], y + 0.15, cw, oran=oran)
+    b = tablo1(p, xs[1], b, cw)
+    y = max(a, b)
+    a = bolum(p, xs[0], y, cw, "Sonuç ve Öneriler", SONUC)
+    b = kaynakca_bolum(p, xs[1], y, cw, kaynak_pt=14)
+    p.kontrol("alt", max(a, b))
+    print(f"  sol={a:.2f} sag={b:.2f}")
+    return son(p, "poster_M2e_esnek.pptx")
+
+
 if __name__ == "__main__":
-    fonk = {"k": poster_k, "l": poster_l, "m": poster_m, "m2": poster_m2, "m2b": poster_m2b, "m2s": poster_m2s, "m2t": poster_m2t, "n": poster_n, "o": poster_o}
+    fonk = {"k": poster_k, "l": poster_l, "m": poster_m, "m2": poster_m2, "m2b": poster_m2b, "m2s": poster_m2s, "m2t": poster_m2t, "m2u": poster_m2u, "m2e": poster_m2e, "n": poster_n, "o": poster_o}
     secim = [a.lower() for a in sys.argv[1:] if not a.startswith("-")] or list(fonk)
     yollar = [fonk[k]() for k in secim]
     if "--pdf-yok" not in sys.argv:
