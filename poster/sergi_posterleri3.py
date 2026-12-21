@@ -368,7 +368,7 @@ def poster_m2u():
 
 # ================================================================== M2e) ornek postere benzer esnek tasarim
 KPI = [("%22", "düşük trafikte daha kısa koridor süresi"),
-       ("%32", "orta trafikte kazanç (düzeltilmiş eğitimle)"),
+       ("%32", "orta trafikte daha kısa koridor süresi"),
        ("%11", "yüksek trafikte daha kısa koridor süresi"),
        ("10", "ışıklı kavşakta 10 öğrenen ajan")]
 
