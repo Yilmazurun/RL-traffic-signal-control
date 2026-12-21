@@ -6,6 +6,7 @@ Kullanim: py -3.12 poster/sergi_posterleri3.py [k l m n o] [--pdf-yok]
 import sys
 
 import sergi_posterleri as sp
+import sablon_doldur as sd
 import sergi_posterleri2 as s2
 from sergi_posterleri2 import (KucukPoster, X0, X1, TW, UST, DIK_ORAN, OZET, GIRIS, YONTEM, BULGU, GUVENLIK,
                                SONUC, TABLO2, TABLO2_YAZI, AKIS_YAZI, bolum, koridor, kavsak_bandi, kavsak_dikey,
@@ -73,10 +74,10 @@ def poster_l():
 
 
 # ================================================================== M) satir satir, egitim egrileri
-def poster_m():
+def poster_m(sinif=KucukPoster, ad="poster_M_satir_duzeni.pptx"):
     """Satirlar: Ozet | Giris; Yontem | koridor; Bulgular (metin + egitim egrileri | grafik + tablo);
     kavsak bandi (yazi sagda); Sonuc | Tesekkur/Kaynakca."""
-    p = KucukPoster()
+    p = sinif()
     xs, cw = s2.sutunlar(2, ara=1.0)
     a = bolum(p, xs[0], UST, cw, "Özet", OZET)
     b = bolum(p, xs[1], UST, cw, "Giriş", GIRIS)
@@ -96,7 +97,7 @@ def poster_m():
     a = bolum(p, X0, y, lw3, "Sonuç ve Öneriler", SONUC)
     b = p.tesekkur_kaynakca(X0 + lw3 + 0.8, y + 0.1, TW - lw3 - 0.8, kaynak_pt=14)
     p.kontrol("alt", max(a, b))
-    return son(p, "poster_M_satir_duzeni.pptx")
+    return son(p, ad)
 
 
 # ================================================================== N) sagda dikey koridor seridi
@@ -152,8 +153,50 @@ def poster_o():
     return son(p, "poster_O_egitim_sutunu.pptx")
 
 
+# ================================================================== M2) M, numarali kucuk basliklarla
+class NumaraliPoster(KucukPoster):
+    """Bolum basligi: lacivert dolu daire icinde numara + yaninda lacivert kalin baslik (25 pt), hap yok."""
+
+    def __init__(self):
+        super().__init__()
+        self.bolum_no = 0
+
+    def baslik(self, x, y, w, metin):
+        from pptx.dml.color import RGBColor
+        from pptx.enum.shapes import MSO_SHAPE
+        from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+        from pptx.util import Emu, Pt
+        CM = sp.CM
+        self.bolum_no += 1
+        d = 1.45
+        k = self.s.shapes.add_shape(MSO_SHAPE.OVAL, Emu(int(x * CM)), Emu(int(y * CM)), Emu(int(d * CM)),
+                                    Emu(int(d * CM)))
+        k.fill.solid()
+        k.fill.fore_color.rgb = RGBColor.from_string(s2.LACI)
+        k.line.fill.background()
+        k.shadow.inherit = False
+        tf = k.text_frame
+        tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+        tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        pa = tf.paragraphs[0]
+        pa.alignment = PP_ALIGN.CENTER
+        r = pa.add_run()
+        r.text = str(self.bolum_no)
+        r.font.size, r.font.bold, r.font.name = Pt(s2.BPT - 3), True, "Arial"
+        r.font.color.rgb = RGBColor(255, 255, 255)
+        tb = self._kopya("TextBox 99")
+        sd.yaz(tb, [f"**{metin}**"], boyut=s2.BPT, lnspc=s2.BPT * 1.2, renk=s2.LACI, hiza="l")
+        th = s2.BPT * 1.2 / 72 * 2.54
+        sd.konum(tb, x=x + d + 0.35, y=y + (d - th) / 2, w=w - d - 0.35, h=th)
+        return y + d + 0.3
+
+
+def poster_m2():
+    return poster_m(NumaraliPoster, "poster_M2_numarali_basliklar.pptx")
+
+
 if __name__ == "__main__":
-    fonk = {"k": poster_k, "l": poster_l, "m": poster_m, "n": poster_n, "o": poster_o}
+    fonk = {"k": poster_k, "l": poster_l, "m": poster_m, "m2": poster_m2, "n": poster_n, "o": poster_o}
     secim = [a.lower() for a in sys.argv[1:] if not a.startswith("-")] or list(fonk)
     yollar = [fonk[k]() for k in secim]
     if "--pdf-yok" not in sys.argv:

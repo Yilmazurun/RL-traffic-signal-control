@@ -299,7 +299,7 @@ def ust_bolum(s):
     """Sablonun ust kismi: logo, universite/fakulte, baslik, Yazarlar bandi."""
     s.shapes.add_picture(str(BURASI / "logo.png"), Cm(M), Cm(2.2), Cm(10.0), Cm(10.0))
     yazi(s, 14.5, 2.2, W - 14.5 - M, 4.4,
-         [("SAMSUN ÜNİVERSİTESİ", {}), ("MÜHENDİSLİK VE DOĞA BİLİMLERİ FAKÜLTESİ", {}),
+         [("SAMSUN ÜNİVERSİTESİ", {}), ("BİLGİSAYAR VE BİLİŞİM BİLİMLERİ FAKÜLTESİ", {}),
           ("BİTİRME PROJE SERGİSİ", {})],
          boyut=34, kalin=True, hiza=PP_ALIGN.CENTER, aralik=0, satir=1.0, renk=YAZI)
     yazi(s, 14.5, 6.9, W - 14.5 - M, 6.6, BASLIK, boyut=56, kalin=True, renk=LACI, hiza=PP_ALIGN.CENTER,

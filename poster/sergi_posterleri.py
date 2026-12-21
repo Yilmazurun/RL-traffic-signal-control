@@ -74,6 +74,7 @@ class Poster:
         sd.yaz(tb, [f"**{b}**" for b in sd.BASLIK], boyut=48, lnspc=52)
         sd.konum(tb, y=4.80)
         sd.yaz(sd.sekil(s, "TextBox 79"), [f"**{YAZARLAR}**"])
+        sd.fakulte_duzelt(s)
         # govdedeki sablon sekillerini kaldir; akis kutulari ve tablo sonra gerekirse tasinir
         self.akis_sekilleri = ["Group 20", "Group 17", "Group 26", "Group 23", "Group 42", "Group 45",
                                "Group 48", "TextBox 91", "TextBox 92", "TextBox 93", "TextBox 94"]

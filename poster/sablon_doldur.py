@@ -225,9 +225,21 @@ def kirp(ad, oran):
 
 
 # ================================================================== doldur
+FAKULTE = "BİLGİSAYAR VE BİLİŞİM BİLİMLERİ FAKÜLTESİ"
+
+
+def fakulte_duzelt(s):
+    """Sablondaki fakulte satiri: run bicimi korunur, yalniz metin degisir."""
+    runs = sekil(s, "TextBox 101").text_frame.paragraphs[1].runs
+    runs[0].text = FAKULTE
+    for r in runs[1:]:
+        r.text = ""
+
+
 def main():
     prs = Presentation(SABLON)
     s = prs.slides[0]
+    fakulte_duzelt(s)
 
     # --- baslik: sablon kutusu ortasi korunur, 2 satir 48 pt (kilavuz: 48-80 pt)
     tb = sekil(s, "TextBox 73")
