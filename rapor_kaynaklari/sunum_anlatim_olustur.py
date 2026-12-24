@@ -738,7 +738,7 @@ tablo(s, 0.6, 1.65, [2.7, 1.6, 6.0, 1.83], [
      ("Tasarım", YESIL)],
     ["Karar aralığı", "10 s", "İlk denemeden beri sabit; sık karar ama gereksiz titreşim yok", ("Tasarım", YESIL)],
     ["Asgari yeşil", "20 s", "Bir faz anlamsız kısa yanmasın; araç kalkıp geçebilsin", ("Tasarım", YESIL)],
-    ["Ölçekleme", "÷40, ÷120, ÷60", "Girişleri ~0–1 aralığına getirmek (40 araç ≈ dolu dedektör)", ("Ölçek", GRI)],
+    ["Ölçekleme", "÷40, ÷120, ÷60", "Sayıları benzer büyüklüğe getirmek: 20 araç, 60 s kırmızı, 30 s faz → hepsi 0,5", ("Ölçek", GRI)],
 ], satir_h=0.62, boyut=14)
 
 # ============================================================================= 18 PARAMETRELER 2
