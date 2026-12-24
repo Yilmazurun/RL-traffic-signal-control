@@ -1,6 +1,6 @@
 """Anlatimli bitirme sunumu (5-8 dk) -> rapor_kaynaklari/sunum_anlatim.pptx (+ .pdf)
 
-Akis: neden bu proje -> ne yaptik -> calisma alani ve kavsaklar -> araclar ve yontemler ->
+Akis: proje tek bakista (ne, nerede, Double DQN, sonuc) -> yontem kisaca (bir kararin yolculugu) -> neden bu proje -> nasil yaptik -> calisma alani ve kavsaklar -> araclar ve yontemler ->
 denediklerimiz ve neden gectik -> basarisiz olan DQL -> Kalkanli Koridor DQN (durum, ag, odul,
 kalkan, karar ornekleri) -> parametreler ve nedenleri -> sureler -> sonuclar.
 Sayilar final_rapor.docx ve egitim kayitlariyla aynidir. Yeni sekiller sunum_anlatim_gorseller.py ile uretilir.
@@ -243,7 +243,86 @@ metin(s, W - 3.6, 6.15, 3.0, 0.5, TARIH, boyut=16, renk=SOLUK, hiza=PP_ALIGN.RIG
 for i, yanan in enumerate((0, 1, 2)):
     isik(s, 11.2 + i * 0.62, 2.7, yanan, olcek=1.35)
 
-# ============================================================================= 2 NEDEN BU PROJE
+# ============================================================================= 2 PROJE TEK BAKISTA
+s = slayt("Projem Tek Bakışta",
+          notlar=(
+              "[~45 sn] Projemi tek cümleyle özetleyeyim: Samsun’da Batıpark’tan Turgut Özal kavşağına kadar uzanan "
+              "yaklaşık 10 kilometrelik koridordaki 10 trafik ışığını, o anki trafiğe bakarak karar veren yapay zekâ "
+              "ajanlarıyla yönettim; amaç araçların koridordan geçiş süresini kısaltmak. Her kavşakta ayrı bir ajan "
+              "var. Ajan her 10 saniyede kavşağa bakıyor ve üç seçenekten birini seçiyor: örneğin ana yola, dönüşe "
+              "ya da yan yola yeşil yakmak. Kullandığım yöntem Double DQN, yani derin pekiştirmeli öğrenme; ajan "
+              "kararlarını deneme-yanılmayla, cezayı azaltarak öğreniyor. Üstüne bir güvenlik kalkanı ekledim. Sonuçta "
+              "düşük trafikte koridor süresi yüzde 22 kısaldı ve hiç acil fren olmadı. Şimdi neden böyle bir projeye "
+              "ihtiyaç olduğunu, sonra da detayları anlatacağım."))
+kutu(s, 0.6, 1.2, 12.13, 0.95, LACIVERT)
+metin(s, 0.9, 1.2, 11.6, 0.95, "Batıpark’tan Turgut Özal’a kadar **10 ışıklı kavşağı**, o anki trafiğe bakarak karar veren "
+      "**yapay zekâ ajanlarıyla** yönettim; amaç koridordan geçiş süresini **kısaltmak**.", boyut=19, renk=BEYAZ,
+      dikey=MSO_ANCHOR.MIDDLE)
+resim(s, G3 / "koridor_harita.png", 0.6, 2.3, w=12.13, h=2.35)
+kart4 = [("10 kavşak = 10 ajan", "Her kavşakta kendi sinir ağı olan ayrı bir ajan; komşu kavşakların kuyruğunu da görür", MAVI),
+         ("Her 10 s’de 3 seçenek", "", YESIL),
+         ("Yöntem: Double DQN", "Derin pekiştirmeli öğrenme: ajan cezayı azaltarak öğrenir; üstünde güvenlik kalkanı", KOYU_MAVI),
+         ("Sonuç", "Düşük trafikte koridor **%22** daha kısa; **0** acil fren, **0** sarısız geçiş", TURUNCU)]
+for i, (b, a, r) in enumerate(kart4):
+    x = 0.6 + i * 3.1
+    kutu(s, x, 4.8, 2.95, 2.0, ACIK)
+    kutu(s, x + 0.2, 4.98, 0.3, 0.3, r, sekil=MSO_SHAPE.OVAL)
+    metin(s, x + 0.6, 4.9, 2.3, 0.45, b, boyut=17, kalin=True, renk=LACIVERT)
+    if a:
+        metin(s, x + 0.2, 5.42, 2.6, 1.35, a, boyut=14, renk=YAZI)
+secenek = [("Ana yol", 2), ("Dönüş", 2), ("Yan yol", 2)]
+for j, (ad, _) in enumerate(secenek):
+    xx = 3.9 + j * 0.92
+    isik(s, xx + 0.23, 5.45, 2, olcek=0.75)
+    metin(s, xx - 0.05, 6.18, 0.92, 0.3, ad, boyut=12, renk=YAZI, hiza=PP_ALIGN.CENTER)
+metin(s, 3.9, 6.45, 2.75, 0.3, "(fazın yeşilini yakar; sarı otomatik)", boyut=11, renk=GRI, hiza=PP_ALIGN.CENTER)
+
+# ============================================================================= 3 YONTEM KISACA
+s = slayt("Yöntem Kısaca: Double DQN",
+          "Bir kararın yolculuğu: kavşağı oku → sinir ağı her seçeneği puanlar → en iyisi yanar",
+          notlar=(
+              "[~40 sn] Yöntemi tek resimde göstereyim. Ajan her 10 saniyede kavşaktaki dedektörlerden 15 ile 23 "
+              "arasında sayı okuyor: kaç araç duruyor, kaç araç geliyor, hangi yön ne zamandır kırmızıda. Bu sayılar "
+              "sinir ağına giriyor; ağ her seçenek için bir puan, yani Q değeri üretiyor: bu fazı seçersem gelecekte ne "
+              "kadar ceza alırım. En iyi puanlı faz yanıyor. Neden Double DQN? Seçenek az, üç faz, ama trafik durumu "
+              "sonsuz çeşitlilikte; tablo yetmiyor, sinir ağı gerekiyor. Double DQN de klasik DQN’in puanları olduğundan "
+              "iyimser tahmin etme sorununu azaltıyor. Ayrıntıları ilerleyen slaytlarda anlatacağım."))
+adimlar3 = [("1 · Oku", "Durum: 15–23 sayı", "duran / gelen araç, kırmızı yaşı, faz, komşu kuyruğu"),
+            ("2 · Puanla", "Sinir ağı", "giriş → 128 → 128 → 3"),
+            ("3 · Karşılaştır", "3 Q değeri", "“bu fazı seçersem ne kadar ceza?”"),
+            ("4 · Uygula", "En iyi faz yanar", "değişiyorsa önce 5 s sarı")]
+for i, (b, a, c) in enumerate(adimlar3):
+    x = 0.6 + i * 3.1
+    kutu(s, x, 1.65, 2.75, 3.15, ACIK)
+    metin(s, x + 0.2, 1.75, 2.4, 0.4, b, boyut=17, kalin=True, renk=MAVI)
+    metin(s, x + 0.2, 3.85, 2.4, 0.4, a, boyut=16, kalin=True, renk=LACIVERT)
+    metin(s, x + 0.2, 4.2, 2.4, 0.6, c, boyut=13, renk=GRI)
+    if i < 3:
+        ok(s, x + 2.8, 3.0, x + 3.05, 3.0, MAVI, 3)
+resim(s, G3 / "kavsak_04.png", 0.75, 2.25, w=2.45, h=1.55)
+resim(s, G2 / "sekil_mimari.png", 3.85, 2.25, w=2.45, h=1.55)
+qd = [("Ana", -0.96, True), ("Dönüş", -1.05, False), ("Yan", -1.20, False)]
+for j, (ad, v, sec) in enumerate(qd):
+    hh = 0.3 + (v + 1.30) * 1.9
+    xx = 7.15 + j * 0.78
+    kutu(s, xx, 3.55 - hh, 0.55, hh, YESIL if sec else ACIK_GRI, sekil=MSO_SHAPE.RECTANGLE)
+    metin(s, xx - 0.15, 3.55 - hh - 0.3, 0.85, 0.3, f"{v:.2f}".replace(".", ","), boyut=12, kalin=sec,
+          renk=LACIVERT, hiza=PP_ALIGN.CENTER)
+    metin(s, xx - 0.15, 3.56, 0.85, 0.28, ad, boyut=12, renk=YAZI, hiza=PP_ALIGN.CENTER)
+isik(s, 10.6, 2.3, 2, olcek=1.45)
+metin(s, 11.25, 2.75, 1.4, 0.6, "Ana yol yeşil", boyut=14, kalin=True, renk=YESIL)
+metin(s, 0.6, 5.0, 6, 0.4, "Neden Double DQN?", boyut=20, font=BASLIK_FONT, kalin=True, renk=LACIVERT)
+neden = [("Seçenek az, durum sonsuz", "3 faz arasından seçim; ama trafik durumu sayılamayacak kadar çeşitli"),
+         ("Tablo yetmedi", "İlk denediğimiz Q-tablosu 192 kaba durumla trafiği iyi ayırt edemedi"),
+         ("Daha dengeli puan", "Double DQN, klasik DQN’in Q değerlerini fazla iyimser tahmin etmesini azaltır")]
+for i, (b, a) in enumerate(neden):
+    x = 0.6 + i * 4.14
+    kutu(s, x, 5.45, 3.86, 1.35, ACIK_YESIL)
+    rozet(s, x + 0.18, 5.6, str(i + 1), YESIL, cap=0.42, boyut=14)
+    metin(s, x + 0.72, 5.55, 3.05, 0.4, b, boyut=15, kalin=True, renk=LACIVERT)
+    metin(s, x + 0.72, 5.92, 3.05, 0.85, a, boyut=13, renk=YAZI)
+
+# ============================================================================= 4 NEDEN BU PROJE
 s = slayt("Neden Bu Proje?", "Sabit süreli ışıklar, o anki trafiğe bakmadan aynı programı tekrar eder",
           notlar=(
               "[~40 sn] Bugün kavşaklardaki ışıkların çoğu sabit süreli çalışıyor: yeşil ve kırmızı süreleri önceden "
@@ -270,7 +349,7 @@ metin(s, 6.3, 5.55, 6.2, 1.2, "Her kavşakta ışığı **o anki trafiğe bakara
       boyut=16, renk=BEYAZ)
 
 # ============================================================================= 3 NE YAPTIK
-s = slayt("Ne Yaptık? Dört Adımda Proje",
+s = slayt("Nasıl Yaptık? Dört Adımda Proje",
           "Gerçek koridoru simülasyonda kurduk, her kavşağa öğrenen bir ajan koyduk, eğittik ve test ettik",
           notlar=(
               "[~40 sn] Projeyi dört adımda özetleyebilirim. Birincisi: koridoru OpenStreetMap haritasından SUMO "
