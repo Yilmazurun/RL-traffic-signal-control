@@ -1,4 +1,5 @@
-"""Anlatimli bitirme sunumu (5-8 dk) -> rapor_kaynaklari/sunum_anlatim.pptx (+ .pdf)
+"""Anlatimli bitirme sunumu -> rapor_kaynaklari/sunum_anlatim.pptx (+ .pdf)
+ve sorulursa acilacak ek slaytlar -> rapor_kaynaklari/sunum_anlatim_ekstralar.pptx (+ .pdf)
 
 Akis: proje tek bakista (ne, nerede, Double DQN, sonuc) -> yontem kisaca (bir kararin yolculugu) -> neden bu proje -> nasil yaptik -> calisma alani ve kavsaklar -> araclar ve yontemler ->
 denediklerimiz ve neden gectik -> basarisiz olan DQL -> Kalkanli Koridor DQN (durum, ag, odul,
@@ -24,7 +25,18 @@ G = BURASI / "final_gorseller"
 G2 = BURASI / "calisma_ozeti_gorseller"
 G3 = BURASI / "sunum_anlatim_gorseller"
 GP = KOK / "poster" / "gorseller" / "yeni"
-CIKTI = BURASI / "sunum_anlatim.pptx"
+import subprocess  # noqa: E402
+import sys  # noqa: E402
+
+# Betik iki sunum uretir: ana sunum ve hocalar sorarsa acilacak ek slaytlar.
+MOD = sys.argv[1] if len(sys.argv) > 1 else None
+if MOD is None:
+    for _mod in ("ana", "ekstra"):
+        subprocess.run([sys.executable, __file__, _mod], check=True)
+    sys.exit(0)
+CIKTI = BURASI / ("sunum_anlatim.pptx" if MOD == "ana" else "sunum_anlatim_ekstralar.pptx")
+# Ek slaytlar sunumuna giden slaytlar (anahtar -> ana sunumda yer almaz)
+EKSTRA = ["neden", "rl", "ag", "odul", "odul_pay", "kalkan", "karar", "param1", "param2"]
 
 BASLIK = "Samsun Batıpark–Engiz Koridorunda Pekiştirmeli Öğrenme ile Trafik Işığı Kontrolü"
 OGRENCI = "Yılmaz Berat Ürün"
@@ -55,6 +67,13 @@ prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
 W, H = 13.333, 7.5
 BOS = prs.slide_layouts[6]
 SAYFA = [0]
+COP = Presentation()  # secilmeyen slaytlar buraya cizilir ve atilir
+COP.slide_width, COP.slide_height = prs.slide_width, prs.slide_height
+
+
+def dahil(k):
+    ek = k in EKSTRA or k == "ekstra_kapak"
+    return ek if MOD == "ekstra" else (not ek and k != "ekstra_kapak")
 
 
 # ----------------------------------------------------------------------------- yardimcilar
@@ -158,9 +177,12 @@ def ok(s, x1, y1, x2, y2, renk=GRI, kalinlik=2.5):
     return c
 
 
-def slayt(baslik_yazisi=None, alt=None, koyu=False, notlar=None):
-    s = prs.slides.add_slide(BOS)
-    SAYFA[0] += 1
+def slayt(k, baslik_yazisi=None, alt=None, koyu=False, notlar=None):
+    if dahil(k):
+        s = prs.slides.add_slide(BOS)
+        SAYFA[0] += 1
+    else:
+        s = COP.slides.add_slide(COP.slide_layouts[6])
     if koyu:
         kutu(s, 0, 0, W, H, LACIVERT, sekil=MSO_SHAPE.RECTANGLE)
     if baslik_yazisi:
@@ -169,8 +191,10 @@ def slayt(baslik_yazisi=None, alt=None, koyu=False, notlar=None):
     if alt:
         metin(s, 0.62, 1.07, W - 1.2, 0.45, alt, boyut=16, renk=SOLUK if koyu else GRI)
     if not koyu:
-        metin(s, 0.6, H - 0.42, 6, 0.3, f"{OGRENCI}  ·  Bitirme Projesi", boyut=10, renk=GRI)
-        metin(s, W - 1.6, H - 0.42, 1.0, 0.3, str(SAYFA[0]), boyut=10, renk=GRI, hiza=PP_ALIGN.RIGHT)
+        alt_yazi = "Bitirme Projesi" if MOD == "ana" else "Bitirme Projesi · Ek slaytlar"
+        no = str(SAYFA[0]) if MOD == "ana" else f"Ek {SAYFA[0] - 1}"
+        metin(s, 0.6, H - 0.42, 6, 0.3, f"{OGRENCI}  ·  {alt_yazi}", boyut=10, renk=GRI)
+        metin(s, W - 1.6, H - 0.42, 1.0, 0.3, no, boyut=10, renk=GRI, hiza=PP_ALIGN.RIGHT)
     if notlar:
         s.notes_slide.notes_text_frame.text = notlar
     return s
@@ -229,7 +253,7 @@ def tablo(s, x, y, genislikler, satirlar, satir_h=0.5, boyut=14, baslik_renk=LAC
 
 
 # ============================================================================= 1 KAPAK
-s = slayt(koyu=True, notlar=(
+s = slayt("kapak", koyu=True, notlar=(
     "[~20 sn] Merhaba, ben Yılmaz Berat Ürün. Bitirme projemde Samsun’daki Batıpark–Engiz koridorundaki 10 "
     "trafik ışıklı kavşağı, pekiştirmeli öğrenme ile, yani deneyerek öğrenen bir yapay zekâ ile yönettim. "
     f"Danışmanım {DANISMAN}."))
@@ -243,8 +267,24 @@ metin(s, W - 3.6, 6.15, 3.0, 0.5, TARIH, boyut=16, renk=SOLUK, hiza=PP_ALIGN.RIG
 for i, yanan in enumerate((0, 1, 2)):
     isik(s, 11.2 + i * 0.62, 2.7, yanan, olcek=1.35)
 
+# ============================================================================= EK SLAYTLAR KAPAGI (yalniz ekstra)
+s = slayt("ekstra_kapak", koyu=True, notlar="Sorulara göre ilgili ek slayta geçilir.")
+kutu(s, 0.6, 0.6, 1.1, 1.1, BEYAZ, sekil=MSO_SHAPE.OVAL)
+resim(s, G / "samu_logo.png", 0.66, 0.66, 0.98, 0.98)
+metin(s, 1.95, 0.8, 9, 0.8, BASLIK, boyut=14, renk=SOLUK)
+metin(s, 0.6, 1.95, 10, 0.9, "Ek Slaytlar", boyut=40, font=BASLIK_FONT, kalin=True, renk=BEYAZ)
+metin(s, 0.62, 2.85, 10, 0.5, "Sorulursa açılacak ayrıntılar", boyut=18, renk=RGBColor(0x8F, 0xC1, 0xFF))
+icindekiler = ["Neden bu proje?", "Pekiştirmeli öğrenme nasıl çalışır?", "Sinir ağı: neden 128 × 128 ve 3 çıkış?",
+               "Ödül–ceza sistemi", "Ödülün parçaları ve oranları", "Güvenlik kalkanı", "Hangi durumda ne karar veriyor?",
+               "Parametreler (1/2): trafik ve güvenlik", "Parametreler (2/2): öğrenme"]
+for i, b in enumerate(icindekiler):
+    x = 0.6 + (i // 5) * 6.2
+    y = 3.7 + (i % 5) * 0.62
+    rozet(s, x, y, f"Ek {i + 1}", MAVI, cap=0.5, boyut=10)
+    metin(s, x + 0.65, y + 0.04, 5.4, 0.45, b, boyut=17, renk=BEYAZ)
+
 # ============================================================================= 2 PROJE TEK BAKISTA
-s = slayt("Projem Tek Bakışta",
+s = slayt("proje", "Projem Tek Bakışta",
           notlar=(
               "[~45 sn] Projemi tek cümleyle özetleyeyim: Samsun’da Batıpark’tan Turgut Özal kavşağına kadar uzanan "
               "yaklaşık 10 kilometrelik koridordaki 10 trafik ışığını, o anki trafiğe bakarak karar veren yapay zekâ "
@@ -252,8 +292,8 @@ s = slayt("Projem Tek Bakışta",
               "var. Ajan her 10 saniyede kavşağa bakıyor ve üç seçenekten birini seçiyor: örneğin ana yola, dönüşe "
               "ya da yan yola yeşil yakmak. Kullandığım yöntem Double DQN, yani derin pekiştirmeli öğrenme; ajan "
               "kararlarını deneme-yanılmayla, cezayı azaltarak öğreniyor. Üstüne bir güvenlik kalkanı ekledim. Sonuçta "
-              "düşük trafikte koridor süresi yüzde 22 kısaldı ve hiç acil fren olmadı. Şimdi neden böyle bir projeye "
-              "ihtiyaç olduğunu, sonra da detayları anlatacağım."))
+              "koridor süresi düşük trafikte yüzde 22, orta trafikte yüzde 32, yüksek trafikte yüzde 9 kısaldı ve hiç "
+              "acil fren olmadı. Şimdi yöntemi kısaca, sonra da detayları anlatacağım."))
 kutu(s, 0.6, 1.2, 12.13, 0.95, LACIVERT)
 metin(s, 0.9, 1.2, 11.6, 0.95, "Batıpark’tan Turgut Özal’a kadar **10 ışıklı kavşağı**, o anki trafiğe bakarak karar veren "
       "**yapay zekâ ajanlarıyla** yönettim; amaç koridordan geçiş süresini **kısaltmak**.", boyut=19, renk=BEYAZ,
@@ -262,7 +302,7 @@ resim(s, G3 / "koridor_harita.png", 0.6, 2.3, w=12.13, h=2.35)
 kart4 = [("10 kavşak = 10 ajan", "Her kavşakta kendi sinir ağı olan ayrı bir ajan; komşu kavşakların kuyruğunu da görür", MAVI),
          ("Her 10 s’de 3 seçenek", "", YESIL),
          ("Yöntem: Double DQN", "Derin pekiştirmeli öğrenme: ajan cezayı azaltarak öğrenir; üstünde güvenlik kalkanı", KOYU_MAVI),
-         ("Sonuç", "Düşük trafikte koridor **%22** daha kısa; **0** acil fren, **0** sarısız geçiş", TURUNCU)]
+         ("Sonuç", "Koridor süresi düşük trafikte **−%22**, orta **−%32**, yüksek **−%9**; **0** acil fren", TURUNCU)]
 for i, (b, a, r) in enumerate(kart4):
     x = 0.6 + i * 3.1
     kutu(s, x, 4.8, 2.95, 2.0, ACIK)
@@ -278,7 +318,7 @@ for j, (ad, _) in enumerate(secenek):
 metin(s, 3.9, 6.45, 2.75, 0.3, "(fazın yeşilini yakar; sarı otomatik)", boyut=11, renk=GRI, hiza=PP_ALIGN.CENTER)
 
 # ============================================================================= 3 YONTEM KISACA
-s = slayt("Yöntem Kısaca: Double DQN",
+s = slayt("yontem", "Yöntem Kısaca: Double DQN",
           "Bir kararın yolculuğu: kavşağı oku → sinir ağı her seçeneği puanlar → en iyisi yanar",
           notlar=(
               "[~40 sn] Yöntemi tek resimde göstereyim. Ajan her 10 saniyede kavşaktaki dedektörlerden 15 ile 23 "
@@ -323,7 +363,7 @@ for i, (b, a) in enumerate(neden):
     metin(s, x + 0.72, 5.92, 3.05, 0.85, a, boyut=13, renk=YAZI)
 
 # ============================================================================= 4 NEDEN BU PROJE
-s = slayt("Neden Bu Proje?", "Sabit süreli ışıklar, o anki trafiğe bakmadan aynı programı tekrar eder",
+s = slayt("neden", "Neden Bu Proje?", "Sabit süreli ışıklar, o anki trafiğe bakmadan aynı programı tekrar eder",
           notlar=(
               "[~40 sn] Bugün kavşaklardaki ışıkların çoğu sabit süreli çalışıyor: yeşil ve kırmızı süreleri önceden "
               "belirlenmiş, o anda yolda kaç araç olduğuna bakmıyor. Boş bir yan yola yeşil yanarken ana yolda "
@@ -349,7 +389,7 @@ metin(s, 6.3, 5.55, 6.2, 1.2, "Her kavşakta ışığı **o anki trafiğe bakara
       boyut=16, renk=BEYAZ)
 
 # ============================================================================= 3 NE YAPTIK
-s = slayt("Nasıl Yaptık? Dört Adımda Proje",
+s = slayt("nasil", "Nasıl Yaptık? Dört Adımda Proje",
           "Gerçek koridoru simülasyonda kurduk, her kavşağa öğrenen bir ajan koyduk, eğittik ve test ettik",
           notlar=(
               "[~40 sn] Projeyi dört adımda özetleyebilirim. Birincisi: koridoru OpenStreetMap haritasından SUMO "
@@ -374,7 +414,7 @@ for i, (n, b, a, gorsel) in enumerate(adimlar):
         ok(s, x + 2.88, 2.2, x + 3.07, 2.2, MAVI, 3)
 
 # ============================================================================= 4 CALISMA ALANI
-s = slayt("Çalışma Alanı: Batıpark–Engiz Koridoru",
+s = slayt("alan", "Çalışma Alanı: Batıpark–Engiz Koridoru",
           "Atatürk Bulvarı boyunca 10 ışıklı kavşak (haritada Batıpark sağda: 1 → 10), her birinde ayrı bir ajan",
           notlar=(
               "[~30 sn] Çalışma alanımız Batıpark’tan Engiz’e uzanan yaklaşık 10,3 kilometrelik koridor. Üzerinde "
@@ -389,7 +429,7 @@ for i, (d, e) in enumerate(bilgi):
 kaynak(s, "Harita verisi: © OpenStreetMap katkıcıları (ODbL). Işık renkleri simülasyondan bir anlık görüntüdür.")
 
 # ============================================================================= 5 KAVSAKLAR SIRALI
-s = slayt("Kavşakların Sıralı Görünümü (SUMO Simülasyonu)",
+s = slayt("kavsaklar", "Kavşakların Sıralı Görünümü (SUMO Simülasyonu)",
           "Batıpark’tan Engiz’e: 1 → 10. Siyah çizgiler yollar, renkli noktalar simülasyondaki araçlar",
           notlar=(
               "[~30 sn] Bunlar simülasyondan gerçek ekran görüntüleri, Batıpark’tan Engiz’e sırayla. Üst sırada ilk beş, "
@@ -411,7 +451,7 @@ for i in range(10):
 kaynak(s, "Görüntüler: sumo-gui sergi görünümü (gorsel/sergi_goster.py). Bina şekilleri © OpenStreetMap katkıcıları.")
 
 # ============================================================================= 6 ARACLAR VE YONTEMLER
-s = slayt("Kullandığımız Araçlar ve Yöntemler",
+s = slayt("araclar", "Kullandığımız Araçlar ve Yöntemler",
           "Simülasyon, kontrol ve öğrenme için açık kaynak araçlar; yöntemler literatürden derlendi",
           notlar=(
               "[~40 sn] Araç tarafında: trafiği Eclipse SUMO ile simüle ettik; Python’dan TraCI arayüzüyle her saniye "
@@ -446,7 +486,7 @@ for i, (b, a, k) in enumerate(yontemler):
     metin(s, 7.05, y + 0.33, 5.6, 0.33, a, boyut=14, renk=YAZI)
 
 # ============================================================================= 7 RL NASIL CALISIR
-s = slayt("Pekiştirmeli Öğrenme Nasıl Çalışır?",
+s = slayt("rl", "Pekiştirmeli Öğrenme Nasıl Çalışır?",
           "Ajan her 10 saniyede trafiğe bakar, bir karar verir, sonucuna göre ceza alır ve zamanla öğrenir",
           notlar=(
               "[~45 sn] Pekiştirmeli öğrenmeyi bir sürücü kursu gibi düşünebiliriz. Ajan önce trafiğe bakıyor: buna "
@@ -475,7 +515,7 @@ for i, (n, b, a) in enumerate(adim):
     metin(s, x + 0.72, 6.08, 2.15, 0.7, a, boyut=13, renk=GRI)
 
 # ============================================================================= 8 YOL HARITASI
-s = slayt("Denediklerimiz ve Neden Bir Sonrakine Geçtik",
+s = slayt("yol", "Denediklerimiz ve Neden Bir Sonrakine Geçtik",
           "Tek kavşakta tablo ile başladık, sorunları ölçerek adım adım asıl yönteme ulaştık",
           notlar=(
               "[~60 sn] Projeye doğrudan son yöntemle başlamadık. Önce Türkiş kavşağında klasik Q-tablosu denedik; "
@@ -507,7 +547,7 @@ metin(s, 0.9, 6.1, 11.6, 0.7, "Her geçişin sebebi bir ölçüm: sorunu önce s
       boyut=17, renk=BEYAZ, dikey=MSO_ANCHOR.MIDDLE, hiza=PP_ALIGN.CENTER)
 
 # ============================================================================= 9 BASARISIZLIK -> COZUM
-s = slayt("Neyde Başarısız Olduk? İlk Modelin (DQL) Üç Sorunu",
+s = slayt("sorun", "Neyde Başarısız Olduk? İlk Modelin (DQL) Üç Sorunu",
           "Ortalama süre %17 kısaldı ama ayrıntılı ölçümde kabul edilemez davranışlar çıktı",
           notlar=(
               "[~60 sn] İlk DQL modelimiz ortalamada sabit ışıktan yüzde 17 hızlı görünüyordu, ama ayrıntıya bakınca üç "
@@ -516,8 +556,8 @@ s = slayt("Neyde Başarısız Olduk? İlk Modelin (DQL) Üç Sorunu",
               "kırmızıda tuttu, araçlar 52 dakika bekledi. İki: ışık sarı yanmadan yeşilden kırmızıya geçiyordu; "
               "senaryo başına 82 acil fren. Üç: bazı yan yollar hiç yeşil almadı, takılan araçları simülasyon zorla "
               "taşıdı. Sağ tarafta her sorun için yeni yöntemde ne değiştirdiğimiz var."))
-satir = [("Kilitlenme", "52 dk", "Turgut Özal koridoru kırmızıda tuttu; eğitim 12.000 s’de bitiyordu, trafik 19.000 s sürüyordu",
-          "Bölümü **19.000 s**’ye uzattık: ajan trafiğin boşalmasını da görüyor"),
+satir = [("Kilitlenme", "52 dk", "Turgut Özal koridoru kırmızıda tuttu; eğitim 3,3 saatte (12.000 s) bitiyordu, trafik 5,3 saat (19.000 s) sürüyordu",
+          "Bölümü **5,3 saate (19.000 s)** uzattık: ajan trafiğin boşalmasını da görüyor"),
          ("Güvensiz geçiş", "82", "Acil fren / senaryo; sarı yanmadan yeşilden kırmızıya 2686 geçiş",
           "Her geçişte doğru **5 s sarı**; sarı hiçbir zaman atlanmıyor"),
          ("Yan yol açlığı", "187", "Takılan araç / senaryo: yan yollar yeşil alamadı, simülasyon aracı zorla taşıdı",
@@ -534,7 +574,7 @@ for i, (b, d, a, c) in enumerate(satir):
     metin(s, 8.15, y + 0.45, 4.4, 1.05, c, boyut=16, renk=YAZI)
 
 # ============================================================================= 10 KALKANLI KORIDOR DQN
-s = slayt("Asıl Yöntem: Kalkanlı Koridor DQN",
+s = slayt("kkdqn", "Asıl Yöntem: Kalkanlı Koridor DQN",
           "Ajan önerir, kalkan denetler, ışık uygulanır; ajan gerçekte uygulanan karardan öğrenir",
           notlar=(
               "[~45 sn] Asıl yöntemimizin döngüsü bu. SUMO’dan durum okunuyor, ajan bir faz öneriyor, bu öneri önce "
@@ -561,7 +601,7 @@ metin(s, 3.0, 3.42, 7.5, 0.4, "ödül / ceza  ·  hafızaya “uygulanan” faz 
 yeni = [("Daha çok görüyor", "Duran / hareketli araç, kırmızı yaşı, komşu kavşak kuyruğu", "DQL: yalnız kuyruk + faz"),
         ("Dört parçalı ödül", "Bekleme + basınç + açlık + faz değiştirme", "DQL: bekleme + faz değiştirme"),
         ("Kalkan eğitimde açık", "90 s kırmızıda bekleyen varsa ona yeşil; ajan bununla öğrenir", "DQL: kural yok"),
-        ("Birlikte eğitim", "10 ajan aynı simülasyonda, 19.000 s’lik bölümler", "DQL: tek tek, 12.000 s")]
+        ("Birlikte eğitim", "10 ajan aynı simülasyonda, 5,3 saatlik (19.000 s) bölümler", "DQL: tek tek, 3,3 saat (12.000 s)")]
 for i, (b, a, eski) in enumerate(yeni):
     x = 0.6 + i * 3.1
     kutu(s, x, 4.1, 2.95, 2.65, ACIK)
@@ -571,7 +611,7 @@ for i, (b, a, eski) in enumerate(yeni):
     metin(s, x + 0.2, 6.2, 2.6, 0.45, eski, boyut=12, renk=GRI, italik=True)
 
 # ============================================================================= 11 DURUM / GIRIS NORONLARI
-s = slayt("Ajan Ne Görüyor? Kavşak Başına Giriş Nöronları",
+s = slayt("durum", "Ajan Ne Görüyor? Kavşak Başına Giriş Nöronları",
           "Giriş sayısı kavşaktaki dedektör grubu sayısına bağlı: üç yollu 15, göbek 21–23 giriş",
           notlar=(
               "[~45 sn] Her kavşaktaki ajanın gördüğü sayıların listesi bu. Her dedektör grubu için iki sayı var: "
@@ -593,7 +633,7 @@ metin(s, 9.35, 5.3, 3.25, 1.45, ["**Ölçekleme:** araç ÷ 40,", "kırmızı ya
       boyut=14, renk=GRI, aralik=2)
 
 # ============================================================================= 12 SINIR AGI
-s = slayt("Sinir Ağı: Neden 128 × 128 ve Neden 3 Çıkış?",
+s = slayt("ag", "Sinir Ağı: Neden 128 × 128 ve Neden 3 Çıkış?",
           "Her kavşakta ayrı ağ: giriş (15–23) → 128 → 128 → 3 · tam bağlantılı katmanlar, ReLU",
           notlar=(
               "[~45 sn] Her kavşakta aynı yapıda ama ayrı bir ağ var. Çıkış 3 nöron, çünkü her kavşağın ışık programında "
@@ -622,7 +662,7 @@ metin(s, 0.6, 6.75, 7.6, 0.3, "Üç yollu (5 kavşak): 15 giriş, 18.947 paramet
       renk=GRI)
 
 # ============================================================================= 13 ODUL-CEZA
-s = slayt("Ödül–Ceza Sistemi: Ödül Ne?",
+s = slayt("odul", "Ödül–Ceza Sistemi: Ödül Ne?",
           "Ödül, cezanın eksi işaretlisidir: ajan cezayı küçültmeye çalışır, en iyi ödül 0’dır",
           notlar=(
               "[~60 sn] ‘Cezayı azaltmak amaç’ dedik; peki ödül ne? Bizde ayrı bir artı puan yok: ödül, cezanın "
@@ -652,7 +692,7 @@ for i, (b, tanim, engel, r, durum) in enumerate(terim):
     metin(s, x + 0.2, 6.3, 2.6, 0.35, durum, boyut=12, renk=YESIL if durum == "yeni" else GRI, kalin=True)
 
 # ============================================================================= 14 ODUL ORANLARI
-s = slayt("Ödülün Parçaları: Hangi Ceza Ne Kadar Yer Tutuyor?",
+s = slayt("odul_pay", "Ödülün Parçaları: Hangi Ceza Ne Kadar Yer Tutuyor?",
           "Ana eğitimin ilk ve son bölümünde maliyetin dağılımı (10 ajanın tüm kararlarının ortalaması)",
           notlar=(
               "[~45 sn] Bu grafik eğitim kayıtlarından: maliyetin dört parçasının payı. İlk bölümde ajan rastgele "
@@ -673,7 +713,7 @@ metin(s, 7.1, 5.4, 5.45, 1.4, [
     "bozmasın."], boyut=15)
 
 # ============================================================================= 15 KALKAN
-s = slayt("Güvenlik Kalkanı: Kural Ne Zaman Devreye Giriyor?",
+s = slayt("kalkan", "Güvenlik Kalkanı: Kural Ne Zaman Devreye Giriyor?",
           "Kural eğitimde de açık; ajan kuralı tetiklemeyen davranışı kendisi öğreniyor",
           notlar=(
               "[~45 sn] Kalkan basit bir kural: bir yön 90 saniyedir kırmızıysa ve orada bekleyen araç varsa, ajan ne "
@@ -701,7 +741,7 @@ rakam(s, 8.0, 1.7, 4.73, "984 → 59", "Eğitimde bölüm başına kalkan müdah
 rakam(s, 8.0, 3.35, 4.73, "%1,2 – 4,8", "Final testte kararların kalkanca değiştirilen oranı", renk=MAVI, boyut=36)
 
 # ============================================================================= 16 KARAR ORNEKLERI
-s = slayt("Hangi Durumda Ne Karar Veriyor?",
+s = slayt("karar", "Hangi Durumda Ne Karar Veriyor?",
           "Eğitilmiş modele (Türkiş kavşağı) elle kurulmuş dört trafik durumu verildi; çubuklar ağın gerçek çıktısı",
           notlar=(
               "[~50 sn] Ajanın nasıl düşündüğünü görmek için eğitilmiş Türkiş modeline dört durum verdik. Çubuklar "
@@ -718,7 +758,7 @@ metin(s, 0.9, 5.7, 11.6, 1.05, [
     dikey=MSO_ANCHOR.MIDDLE)
 
 # ============================================================================= 17 PARAMETRELER 1
-s = slayt("Parametreler Neden Bu Değerde? (1/2) Trafik ve Güvenlik",
+s = slayt("param1", "Parametreler Neden Bu Değerde? (1/2) Trafik ve Güvenlik",
           "Çoğu değer gözlenen bir sorundan ya da mevcut sinyal programından geliyor; deneme-yanılma ile değil",
           notlar=(
               "[~45 sn] Parametreleri neden böyle seçtik? Trafik tarafındakilerin çoğu bir sebebe dayanıyor. Sarı 5 "
@@ -742,7 +782,7 @@ tablo(s, 0.6, 1.65, [2.7, 1.6, 6.0, 1.83], [
 ], satir_h=0.62, boyut=14)
 
 # ============================================================================= 18 PARAMETRELER 2
-s = slayt("Parametreler Neden Bu Değerde? (2/2) Öğrenme",
+s = slayt("param2", "Parametreler Neden Bu Değerde? (2/2) Öğrenme",
           "Öğrenme ayarları DQN literatüründe yaygın değerler; bazıları ilk modeldeki sorunlara göre düzeltildi",
           notlar=(
               "[~45 sn] Öğrenme tarafında dürüst olmak gerekirse sistematik bir hiperparametre taraması yapmadık; "
@@ -768,7 +808,7 @@ metin(s, 0.85, 6.55, 11.7, 0.5, "Bileşenlerin etkisi **ablasyonla** ölçüldü
       "eğitildi.", boyut=14, dikey=MSO_ANCHOR.MIDDLE)
 
 # ============================================================================= 19 SURELER
-s = slayt("Süreler: Simülasyon, Eğitim ve Test",
+s = slayt("sureler", "Süreler: Simülasyon, Eğitim ve Test",
           "Bir bölüm 5 saatlik trafiği ~20 dakikada simüle ediyor; tüm eğitimler ~100 saat sürdü",
           notlar=(
               "[~40 sn] Sürelerden bahsedeyim. Simülasyon saniye saniye ilerliyor, ajan 10 saniyede bir karar veriyor. "
@@ -789,31 +829,42 @@ for i, (d, e) in enumerate(sure):
 resim(s, G / "sekil_ogrenme.png", 5.5, 1.55, w=7.25, h=5.25)
 
 # ============================================================================= 20 SONUCLAR
-s = slayt("Sonuçlar: Final Test",
+s = slayt("sonuclar", "Sonuçlar: Final Test",
           "Eğitimde hiç kullanılmamış 10 senaryo × 3 trafik yoğunluğu; koridoru baştan sona geçen 100 test aracı",
           notlar=(
               "[~50 sn] Final testte yöntemleri eğitimde hiç görülmemiş on senaryoda ve üç yoğunlukta karşılaştırdık. "
-              "Düşük trafikte koridor süresi sabit programa göre yüzde 22 kısaldı ve ağdaki tüm araçların gecikmesi "
-              "133 saniyeden 48 saniyeye indi. Orta trafikte, doğru trafikte yeniden eğitilen modeller koridoru "
-              "ortalama 837 saniye, yaklaşık yüzde 32 kısalttı. Yüksek trafik bilerek aşırı yoğun; orada kesin bir "
-              "üstünlük iddia etmiyoruz. Güvenlik tarafında sarısız geçiş ve acil fren sıfır."))
-resim(s, G / "sekil_final_sure.png", 0.5, 1.6, w=7.7, h=5.2)
-rakam(s, 8.5, 1.65, 4.23, "%22", "Düşük trafik: 20,5 → 15,9 dk\u00a0· p\u00a0=\u00a00,001", renk=YESIL, h=1.25, boyut=34)
-rakam(s, 8.5, 3.0, 4.23, "−837 s", "Orta trafik, doğru trafikte eğitim: ~%32 · p\u00a0=\u00a00,002", renk=MAVI, h=1.25, boyut=34)
-rakam(s, 8.5, 4.35, 4.23, "0", "Sarısız geçiş ve acil fren (her yoğunlukta)", renk=YESIL, h=1.25, boyut=34)
-kutu(s, 8.5, 5.7, 4.23, 1.1, ACIK)
-metin(s, 8.7, 5.72, 3.9, 1.06, "**Yüksek trafik:** sonuç eğitime bağlı; kesin üstünlük iddia edilmiyor.",
-      boyut=14, dikey=MSO_ANCHOR.MIDDLE)
+              "Üç yoğunlukta da koridor süresi sabit programa göre kısaldı. Düşük trafikte yüzde 22: 20,5 dakikadan 15,9 "
+              "dakikaya. Orta trafikte doğru talepte yeniden eğitilen modellerle yüzde 32: 43 dakikadan 29 dakikaya, "
+              "yani yaklaşık 14 dakika. Yüksek trafikte yüzde 9: 51 dakikadan 46 dakikaya; yüksek trafik bilerek aşırı "
+              "yoğun tutuldu, orada ana modelin farkı istatistiksel olarak anlamlı değil ama doğru talepte eğitilen "
+              "modellerinki anlamlı. Güvenlik tarafında sarısız geçiş ve acil fren sıfır."))
+resim(s, G / "sekil_final_sure.png", 0.5, 1.6, w=7.6, h=4.9)
+seviye = [("−%22", "Düşük trafik", "20,5 dk (1230 s) → 15,9 dk (957 s)",
+           "Ana model · anlamlı (p\u00a0=\u00a00,001)", YESIL),
+          ("−%32", "Orta trafik", "43,0 dk (2582 s) → 29,1 dk (1745 s)",
+           "~14 dk (837 s) daha kısa · doğru talepte eğitim · anlamlı (p\u00a0=\u00a00,002)", MAVI),
+          ("−%9", "Yüksek trafik", "51,0 dk (3059 s) → 46,3 dk (2779 s)",
+           "Doğru talepte eğitim · anlamlı (p\u00a0=\u00a00,030); ana model −%11, anlamlı değil", KOYU_MAVI)]
+for i, (d, b, sure_y, ek, r) in enumerate(seviye):
+    y = 1.6 + i * 1.62
+    kutu(s, 8.35, y, 4.38, 1.48, ACIK)
+    metin(s, 8.5, y + 0.12, 1.45, 0.7, d, boyut=30, font=BASLIK_FONT, kalin=True, renk=r)
+    metin(s, 9.95, y + 0.08, 2.75, 0.35, b, boyut=16, kalin=True, renk=LACIVERT)
+    metin(s, 9.95, y + 0.42, 2.75, 0.35, sure_y, boyut=13, renk=YAZI)
+    metin(s, 8.5, y + 0.82, 4.15, 0.62, ek, boyut=12, renk=GRI, aralik=0)
+kutu(s, 0.6, 6.6, 12.13, 0.45, ACIK_YESIL)
+metin(s, 0.85, 6.6, 11.7, 0.45, "Her yoğunlukta sarısız geçiş ve acil fren **0**. Oranlar sabit süreli programa göre; "
+      "doğru talepte eğitilen modeller aynı 7 test senaryosunda karşılaştırıldı.", boyut=13, dikey=MSO_ANCHOR.MIDDLE)
 
 # ============================================================================= 21 SONUC
-s = slayt("Sonuç", koyu=True, notlar=(
+s = slayt("sonuc", "Sonuç", koyu=True, notlar=(
     "[~30 sn] Özetle: deneyerek öğrenen bir trafik ışığı kontrolü geliştirdik. İlk modelin kilitlenme, sarısız "
-    "geçiş ve yan yol açlığı sorunlarını ölçüp tek tek çözdük. Düşük trafikte koridor yüzde 22 hızlandı, orta "
-    "trafikte doğru talepte eğitimle 837 saniye kısaldı, güvenlik ihlali sıfır ve başarıyı kural değil öğrenme "
+    "geçiş ve yan yol açlığı sorunlarını ölçüp tek tek çözdük. Koridor süresi düşük trafikte yüzde 22, orta trafikte "
+    "yüzde 32, yüksek trafikte yüzde 9 kısaldı; güvenlik ihlali sıfır ve başarıyı kural değil öğrenme "
     "sağlıyor. Sınırlamamız: sonuçlar simülasyon ve talep sentetik. Teşekkür ederim."))
 bulgu = [("Ne yaptık?", "10 kavşaklı koridorda her ışığı kendi kararını veren, birlikte eğitilmiş yapay zekâ ajanları"),
          ("Neyi çözdük?", "İlk modelin kilitlenme, sarısız geçiş ve yan yol açlığı sorunları → 0 acil fren, 0 sarısız geçiş"),
-         ("Ne kazandık?", "Düşük trafikte koridor **%22** hızlı; orta trafikte doğru eğitimle **−837 s**"),
+         ("Ne kazandık?", "Koridor süresi düşük trafikte **%22**, orta **%32** (~14 dk), yüksek **%9** kısaldı"),
          ("Kim karar veriyor?", "Kalkan kararların yalnız **%1,2–4,8**’ine dokunuyor: başarı öğrenmeden geliyor")]
 for i, (b, a) in enumerate(bulgu):
     y = 1.45 + i * 1.05
@@ -826,7 +877,7 @@ metin(s, 0.95, 5.85, 11.5, 0.95, "**Sınırlama:** tüm sonuçlar SUMO simülasy
       "kalibrasyon ve kontrollü saha testi sonraki adım.", boyut=16, renk=BEYAZ, dikey=MSO_ANCHOR.MIDDLE)
 
 # ============================================================================= 22 TESEKKUR
-s = slayt(koyu=True, notlar="Dinlediğiniz için teşekkür ederim. Sorularınızı yanıtlamaya hazırım.")
+s = slayt("tesekkur", koyu=True, notlar="Dinlediğiniz için teşekkür ederim. Sorularınızı yanıtlamaya hazırım.")
 kutu(s, W / 2 - 0.75, 1.2, 1.5, 1.5, BEYAZ, sekil=MSO_SHAPE.OVAL)
 resim(s, G / "samu_logo.png", W / 2 - 0.66, 1.29, 1.32, 1.32)
 metin(s, 0.6, 3.05, W - 1.2, 1.0, "Teşekkürler", boyut=48, font=BASLIK_FONT, kalin=True, renk=BEYAZ,
@@ -841,7 +892,6 @@ prs.save(CIKTI)
 print("yazildi:", CIKTI, "slayt:", len(prs.slides))
 
 # ----------------------------------------------------------------------------- PDF (PowerPoint varsa)
-import subprocess  # noqa: E402
 
 pdf = CIKTI.with_suffix(".pdf")
 komut = ("$pp = New-Object -ComObject PowerPoint.Application; "
