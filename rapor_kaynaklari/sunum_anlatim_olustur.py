@@ -340,7 +340,7 @@ for i, (b, a, c) in enumerate(adimlar3):
     if i < 3:
         ok(s, x + 2.8, 3.0, x + 3.05, 3.0, MAVI, 3)
 resim(s, G3 / "kavsak_04.png", 0.75, 2.25, w=2.45, h=1.55)
-resim(s, G2 / "sekil_mimari.png", 3.85, 2.25, w=2.45, h=1.55)
+resim(s, G3 / "mimari.png", 3.85, 2.25, w=2.45, h=1.55)
 qd = [("Ana", -0.96, True), ("Dönüş", -1.05, False), ("Yan", -1.20, False)]
 for j, (ad, v, sec) in enumerate(qd):
     hh = 0.3 + (v + 1.30) * 1.9
@@ -399,7 +399,7 @@ s = slayt("nasil", "Nasıl Yaptık? Dört Adımda Proje",
               "senaryoda ve üç trafik yoğunluğunda sabit süreli ışıklarla karşılaştırdık."))
 adimlar = [("1", "Modelle", "Koridoru OpenStreetMap’ten SUMO’ya aktar, 10 kavşağı ve dedektörleri düzenle",
             G3 / "kavsak_02.png"),
-           ("2", "Ajan koy", "Her kavşağa bir sinir ağı: trafiğe bak, 3 yeşil fazdan birini seç", G2 / "sekil_mimari.png"),
+           ("2", "Ajan koy", "Her kavşağa bir sinir ağı: trafiğe bak, 3 yeşil fazdan birini seç", G3 / "mimari.png"),
            ("3", "Eğit", "10 ajan aynı simülasyonda birlikte; 30 bölüm, deneme-yanılma ile", G / "sekil_ogrenme.png"),
            ("4", "Test et", "Hiç görülmemiş 10 senaryo × 3 yoğunluk; sabit ışıkla karşılaştır", G / "sekil_final_sure.png")]
 for i, (n, b, a, gorsel) in enumerate(adimlar):
@@ -612,13 +612,13 @@ for i, (b, a, eski) in enumerate(yeni):
 
 # ============================================================================= 11 DURUM / GIRIS NORONLARI
 s = slayt("durum", "Ajan Ne Görüyor? Kavşak Başına Giriş Nöronları",
-          "Giriş sayısı kavşaktaki dedektör grubu sayısına bağlı: üç yollu 15, göbek 21–23 giriş",
+          "Giriş sayısı kavşaktaki dedektör grubu sayısına bağlı: üç yollu kavşakta 15, göbekte 23 giriş",
           notlar=(
               "[~45 sn] Her kavşaktaki ajanın gördüğü sayıların listesi bu. Her dedektör grubu için iki sayı var: "
-              "duran araç ve hareket eden araç. Üç yollu kavşakta 3 grup, göbekte 6 ya da 7 grup olduğu için giriş "
+              "duran araç ve hareket eden araç. Üç yollu kavşakta 3 grup, göbekte 7 grup olduğu için giriş "
               "sayısı farklı. Bunlara her faz için ‘kaç saniyedir yeşil almadı’ bilgisi, şu anki faz, fazın kaç "
               "saniyedir yandığı ve önceki ile sonraki kavşağın ana yol kuyruğu ekleniyor. Böylece üç yollu "
-              "kavşakta 15, Yeşilyurt’ta 21, diğer göbeklerde 23 giriş nöronu oluyor. Tüm değerler 0 ile 1 civarına "
+              "kavşakta 15, göbeklerde 23 giriş nöronu oluyor. Tüm değerler 0 ile 1 civarına "
               "ölçekleniyor ki ağ daha kolay öğrensin."))
 resim(s, G3 / "giris_noron.png", 0.5, 1.55, w=8.4, h=5.25)
 kutu(s, 9.15, 1.6, 3.58, 5.2, ACIK)
@@ -642,7 +642,7 @@ s = slayt("ag", "Sinir Ağı: Neden 128 × 128 ve Neden 3 Çıkış?",
               "girişler zaten az sayıda ve anlamlı, büyük bir ağa gerek yok, küçük ağ hızlı ve kararlı öğreniyor. "
               "Asıl sebep adil karşılaştırma: ağı aynı bırakınca iyileşmenin ağdan değil, durum, ödül ve kalkandan "
               "geldiği görülüyor. Ayrı bir ağ boyutu taraması yapmadık. Bir göbek ağında yaklaşık 20 bin parametre var."))
-resim(s, G2 / "sekil_mimari.png", 0.5, 1.55, w=7.6, h=3.7)
+resim(s, G3 / "mimari.png", 0.5, 1.55, w=7.6, h=3.7)
 kutu(s, 8.4, 1.6, 4.33, 1.95, ACIK)
 metin(s, 8.6, 1.7, 4.0, 0.4, "Neden 3 çıkış?", boyut=18, kalin=True, renk=LACIVERT)
 metin(s, 8.6, 2.12, 4.0, 1.4, "Her kavşağın programı 6 fazlı: **3 yeşil + 3 sarı**. Ajan yalnız yeşili seçer; sarıyı "
@@ -656,9 +656,9 @@ metin(s, 8.6, 4.22, 4.0, 2.55, [
     "• Boyut taraması yapılmadı"], boyut=14, aralik=4)
 tablo(s, 0.6, 5.45, [3.6, 1.2, 1.2, 1.6],
       [["Kavşak tipi", "Giriş", "Çıkış", "Parametre"],
-       ["Göbek (4 kavşak)", "23", "3", "19.971"],
-       ["Yeşilyurt AVM (göbek)", "21", "3", "19.715"]], satir_h=0.42, boyut=14)
-metin(s, 0.6, 6.75, 7.6, 0.3, "Üç yollu (5 kavşak): 15 giriş, 18.947 parametre · 10 ağın toplamı 194.334", boyut=12,
+       ["Göbek (5 kavşak)", "23", "3", "19.971"],
+       ["Üç yollu (5 kavşak)", "15", "3", "18.947"]], satir_h=0.42, boyut=14)
+metin(s, 0.6, 6.75, 7.6, 0.3, "Her kavşağın ağı ayrı · 10 ağın toplamı 194.590 parametre", boyut=12,
       renk=GRI)
 
 # ============================================================================= 13 ODUL-CEZA

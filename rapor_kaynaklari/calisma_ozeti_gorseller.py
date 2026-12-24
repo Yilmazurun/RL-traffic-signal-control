@@ -57,10 +57,10 @@ def kutu(ax, x, y, w, h, metin, renk, yazi="white", boyut=9.5, kalin=False):
 
 
 # --- Sekil: sinir agi mimarisi ----------------------------------------------
-def mimari():
+def mimari(giris_yazi="15, 21 veya 23", cikti=None):
     fig, ax = plt.subplots(figsize=(7.4, 3.6))
     ax.axis("off"); ax.grid(False)
-    katmanlar = [(0.0, 9, "Giriş katmanı\n15, 21 veya 23 nöron\n(durum vektörü)", GRI),
+    katmanlar = [(0.0, 9, f"Giriş katmanı\n{giris_yazi} nöron\n(durum vektörü)", GRI),
                  (2.6, 12, "Gizli katman 1\n128 nöron\nReLU", MAVI),
                  (5.2, 12, "Gizli katman 2\n128 nöron\nReLU", MAVI),
                  (7.8, 3, "Çıkış katmanı\n3 nöron\n(her eylemin Q değeri)", KOYU_MAVI)]
@@ -88,7 +88,7 @@ def mimari():
     ax.text(4.0, 2.15, "Her kavşakta ayrı bir ağ  •  tam bağlantılı (Linear) katmanlar  •  "
             "en büyük Q değerli eylem seçilir", ha="center", fontsize=9, color=YAZI2)
     ax.set_xlim(-0.6, 10.3); ax.set_ylim(-3.1, 2.4)
-    fig.savefig(CIKTI / "sekil_mimari.png"); plt.close(fig)
+    fig.savefig(cikti or CIKTI / "sekil_mimari.png"); plt.close(fig)
 
 
 # --- Sekil: durum vektorunun bilesenleri -------------------------------------

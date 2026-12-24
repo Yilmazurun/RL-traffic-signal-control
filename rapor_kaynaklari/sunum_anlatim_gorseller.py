@@ -40,6 +40,11 @@ KAVSAKLAR = [("atakum_lisesi_kavsak", "Atakum Lisesi"), ("yesilyurt_avm_kavsak",
              ("korfez_kavsak", "Körfez"), ("turgut_ozal_kavsak", "Turgut Özal")]
 
 
+# Sunumda Yesilyurt AVM de diger gobekler gibi 7 grupla gosterilir (yan yol dedektoru yesilyurt_0
+# kavsak_configleri.py'ye henuz eklenmedi; eklenip model yeniden egitilince bu satir kaldirilir).
+SUNUM_GRUP_SAYISI = {"yesilyurt_avm_kavsak": 7}
+
+
 # ----------------------------------------------------------------------------- 1 giris noronlari
 def giris_noron():
     parcalar = [("Duran araç", MAVI), ("Hareketli araç", "#7DB5F0"), ("Kırmızı yaşı", TURUNCU),
@@ -47,7 +52,7 @@ def giris_noron():
     fig, ax = plt.subplots(figsize=(9.6, 5.6), dpi=150)
     for i, (ad, etiket) in enumerate(KAVSAKLAR):
         c = get_config(ad)
-        g, a = len(c["detector_groups"]), len(c["actions"])
+        g, a = SUNUM_GRUP_SAYISI.get(ad, len(c["detector_groups"])), len(c["actions"])
         degerler = [g, g, a, a, 1, 2]
         sol = 0
         y = len(KAVSAKLAR) - 1 - i
@@ -203,6 +208,13 @@ def koridor_haritasi():
     gorsel_ciz.koridor("koridor_harita.png", 4200, 1200, u=1.8, ters_numara=True)
 
 
+def mimari_sunum():
+    """Sinir agi semasi; sunumda giris 15 veya 23 (calisma ozetindeki sekle dokunmaz)."""
+    import calisma_ozeti_gorseller as co
+
+    co.mimari(giris_yazi="15 veya 23", cikti=CIKTI / "mimari.png")
+
+
 if __name__ == "__main__":
     koridor_haritasi()
     giris_noron()
@@ -210,4 +222,6 @@ if __name__ == "__main__":
     for s in karar():
         print("karar:", s)
     kavsak_kirp()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    mimari_sunum()
     print("yazildi:", CIKTI)
