@@ -377,7 +377,8 @@ def ana_yon_durumu(tl):
     return "y" if any(c in "yY" for c in en) else "r"
 
 
-def koridor(ad, px_w, px_h, dikey=False, u=2.2):
+def koridor(ad, px_w, px_h, dikey=False, u=2.2, ters_numara=False):
+    """ters_numara: numaralar Batipark=1 ... Turgut Ozal=10 (sunum sirasi)."""
     global U
     U = u
     kv = json.load(open(KOK / "gorsel" / "sumo_kavsaklar.json"))
@@ -427,7 +428,7 @@ def koridor(ad, px_w, px_h, dikey=False, u=2.2):
         h = 92 * SS * U
         nr = 18 * SS * U
         f = font(17, True)
-        t = str(i + 1)
+        t = str(len(KORIDOR) - i if ters_numara else i + 1)
         if not dikey:
             yukari = i % 2 == 0
             hx = px
