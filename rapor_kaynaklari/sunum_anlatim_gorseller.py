@@ -4,6 +4,7 @@ Sayilar koddan ve egitim kayitlarindan gelir:
 - giris_noron.png : kavsak basina giris noronu (DQL_koridor/koridor_ajan.py state_size, kavsak_configleri.py)
 - odul_pay.png    : maliyet terimlerinin payi (DQL_koridor/egitimler/ana/egitim_log.csv, bolum 1 ve 30)
 - karar.png       : egitilmis ana modelin Turkis kavsagindaki Q degerleri (elle kurulan 4 durum)
+- final_sure.png  : final test, sabit ve Kalkanli Koridor DQN ana model (koridor_olcumleri/final_sonuclar)
 - kavsak_XX.png   : gorsel/kontrol/ altindaki SUMO ekran goruntulerinin kavsak cevresi kirpilmis hali
 Calistirma (proje kokunden):  python rapor_kaynaklari/sunum_anlatim_gorseller.py
 """
@@ -215,7 +216,46 @@ def mimari_sunum():
     co.mimari(giris_yazi="15 veya 23", cikti=CIKTI / "mimari.png")
 
 
+def final_sure():
+    """Final test: sabit sureli ve Kalkanli Koridor DQN (ana model) - ayni 10 test tohumu, uc profil.
+    Tum oranlar tek modelden gelir (duzeltilmis talepte egitilen modeller ek slaytlarda)."""
+    satirlar = list(csv.DictReader(open(KOK / "koridor_olcumleri/final_sonuclar/tum_kosular.csv", encoding="utf-8")))
+    profiller = [("dusuk", "Düşük trafik"), ("orta", "Orta trafik"), ("yuksek", "Yüksek trafik")]
+    sonuc = []
+    for p, _ in profiller:
+        d = {y: {s["tohum"]: float(s["test_mean_network_time"]) for s in satirlar
+                 if s["profil"] == p and s["yontem"] == y} for y in ("sabit", "dqlk_ana")}
+        ortak = sorted(set(d["sabit"]) & set(d["dqlk_ana"]))
+        a = np.mean([d["sabit"][t] for t in ortak]) / 60
+        b = np.mean([d["dqlk_ana"][t] for t in ortak]) / 60
+        sonuc.append((a, b, len(ortak)))
+    fig, ax = plt.subplots(figsize=(7.6, 4.9), dpi=150)
+    gen = 0.36
+    for i, (a, b, _) in enumerate(sonuc):
+        for x, v, renk in ((i - gen / 2, a, GRI), (i + gen / 2, b, MAVI)):
+            ax.bar(x, v, width=gen * 0.94, color=renk)
+            ax.text(x, v + 0.8, f"{v:.1f}".replace(".", ","), ha="center", fontsize=15, color=LACIVERT)
+        ax.text(i, max(a, b) + 6.0, f"−%{100 * (1 - b / a):.0f}", ha="center", fontsize=19,
+                fontweight="bold", color=[YESIL, MAVI, LACIVERT][i])
+    ax.bar([0], [0], color=GRI, label="Sabit süreli")
+    ax.bar([0], [0], color=MAVI, label="Kalkanlı Koridor DQN")
+    ax.set_xticks(range(3))
+    ax.set_xticklabels([ad for _, ad in profiller], fontsize=15)
+    ax.set_ylabel("Koridorda geçen süre (dk)", fontsize=14, color="#5F6670")
+    ax.set_ylim(0, 66)
+    ax.grid(axis="y", color="#E3E7ED")
+    ax.set_axisbelow(True)
+    ax.legend(loc="upper left", frameon=False, fontsize=15)
+    fig.tight_layout()
+    fig.savefig(CIKTI / "final_sure.png", bbox_inches="tight")
+    plt.close(fig)
+    return sonuc
+
+
 if __name__ == "__main__":
+    print("final:", final_sure())
+    if "final" in sys.argv:
+        sys.exit(0)
     koridor_haritasi()
     giris_noron()
     print("odul:", odul_pay())

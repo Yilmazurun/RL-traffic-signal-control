@@ -45,9 +45,9 @@ YONTEM = ("Ağ OpenStreetMap’ten türetildi; 5 kavşak göbek, 5’i üç yoll
           "kalır, her geçişte 5 s sarı yanar. Ödül; bekleme, basınç ve açlık terimlerinin birleşimidir. "
           "**Kalkan**, ≥90 s kırmızıda bekleyen araç varsa kararı değiştirir ve eğitimde de açıktır. 10 ajan "
           "aynı simülasyonda 30 bölüm birlikte eğitildi.")
-BULGU = ("Ölçüt, koridoru baştan sona geçen aracın ağda geçirdiği süredir; üç trafik profili ve eğitimden ayrı 10 "
-         "test tohumu kullanıldı. Düşük trafikte süre **20,5 → 15,9 dk** indi, ağ geneli gecikme 133 s’den 48 s’ye "
-         "düştü. Düzeltilmiş talepte eğitilen model orta trafikte **%32** kazanç sağladı (Holm p = 0,002).")
+BULGU = ("Ölçüt, koridoru baştan sona geçen aracın ağda geçirdiği süredir (10 test tohumu). Süre düşük trafikte "
+         "**20,5 → 15,9 dk** (−%22, Holm p = 0,001), orta trafikte 42,8 → 38,7 dk (−%10), yüksek trafikte "
+         "51,5 → 46,0 dk (−%11) kısaldı; son iki fark istatistiksel olarak anlamlı değildir.")
 GUVENLIK = ("DQL koşu başına 2087–3830 sarısız geçiş ve 35–65 acil duruş üretirken Kalkanlı Koridor DQN’de "
             "ikisi de sıfırdır. Kalkan kararların yalnız **%1,2–4,8**’ini değiştirdi; “yalnız kural” kontrolünde "
             "bu oran %14–15’tir: başarı öğrenmeden gelmektedir.")

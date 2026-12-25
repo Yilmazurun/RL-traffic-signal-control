@@ -49,8 +49,8 @@ SEKIL1 = ("Karar döngüsü: ajan fazı seçer, kalkan ≥90 s kırmızıyı ön
 ADIMLAR = [["Durumu", "gözle"], ["Fazı seç", "(DQN)"], ["Kalkanla", "denetle"], ["Ödülle", "öğren"]]
 
 BULGU = ("Ölçüt, koridoru baştan sona geçen aracın ağda geçirdiği süredir. Düşük trafikte süre "
-         "**20,5 → 15,9 dk** indi; düzeltilmiş talepte eğitilen model orta trafikte **%32** kazanç "
-         "sağladı (Holm p = 0,002).")
+         "**20,5 → 15,9 dk** indi (−%22); orta trafikte −%10, yüksek trafikte −%11 kısaldı, bu iki fark "
+         "anlamlı değildir.")
 
 TABLO1 = ("10 test senaryosunda ortalama koridor süresi (dk). Önerilen: Kalkanlı Koridor DQN; "
           "fark düşük trafikte anlamlıdır (Holm p = 0,001).")
@@ -61,9 +61,8 @@ TABLO = [["Düşük", "20,5", "15,9", "−%22"],
 
 # grafik: ortalama koridor suresi, dk
 GRAFIK = {"Sabit süreli": [20.5, 42.8, 51.5],
-          "Kalkanlı Koridor DQN": [15.9, 38.7, 46.0],
-          "Düzeltilmiş talepte eğitim": [19.8, 29.1, 46.3]}
-GRAFIK_RENK = ["A6A6A6", "235C8D", "3585C1"]
+          "Kalkanlı Koridor DQN": [15.9, 38.7, 46.0]}
+GRAFIK_RENK = ["A6A6A6", "235C8D"]
 
 SEKIL2 = ("SUMO’daki koridordan dört kavşak (soldan sağa): Atakum Lisesi, Yeşilyurt AVM, Türkiş, "
           "Turgut Özal. Kalkan ajan kararlarının yalnız %1,2–4,8’ini değiştirdi; sarısız geçiş ve acil "

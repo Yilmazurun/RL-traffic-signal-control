@@ -292,7 +292,7 @@ s = slayt("proje", "Projem Tek Bakışta",
               "var. Ajan her 10 saniyede kavşağa bakıyor ve üç seçenekten birini seçiyor: örneğin ana yola, dönüşe "
               "ya da yan yola yeşil yakmak. Kullandığım yöntem Double DQN, yani derin pekiştirmeli öğrenme; ajan "
               "kararlarını deneme-yanılmayla, cezayı azaltarak öğreniyor. Üstüne bir güvenlik kalkanı ekledim. Sonuçta "
-              "koridor süresi düşük trafikte yüzde 22, orta trafikte yüzde 32, yüksek trafikte yüzde 9 kısaldı ve hiç "
+              "koridor süresi düşük trafikte yüzde 22, orta trafikte yüzde 10, yüksek trafikte yüzde 11 kısaldı ve hiç "
               "acil fren olmadı. Şimdi yöntemi kısaca, sonra da detayları anlatacağım."))
 kutu(s, 0.6, 1.2, 12.13, 0.95, LACIVERT)
 metin(s, 0.9, 1.2, 11.6, 0.95, "Batıpark’tan Turgut Özal’a kadar **10 ışıklı kavşağı**, o anki trafiğe bakarak karar veren "
@@ -302,7 +302,7 @@ resim(s, G3 / "koridor_harita.png", 0.6, 2.3, w=12.13, h=2.35)
 kart4 = [("10 kavşak = 10 ajan", "Her kavşakta kendi sinir ağı olan ayrı bir ajan; komşu kavşakların kuyruğunu da görür", MAVI),
          ("Her 10 s’de 3 seçenek", "", YESIL),
          ("Yöntem: Double DQN", "Derin pekiştirmeli öğrenme: ajan cezayı azaltarak öğrenir; üstünde güvenlik kalkanı", KOYU_MAVI),
-         ("Sonuç", "Koridor süresi düşük trafikte **−%22**, orta **−%32**, yüksek **−%9**; **0** acil fren", TURUNCU)]
+         ("Sonuç", "Koridor süresi düşük trafikte **−%22**, orta **−%10**, yüksek **−%11**; **0** acil fren", TURUNCU)]
 for i, (b, a, r) in enumerate(kart4):
     x = 0.6 + i * 3.1
     kutu(s, x, 4.8, 2.95, 2.0, ACIK)
@@ -401,7 +401,7 @@ adimlar = [("1", "Modelle", "Koridoru OpenStreetMap’ten SUMO’ya aktar, 10 ka
             G3 / "kavsak_02.png"),
            ("2", "Ajan koy", "Her kavşağa bir sinir ağı: trafiğe bak, 3 yeşil fazdan birini seç", G3 / "mimari.png"),
            ("3", "Eğit", "10 ajan aynı simülasyonda birlikte; 30 bölüm, deneme-yanılma ile", G / "sekil_ogrenme.png"),
-           ("4", "Test et", "Hiç görülmemiş 10 senaryo × 3 yoğunluk; sabit ışıkla karşılaştır", G / "sekil_final_sure.png")]
+           ("4", "Test et", "Hiç görülmemiş 10 senaryo × 3 yoğunluk; sabit ışıkla karşılaştır", G3 / "final_sure.png")]
 for i, (n, b, a, gorsel) in enumerate(adimlar):
     x = 0.6 + i * 3.1
     kutu(s, x, 1.7, 2.85, 5.0, ACIK)
@@ -524,15 +524,15 @@ s = slayt("yol", "Denediklerimiz ve Neden Bir Sonrakine Geçtik",
               "çevirip on kavşağa genişlettik. Koridor ölçümünde bu model ortalamada iyi göründü ama üç ciddi sorun "
               "çıktı; birazdan anlatacağım. Önce modele sonradan kural ekledik; işe yaradı ama iyi sonucu çoğunlukla "
               "kural sağlıyordu. Öğrenmesiz Max-Pressure yöntemini de denedik, bu koridorda başarısız oldu. Sonunda "
-              "asıl yöntemimiz Kalkanlı Koridor DQN’i geliştirdik. Son olarak test trafiğinde bir hata bulduk, "
-              "düzelttik ve modeli doğru trafikte yeniden eğitip final testi yaptık."))
+              "asıl yöntemimiz Kalkanlı Koridor DQN’i geliştirdik. Son olarak test trafiğinde bir giriş kuyruğu "
+              "hatası bulduk, düzelttik ve bütün yöntemleri bu düzeltilmiş trafikte aynı on senaryoda test ettik."))
 yol = [("Q-tablosu", "Türkiş, tek kavşak", "192 durumluk tablo trafiği çok kaba gösteriyor → sinir ağı", GRI),
        ("DQL – kuyruk", "Türkiş, tek kavşak", "Sinir ağı çalıştı → ödülü bekleme yapıp 10 kavşağa yay", GRI),
        ("DQL – bekleme", "10 kavşak, ayrı ayrı", "%17 hızlı ama kilitlenme, sarısız geçiş, açlık", KIRMIZI),
        ("DQL + kural", "Sonradan güvenlik katmanı", "Sorun çözüldü ama kural 885 kez/senaryo devrede", TURUNCU),
        ("Max-Pressure", "Öğrenmesiz yöntem", "Bu koridorda 97 dk: yan yollar tıkandı", TURUNCU),
        ("Kalkanlı Koridor DQN", "Asıl yöntem", "Kuralı eğitime kattık, 10 ajan birlikte öğrendi", MAVI),
-       ("Final test", "Hata düzeltildi", "Giriş kuyruğu hatası bulundu; doğru trafikte yeniden eğitim", YESIL)]
+       ("Final test", "Hata düzeltildi", "Test trafiğindeki giriş kuyruğu düzeltildi; tüm yöntemler aynı 10 senaryoda", YESIL)]
 for i, (b, alt_b, neden, renk) in enumerate(yol):
     x = 0.6 + i * 1.78
     if i < len(yol) - 1:
@@ -832,19 +832,19 @@ resim(s, G / "sekil_ogrenme.png", 5.5, 1.55, w=7.25, h=5.25)
 s = slayt("sonuclar", "Sonuçlar: Final Test",
           "Eğitimde hiç kullanılmamış 10 senaryo × 3 trafik yoğunluğu; koridoru baştan sona geçen 100 test aracı",
           notlar=(
-              "[~50 sn] Final testte yöntemleri eğitimde hiç görülmemiş on senaryoda ve üç yoğunlukta karşılaştırdık. "
-              "Üç yoğunlukta da koridor süresi sabit programa göre kısaldı. Düşük trafikte yüzde 22: 20,5 dakikadan 15,9 "
-              "dakikaya. Orta trafikte doğru talepte yeniden eğitilen modellerle yüzde 32: 43 dakikadan 29 dakikaya, "
-              "yani yaklaşık 14 dakika. Yüksek trafikte yüzde 9: 51 dakikadan 46 dakikaya; yüksek trafik bilerek aşırı "
-              "yoğun tutuldu, orada ana modelin farkı istatistiksel olarak anlamlı değil ama doğru talepte eğitilen "
-              "modellerinki anlamlı. Güvenlik tarafında sarısız geçiş ve acil fren sıfır."))
-resim(s, G / "sekil_final_sure.png", 0.5, 1.6, w=7.6, h=4.9)
+              "[~50 sn] Final testte asıl modelimizi, yani Kalkanlı Koridor DQN’i, eğitimde hiç görmediği on senaryoda "
+              "ve üç yoğunlukta sabit süreli programla karşılaştırdık. Üç yoğunlukta da koridor süresi kısaldı. Düşük "
+              "trafikte yüzde 22: 20,5 dakikadan 15,9 dakikaya, bu fark istatistiksel olarak anlamlı. Orta trafikte "
+              "yüzde 10: 42,8 dakikadan 38,7 dakikaya. Yüksek trafikte yüzde 11: 51,5 dakikadan 46 dakikaya; yüksek "
+              "trafik bilerek aşırı yoğun tutuldu. Orta ve yüksekte süre kısalıyor ama senaryolar arası fark büyük "
+              "olduğu için istatistiksel olarak anlamlı diyemiyoruz. Güvenlik tarafında sarısız geçiş ve acil fren sıfır."))
+resim(s, G3 / "final_sure.png", 0.5, 1.6, w=7.6, h=4.9)
 seviye = [("−%22", "Düşük trafik", "20,5 dk (1230 s) → 15,9 dk (957 s)",
-           "Ana model · anlamlı (p\u00a0=\u00a00,001)", YESIL),
-          ("−%32", "Orta trafik", "43,0 dk (2582 s) → 29,1 dk (1745 s)",
-           "~14 dk (837 s) daha kısa · doğru talepte eğitim · anlamlı (p\u00a0=\u00a00,002)", MAVI),
-          ("−%9", "Yüksek trafik", "51,0 dk (3059 s) → 46,3 dk (2779 s)",
-           "Doğru talepte eğitim · anlamlı (p\u00a0=\u00a00,030); ana model −%11, anlamlı değil", KOYU_MAVI)]
+           "~4,5 dk (273 s) daha kısa · anlamlı (p = 0,001)", YESIL),
+          ("−%10", "Orta trafik", "42,8 dk (2570 s) → 38,7 dk (2324 s)",
+           "~4 dk (247 s) daha kısa · istatistiksel olarak anlamlı değil", MAVI),
+          ("−%11", "Yüksek trafik", "51,5 dk (3091 s) → 46,0 dk (2759 s)",
+           "~5,5 dk (333 s) daha kısa · anlamlı değil (p = 0,117)", KOYU_MAVI)]
 for i, (d, b, sure_y, ek, r) in enumerate(seviye):
     y = 1.6 + i * 1.62
     kutu(s, 8.35, y, 4.38, 1.48, ACIK)
@@ -853,18 +853,18 @@ for i, (d, b, sure_y, ek, r) in enumerate(seviye):
     metin(s, 9.95, y + 0.42, 2.75, 0.35, sure_y, boyut=13, renk=YAZI)
     metin(s, 8.5, y + 0.82, 4.15, 0.62, ek, boyut=12, renk=GRI, aralik=0)
 kutu(s, 0.6, 6.6, 12.13, 0.45, ACIK_YESIL)
-metin(s, 0.85, 6.6, 11.7, 0.45, "Her yoğunlukta sarısız geçiş ve acil fren **0**. Oranlar sabit süreli programa göre; "
-      "doğru talepte eğitilen modeller aynı 7 test senaryosunda karşılaştırıldı.", boyut=13, dikey=MSO_ANCHOR.MIDDLE)
+metin(s, 0.85, 6.6, 11.7, 0.45, "Her yoğunlukta sarısız geçiş ve acil fren **0**. Tüm oranlar aynı modelden (Kalkanlı "
+      "Koridor DQN), sabit süreli programa göre, aynı 10 test senaryosunda.", boyut=13, dikey=MSO_ANCHOR.MIDDLE)
 
 # ============================================================================= 21 SONUC
 s = slayt("sonuc", "Sonuç", koyu=True, notlar=(
     "[~30 sn] Özetle: deneyerek öğrenen bir trafik ışığı kontrolü geliştirdik. İlk modelin kilitlenme, sarısız "
     "geçiş ve yan yol açlığı sorunlarını ölçüp tek tek çözdük. Koridor süresi düşük trafikte yüzde 22, orta trafikte "
-    "yüzde 32, yüksek trafikte yüzde 9 kısaldı; güvenlik ihlali sıfır ve başarıyı kural değil öğrenme "
+    "yüzde 10, yüksek trafikte yüzde 11 kısaldı; güvenlik ihlali sıfır ve başarıyı kural değil öğrenme "
     "sağlıyor. Sınırlamamız: sonuçlar simülasyon ve talep sentetik. Teşekkür ederim."))
 bulgu = [("Ne yaptık?", "10 kavşaklı koridorda her ışığı kendi kararını veren, birlikte eğitilmiş yapay zekâ ajanları"),
          ("Neyi çözdük?", "İlk modelin kilitlenme, sarısız geçiş ve yan yol açlığı sorunları → 0 acil fren, 0 sarısız geçiş"),
-         ("Ne kazandık?", "Koridor süresi düşük trafikte **%22**, orta **%32** (~14 dk), yüksek **%9** kısaldı"),
+         ("Ne kazandık?", "Koridor süresi düşük trafikte **%22** (anlamlı), orta **%10**, yüksek **%11** kısaldı"),
          ("Kim karar veriyor?", "Kalkan kararların yalnız **%1,2–4,8**’ine dokunuyor: başarı öğrenmeden geliyor")]
 for i, (b, a) in enumerate(bulgu):
     y = 1.45 + i * 1.05
